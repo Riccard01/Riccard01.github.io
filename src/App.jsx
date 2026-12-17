@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import HomePage from './pages/HomePage';
+import './tokens/tokens.css';
 import './App.css';
 import { DEFAULT_LANG, getLocale, LOCALES } from './utils/locale';
 import { getExperienceIdFromSlug, getExperienceSlugById } from './utils/experienceRoutes';

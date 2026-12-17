@@ -3,9 +3,6 @@
   width: 100%;
   padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 6vw, 6rem);
   scroll-margin-top: 5rem;
-  background:
-    linear-gradient(135deg, rgba(251, 250, 255, 0.7), transparent 52%),
-    #FBFAFF;
   color: #102f39;
 }
 

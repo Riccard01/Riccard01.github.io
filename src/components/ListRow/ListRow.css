@@ -33,7 +33,7 @@
 
 /* Il prop `gap` regola lo spazio tra titolo e descrizione */
 .list-row--gap-small .list-row__content {
-  gap: var(--space-1);
+  gap: var(--space-3);
 }
 
 .list-row--gap-medium .list-row__content {
@@ -46,10 +46,11 @@
 
 .list-row__title {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-normal);
-  line-height: var(--leading-none);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--list-row-title-size, var(--text-sm));
+  letter-spacing: var(--heading-tracking, var(--tracking-tight));
+  line-height: var(--heading-leading, var(--leading-tight));
   font-weight: var(--font-medium);
   color: var(--text-primary);
 }
@@ -57,9 +58,9 @@
 .list-row__description {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--text-xxs);
+  font-size: var(--text-xs);
   letter-spacing: var(--tracking-normal);
-  line-height: var(--leading-none);
+  line-height: var(--leading-relaxed);
   font-weight: var(--font-regular);
   color: var(--text-secondary);
 }

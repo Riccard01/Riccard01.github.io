@@ -1,0 +1,71 @@
+.experience-carousel {
+  width: 100%;
+  padding-block: var(--space-2);
+  font-family: var(--font-sans);
+}
+
+.experience-carousel__track {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.experience-carousel__slide {
+  display: flex;
+}
+
+.experience-carousel__card {
+  width: 100%;
+  height: 100%;
+}
+
+/* Layout row: carosello orizzontale con scroll-snap centrato e margine laterale ridotto */
+.experience-carousel--row {
+  --side-pad: clamp(15px, 3vw, 40px);
+  --slide-width: calc(100vw - (var(--side-pad) * 2) - 24px);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--side-pad);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.experience-carousel--row::-webkit-scrollbar {
+  display: none;
+}
+
+.experience-carousel--row .experience-carousel__track {
+  flex-direction: row;
+  align-items: stretch;
+  padding-inline: var(--side-pad);
+  width: max-content;
+}
+
+.experience-carousel--row .experience-carousel__slide {
+  flex: 0 0 auto;
+  width: var(--slide-width);
+  scroll-snap-align: center;
+}
+
+/* Layout column: lista verticale */
+.experience-carousel--column {
+  overflow: visible;
+}
+
+.experience-carousel--column .experience-carousel__track {
+  flex-direction: column;
+  align-items: stretch;
+  padding-inline: var(--space-4);
+  width: 100%;
+}
+
+.experience-carousel--column .experience-carousel__slide {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .experience-carousel--row {
+    --slide-width: min(520px, calc(100vw - (var(--side-pad) * 2) - 24px));
+  }
+}

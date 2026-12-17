@@ -1,0 +1,32 @@
+.experience-card {
+  --experience-card-max-width: min(100%, 420px);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--experience-card-max-width);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.experience-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-6);
+  font-size: var(--text-xs);
+  min-width: 0;
+}
+
+.experience-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--text-xxs);
+  color: var(--text-secondary);
+  border-top: var(--border-width) solid var(--border-subtle);
+}

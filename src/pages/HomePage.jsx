@@ -7,7 +7,8 @@ import Faq from '../components/Faq';
 import marian from '../assets/marian.webp';
 import { getLocale } from '../utils/locale';
 import MoodCarousel from '../components/MoodCarousel';
-
+import ExperienceCard from '../components/ExperienceCard/ExperienceCard';
+import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
 function HomePage({ lang = 'en', setLang = () => {} }) {
   const dict = getLocale(lang);
   const titleLines = (dict.homepage.title || '').split('\n');
@@ -51,7 +52,7 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       </section>
 
       <section className="experiences" id="experiences">
-        <MoodCarousel lang={lang} />
+      <ExperienceCarousel ariaLabel="Esperienze" />
       </section>
 
       <ReviewCarousel lang={lang} />

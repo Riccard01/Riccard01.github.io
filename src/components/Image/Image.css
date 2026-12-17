@@ -1,0 +1,77 @@
+.ui-image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  background-color: var(--bg-surface);
+  box-sizing: border-box;
+}
+
+.ui-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* Ratio */
+.ui-image--ratio-16x9 { aspect-ratio: 16 / 9; }
+.ui-image--ratio-9x16 { aspect-ratio: 9 / 16; }
+.ui-image--ratio-1x1  { aspect-ratio: 1 / 1; }
+.ui-image--ratio-auto { aspect-ratio: auto; height: auto; }
+.ui-image--ratio-auto .ui-image__img { height: auto; }
+
+/* Radius */
+.ui-image--radius-none { border-radius: var(--radius-none); }
+.ui-image--radius-sm   { border-radius: var(--radius-xs); }
+.ui-image--radius-md   { border-radius: var(--radius-md); }
+.ui-image--radius-lg   { border-radius: var(--radius-lg); }
+.ui-image--radius-xl   { border-radius: var(--radius-xl); }
+.ui-image--radius-full { border-radius: var(--radius-full); }
+
+/* Solo ombra (niente border) */
+.ui-image--shadow-none { box-shadow: none; }
+.ui-image--shadow-sm   { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+.ui-image--shadow-md   { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+.ui-image--shadow-lg   { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16); }
+
+/* Versioni */
+.ui-image--version-plain {
+  background: var(--color-transparent);
+}
+
+.ui-image--version-cover {
+  border: var(--border-width-bold) solid var(--border-strong);
+}
+
+/* Grandezze */
+.ui-image--size-sm {
+  width: var(--image-size-sm);
+  height: var(--image-size-sm);
+}
+
+.ui-image--size-md {
+  width: var(--image-size-md);
+  height: var(--image-size-md);
+}
+
+.ui-image--size-lg {
+  width: var(--image-size-lg);
+  height: var(--image-size-lg);
+}
+
+.ui-image--size-xl {
+  width: var(--image-size-xl);
+  height: var(--image-size-xl);
+}
+
+.ui-image--size-full {
+  width: 100%;
+}
+
+/* Se c'è un aspect-ratio esplicito con sm/md/lg/xl, l'altezza segue il ratio */
+.ui-image[class*="--size-"]:not(.ui-image--size-full):not(.ui-image--ratio-auto)[class*="--ratio-"] {
+  height: auto;
+}

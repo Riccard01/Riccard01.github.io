@@ -1,0 +1,231 @@
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Work Sans", "Google Sans Flex", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ==========================================================================
+     1. PRIMITIVES (Palette E-Ink & valori base)
+     ========================================================================== */
+  --eink-white: #D9DADA;      /* Bianco carta caldo, non abbagliante */
+  --eink-gray-100: #e8e8e5;   /* Grigio chiarissimo per superfici secondarie */
+  --eink-gray-300: #b8b8b4;   /* Grigio medio per bordi/stati disattivi */
+  --eink-gray-600: #555552;   /* Grigio scuro per testi secondari/metadati */
+  --eink-black: #111111;      /* Nero inchiostro ad alto contrasto */
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+
+  /* ==========================================================================
+     2. SEMANTICI (Ruolo visivo standard per i componenti)
+     ========================================================================== */
+  /* Superfici */
+  --bg-app: var(--eink-white);
+  --bg-surface: var(--eink-gray-100);
+  --bg-surface-elevated: var(--color-white);
+  --bg-hover: var(--eink-gray-100);
+  --bg-active: var(--eink-gray-300);
+  --bg-disabled: var(--eink-gray-100);
+  --bg-inverse: var(--eink-black);
+
+  /* Alias comuni (compatibilità con nomi generici di design system) */
+  --color-bg: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  /* Testi */
+  --text-primary: var(--eink-black);
+  --text-secondary: var(--eink-gray-600);
+  --text-muted: var(--eink-gray-600);
+  --text-disabled: var(--eink-gray-300);
+  --text-inverse: var(--eink-white);
+
+  /* Bordi, divisori e accenti */
+  --border-width: 1px;
+  --border-width-bold: 2px;
+  --border-strong: var(--eink-black);
+  --border-subtle: var(--eink-gray-300);
+  --border-disabled: var(--eink-gray-300);
+  --focus-ring: var(--eink-black);
+
+  --accent-primary: var(--eink-black);
+  --accent-secondary: var(--eink-gray-600);
+  --accent-foreground: var(--eink-white);
+
+  /* Stati semantici (adattati ad alto contrasto E-Ink) */
+  --status-info-bg: var(--eink-gray-100);
+  --status-info-text: var(--eink-black);
+  --status-info-border: var(--eink-gray-600);
+
+  --status-success-bg: var(--eink-gray-100);
+  --status-success-text: var(--eink-black);
+  --status-success-border: var(--eink-black);
+
+  --status-warning-bg: var(--eink-gray-100);
+  --status-warning-text: var(--eink-black);
+  --status-warning-border: var(--eink-gray-600);
+
+  --status-danger-bg: var(--eink-black);
+  --status-danger-text: var(--eink-white);
+  --status-danger-border: var(--eink-black);
+
+  /* ==========================================================================
+     3. SPAZIATURE E RAGGI (RESPONSIVE)
+     ========================================================================== */
+  --space-0: 0px;
+  --space-1: clamp(2px, 0.4vw, 4px);
+  --space-2: clamp(6px, 0.8vw, 8px);
+  --space-3: clamp(8px, 1.2vw, 12px);
+  --space-4: clamp(12px, 1.6vw, 16px);
+  --space-5: clamp(14px, 2vw, 20px);
+  --space-6: clamp(16px, 2.4vw, 24px);
+  --space-7: clamp(18px, 2.7vw, 28px);
+  --space-8: clamp(20px, 3vw, 32px);
+  --space-9: clamp(22px, 3.3vw, 36px);
+  --space-10: clamp(24px, 3.6vw, 40px);
+  --space-11: clamp(26px, 3.8vw, 44px);
+  --space-12: clamp(28px, 4vw, 48px);
+  --space-13: clamp(30px, 4.2vw, 52px);
+  --space-14: clamp(32px, 4.5vw, 56px);
+  --space-15: clamp(34px, 4.8vw, 60px);
+  --space-16: clamp(36px, 5vw, 64px);
+  --space-17: clamp(38px, 5.2vw, 68px);
+  --space-18: clamp(40px, 5.5vw, 72px);
+  --space-19: clamp(42px, 5.8vw, 76px);
+  --space-20: clamp(44px, 6vw, 80px);
+  --space-21: clamp(46px, 6.2vw, 84px);
+  --space-24: clamp(56px, 7vw, 96px);
+
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-1xl: 40px;
+  --radius-2xl: 48px;
+  --radius-3xl: 64px;
+  --radius-full: 9999px;
+
+  /* Dimensioni preset Image */
+  --image-size-sm: 100px;
+  --image-size-md: 200px;
+  --image-size-lg: 300px;
+  --image-size-xl: 400px;
+
+  /* ==========================================================================
+     4. TIPOGRAFIA (RESPONSIVE)
+     ========================================================================== */
+  --text-xxs: clamp(13px, 1.1vw, 16px);
+  --text-xs: clamp(18px, 1.3vw, 22px);
+  --text-sm: clamp(16px, 1.6vw, 22px);
+  --text-md: clamp(18px, 1.8vw, 24px);
+  --text-lg: clamp(22px, 2.2vw, 30px);
+  --text-xl: clamp(26px, 2.8vw, 38px);
+  --text-2xl: clamp(32px, 3.6vw, 48px);
+  --text-3xl: clamp(38px, 4.5vw, 60px);
+  --text-4xl: clamp(44px, 5.5vw, 72px);
+
+  /* Token semantici per gli heading (h1 - h6) */
+  --heading-font: var(--font-display);
+  --heading-leading: var(--leading-tight);
+  --heading-tracking: var(--tracking-tight);
+
+  --heading-h1: clamp(32px, 7.5vw, 52px);
+  --heading-h2: clamp(26px, 5vw, 38px);
+  --heading-h3: clamp(20px, 6vw, 26px);
+  --heading-h4: clamp(19px, 3vw, 22px);
+  --heading-h5: clamp(17px, 2vw, 19px);
+  --heading-h6: 16px;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-normal: 1.35;
+  --leading-relaxed: 1.5;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+
+  /* ==========================================================================
+     5. LAYOUT, ELEVAZIONI, TRANSIZIONI E Z-INDEX
+     ========================================================================== */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
+  --gutter: var(--space-4);
+
+  /* Su E-Ink si preferiscono bordi netti alle ombre sfumate */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 0 var(--border-subtle);
+  --shadow-md: 0 2px 0 var(--border-strong);
+  --shadow-lg: 0 4px 0 var(--border-strong);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 100ms;
+  --duration-normal: 180ms;
+  --duration-slow: 300ms;
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-popover: 50;
+  --z-toast: 60;
+}
+
+/* ==========================================================================
+   DARK MODE (Esplicito via [data-theme="dark"])
+   ========================================================================== */
+[data-theme="dark"] {
+  --eink-white: #141413;
+  --eink-gray-100: #1f1f1d;
+  --eink-gray-300: #4a4a46;
+  --eink-gray-600: #a8a8a2;
+  --eink-black: #ecece8;
+
+  --color-white: #1f1f1d;
+  --color-black: #000000;
+
+  --bg-app: var(--eink-white);
+  --bg-surface: var(--eink-gray-100);
+  --bg-surface-elevated: var(--color-white);
+  --bg-hover: var(--eink-gray-100);
+  --bg-active: var(--eink-gray-300);
+  --bg-disabled: var(--eink-gray-100);
+  --bg-inverse: var(--eink-black);
+
+  --color-bg: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --text-primary: var(--eink-black);
+  --text-secondary: var(--eink-gray-600);
+  --text-muted: var(--eink-gray-600);
+  --text-disabled: var(--eink-gray-300);
+  --text-inverse: var(--eink-white);
+
+  --border-strong: var(--eink-black);
+  --border-subtle: var(--eink-gray-300);
+  --border-disabled: var(--eink-gray-300);
+  --focus-ring: var(--eink-black);
+
+  --accent-primary: var(--eink-black);
+  --accent-secondary: var(--eink-gray-600);
+  --accent-foreground: var(--eink-white);
+}

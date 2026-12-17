@@ -15,6 +15,7 @@ export interface ListRowProps {
   marquee?: boolean;
   marqueeMaxWidthPx?: number;
   fontSizePx?: number;
+  titleFontSize?: string;
   fontWeight?: number;
   letterSpacingPx?: number;
   padding?: 'none' | 'small' | 'medium' | 'large';
@@ -61,6 +62,7 @@ export function ListRow({
   marquee = false,
   marqueeMaxWidthPx = 260,
   fontSizePx = 12,
+  titleFontSize,
   fontWeight = 400,
   letterSpacingPx = 0,
   padding = 'medium',
@@ -91,6 +93,10 @@ export function ListRow({
     .filter(Boolean)
     .join(' ');
 
+  const titleStyle: CSSProperties | undefined = titleFontSize
+    ? ({ '--list-row-title-size': titleFontSize } as CSSProperties)
+    : undefined;
+
   const estimatedWidth = description
     ? estimateTextWidthPx(description, fontSizePx, fontWeight, letterSpacingPx)
     : 0;
@@ -115,7 +121,9 @@ export function ListRow({
       {leadingIcon && <div className="list-row__leading">{leadingIcon}</div>}
 
       <div className="list-row__content">
-        <p className="list-row__title">{title}</p>
+        <p className="list-row__title" style={titleStyle}>
+          {title}
+        </p>
         {description && (
           <p
             className={`list-row__description ${
@@ -141,3 +149,5 @@ export function ListRow({
     </div>
   );
 }
+
+export default ListRow;
