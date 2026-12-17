@@ -38,19 +38,72 @@
   margin: 0 auto;
 }
 
+.review-carousel-viewport {
+  position: relative;
+}
+
 .review-carousel {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  overflow-x: auto;
   gap: 28px;
   width: 100%;
+  padding: 8px 44px 12px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+}
+
+.review-carousel::-webkit-scrollbar {
+  display: none;
 }
 
 .review-carousel-wrapper {
-  width: 100%;
+  flex: 0 0 clamp(300px, 30vw, 370px);
+  width: clamp(300px, 30vw, 370px);
+  scroll-snap-align: start;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(10, 37, 88, 0.06);
 }
 
 .review-carousel-slide {
   width: 100%;
+}
+
+.review-carousel-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(10, 37, 88, 0.12);
+  border-radius: 50%;
+  background: #fff;
+  color: #0a2558;
+  box-shadow: 0 4px 16px rgba(10, 37, 88, 0.12);
+  cursor: pointer;
+}
+
+.review-carousel-arrow--left {
+  left: 0;
+}
+
+.review-carousel-arrow--right {
+  right: 0;
+}
+
+.review-carousel-arrow:focus-visible {
+  outline: 2px solid #2a54c6;
+  outline-offset: 3px;
 }
 
 .review-card {
@@ -63,7 +116,27 @@
 .review-author-top {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+}
+
+.review-avatar {
+  display: block;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-author-details {
+  min-width: 0;
+}
+
+.review-author-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
 }
 
 .review-author-info h3 {
@@ -119,24 +192,8 @@
   text-decoration: underline;
 }
 
-.review-image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 16px;
-  display: block;
-  margin-top: 6px;
-}
-
 .review-carousel-dots {
   display: none;
-}
-
-@media (max-width: 1024px) {
-  .review-carousel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -144,29 +201,29 @@
     padding: 60px 0 72px;
   }
 
-  .review-carousel {
-    display: flex;
-    overflow-x: auto;
-    gap: 14px;
-    padding: 4px calc(50vw - 42.5vw) 0;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .review-carousel-viewport {
+    overflow: hidden;
   }
 
-  .review-carousel::-webkit-scrollbar {
-    display: none;
+  .review-carousel {
+    gap: 14px;
+    padding: 4px calc(50vw - 42.5vw) 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .review-carousel-wrapper {
     flex: 0 0 85vw;
     width: 85vw;
+    padding: 14px;
     opacity: 0.55;
     transform: scale(0.97);
     transition: opacity 0.28s ease, transform 0.28s ease;
     scroll-snap-align: center;
+  }
+
+  .review-carousel-arrow {
+    display: none;
   }
 
   .review-carousel-wrapper.is-visible {

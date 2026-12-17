@@ -176,10 +176,10 @@ export default function Calendar({ lang = 'en', onDateSelect, selectedDate, onMo
 					</div>
 					<div className="calendar-nav">
 						<button className="calendar-nav-btn" onClick={handlePrevMonth} aria-label={dict.calendar.prevMonth}>
-							<img src={chevronUp} alt={dict.calendar.prevMonth} className="calendar-chevron" />
+							<img src={chevronUp} alt="" aria-hidden="true" className="calendar-chevron" />
 						</button>
 						<button className="calendar-nav-btn" onClick={handleNextMonth} aria-label={dict.calendar.nextMonth}>
-							<img src={chevronDown} alt={dict.calendar.nextMonth} className="calendar-chevron" />
+							<img src={chevronDown} alt="" aria-hidden="true" className="calendar-chevron" />
 						</button>
 					</div>
 				</div>
@@ -192,7 +192,6 @@ export default function Calendar({ lang = 'en', onDateSelect, selectedDate, onMo
 					{calendarCells}
 				</div>
 			   </div>
-			   {/* Footer rimosso, ora gestito da BookingFooter */}
 		</div>
 	);
 }

@@ -149,6 +149,18 @@ export default function ReviewCarousel({ lang = 'en' }) {
     }
   };
 
+  const handleArrowClick = (direction) => {
+    const carousel = reviewCarouselRef.current;
+    if (!carousel) return;
+
+    const firstSlide = carousel.querySelector('.review-carousel-wrapper');
+    const slideWidth = firstSlide?.getBoundingClientRect().width || carousel.clientWidth / 3;
+    carousel.scrollBy({
+      left: direction === 'left' ? -slideWidth : slideWidth,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <section className="review-carousel-section">
       <div className="review-carousel-header">
@@ -157,51 +169,72 @@ export default function ReviewCarousel({ lang = 'en' }) {
       </div>
 
       <div className="review-carousel-container">
-        <div className="review-carousel" ref={reviewCarouselRef}>
-          {reviews.map((review) => {
-            const isExpanded = expandedId === review.id;
+        <div className="review-carousel-viewport">
+          <div className="review-carousel" ref={reviewCarouselRef}>
+            {reviews.map((review) => {
+              const isExpanded = expandedId === review.id;
 
-            return (
-              <div 
-                key={review.id} 
-                className={`review-carousel-wrapper ${visibleReviewIndices[review.id] ? 'is-visible' : ''}`} 
-                data-review-id={review.id}
-              >
-                <div className="review-carousel-slide">
-                  <article className="review-card">
-                    <div className="review-author-info">
-                      <div className="review-author-top">
-                        <h3>{review.name}</h3>
-                        <span className="review-stars-inline" aria-hidden="true">★★★★★</span>
+              return (
+                <div
+                  key={review.id}
+                  className={`review-carousel-wrapper ${visibleReviewIndices[review.id] ? 'is-visible' : ''}`}
+                  data-review-id={review.id}
+                >
+                  <div className="review-carousel-slide">
+                    <article className="review-card">
+                      <div className="review-author-info">
+                        <div className="review-author-top">
+                          {review.avatarImg && (
+                            <img
+                              src={review.avatarImg}
+                              alt=""
+                              className="review-avatar"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          <div className="review-author-details">
+                            <div className="review-author-heading">
+                              <h3>{review.name}</h3>
+                              <span className="review-stars-inline" aria-hidden="true">★★★★★</span>
+                            </div>
+                            <p>{review.role}</p>
+                          </div>
+                        </div>
                       </div>
-                      <p>{review.role}</p>
-                    </div>
 
-                    <p className={`review-text ${!isExpanded ? 'is-clamped' : ''}`}>
-                      "{review.text}"
-                    </p>
+                      <p className={`review-text ${!isExpanded ? 'is-clamped' : ''}`}>
+                        "{review.text}"
+                      </p>
 
-                    <button
-                      className="review-expand-btn"
-                      onClick={() => toggleExpand(review.id)}
-                    >
-                      {isExpanded ? t.showLess : t.readMore}
-                    </button>
-
-                    {review.avatarImg && (
-                      <img
-                        src={review.avatarImg}
-                        alt={review.name}
-                        className="review-image"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                  </article>
+                      <button
+                        className="review-expand-btn"
+                        onClick={() => toggleExpand(review.id)}
+                      >
+                        {isExpanded ? t.showLess : t.readMore}
+                      </button>
+                    </article>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+          <button
+            className="review-carousel-arrow review-carousel-arrow--left"
+            type="button"
+            onClick={() => handleArrowClick('left')}
+            aria-label={lang === 'it' ? 'Recensioni precedenti' : 'Previous reviews'}
+          >
+            &#10094;
+          </button>
+          <button
+            className="review-carousel-arrow review-carousel-arrow--right"
+            type="button"
+            onClick={() => handleArrowClick('right')}
+            aria-label={lang === 'it' ? 'Recensioni successive' : 'Next reviews'}
+          >
+            &#10095;
+          </button>
         </div>
 
         {/* Paginazione pallini (visibile solo su mobile via CSS) */}

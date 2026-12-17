@@ -2,13 +2,11 @@ import { useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './HomePage.css';
-import ExperienceCarousel from '../components/ExperienceCarousel';
-import WhatYouWillExperience from '../components/WhatYouWillExperience';
 import ReviewCarousel from '../components/ReviewCarousel';
-import PrivateTransfer from '../components/PrivateTransfer';
 import Faq from '../components/Faq';
 import marian from '../assets/marian.webp';
 import { getLocale } from '../utils/locale';
+import MoodCarousel from '../components/MoodCarousel';
 
 function HomePage({ lang = 'en', setLang = () => {} }) {
   const dict = getLocale(lang);
@@ -22,7 +20,7 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
   return (
     <>
       <Navbar lang={lang} setLang={setLang} />
-      <section className="hero-section">
+      <section className="hero-section" id="about">
         <img
           src={marian}
           alt="Marian boat"
@@ -53,14 +51,10 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       </section>
 
       <section className="experiences" id="experiences">
-        <div className="experiences-content">
-          <ExperienceCarousel lang={lang} />
-        </div>
+        <MoodCarousel lang={lang} />
       </section>
 
       <ReviewCarousel lang={lang} />
-
-    <PrivateTransfer lang={lang} />
 
       <Faq lang={lang} />
 

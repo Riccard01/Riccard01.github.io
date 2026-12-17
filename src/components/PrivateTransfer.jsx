@@ -130,7 +130,7 @@ export default function PrivateTransfer({ lang = 'en' }) {
   }, []);
 
   return (
-    <section className="private-transfer">
+    <section className="private-transfer" id="private-transfer">
 
       <div className="private-transfer-container">
         {/* Contenuto Principale */}
@@ -149,7 +149,7 @@ export default function PrivateTransfer({ lang = 'en' }) {
 
         {/* Carousel Header */}
         <div className="carousel-header">
-          <h3 className="carousel-section-title">{t.portsTitle}</h3>
+          <h3 className="carousel-section-title" id="ports">{t.portsTitle}</h3>
           <p className="carousel-section-hint">{t.portsHint}</p>
         </div>
       </div>

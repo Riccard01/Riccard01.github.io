@@ -1,11 +1,9 @@
 //firebase deploy --only functions
-const functions = require('firebase-functions');
 const admin = require('firebase-admin');
 const stripePkg = require('stripe');
 const express = require('express');
-const bodyParser = require('body-parser');
 const { createBoatBooking, removeBoatBooking, checkSlotAvailable } = require('./utils/boatHelpers');
-const { computeTotalPrice, computeTotalPriceWithDiscount, computeComboTotalPriceWithDiscount, findApplicableEarlyDiscount, eurosToCents, getPlaceByName, getTransferPriceForPlace } = require('./utils/priceCalculator');
+const { computeTotalPriceWithDiscount, computeComboTotalPriceWithDiscount, findApplicableEarlyDiscount, eurosToCents, getPlaceByName } = require('./utils/priceCalculator');
 const { sendBookingConfirmationEmail } = require('./utils/mailSender');
 const { onCall, onRequest, HttpsError } = require('firebase-functions/v2/https');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
@@ -369,37 +367,6 @@ exports.createPaymentIntent = onCall({ secrets: [stripeSecretParam] }, async (re
       secondaryBoatName: secondaryBoatName || null,
     });
 
-    let pendingData = {
-      bookingId,
-      boatId,
-      title: title || computedTitle || null,
-      startTime: resolvedStartTime,
-      endTime: resolvedEndTime,
-      date,
-      slotKey,
-      captainId,
-      status: 'pending',
-      expiresAt,
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      customer: {
-        fullName: fullName || null,
-        phone: (countryCode || '') + (phone || ''),
-        email: email || null,
-        notes: notes || null,
-        conciergeCode: normalizedConciergeCode,
-        embark: embark || null,
-        disembark: disembark || null,
-        arrangePickup: !!arrangePickup,
-        arrangeDropoff: !!arrangeDropoff,
-        numPax: parsedNumPax,
-      },
-      amountCents: serverAmountCents,
-      discounts: (serverDiscounts ? { early_discount: findApplicableEarlyDiscount(serverDiscounts, date) } : null),
-      secondaryBoatId: secondaryBoatId || null,
-      secondaryCaptainId: secondaryCaptainId || null,
-      secondaryBoatName: secondaryBoatName || null,
-    };
-
     // Create PaymentIntent for Stripe Elements
     // Read secret via param binding (available as environment variable and via .value())
     const stripeClientKey = process.env.STRIPE_SECRET || (stripeSecretParam && stripeSecretParam.value && stripeSecretParam.value());
@@ -438,7 +405,7 @@ exports.createPaymentIntent = onCall({ secrets: [stripeSecretParam] }, async (re
           [`bookings.${date}.${slotKey}.amountCents`]: serverAmountCents,
           updatedAt: admin.firestore.FieldValue.serverTimestamp(),
         });
-      } catch (updErr) {
+      } catch {
         // If update fails (e.g. doc doesn't exist), create nested structure with merge
         const nested = {
           bookings: {
@@ -467,7 +434,7 @@ exports.createPaymentIntent = onCall({ secrets: [stripeSecretParam] }, async (re
             [`bookings.${date}.${slotKey}.paymentIntentId`]: intent.id,
             updatedAt: admin.firestore.FieldValue.serverTimestamp(),
           });
-        } catch (updErr) {
+        } catch {
           const nested = {
             bookings: {
               [date]: {
@@ -652,7 +619,7 @@ app.post('/webhook', async (req, res) => {
               updateObj[`bookings.${date}.${slotKey}.paymentConfirmedAt`] = admin.firestore.FieldValue.serverTimestamp();
               updateObj.updatedAt = admin.firestore.FieldValue.serverTimestamp();
               await boatMonthRef.update(updateObj);
-            } catch (err) {
+            } catch {
               const monthKey = String(date).slice(0, 7);
               const boatMonthRef = db.collection('boats').doc(String(boatId)).collection('months').doc(monthKey);
               const nested = { bookings: { [date]: { [slotKey]: { status: 'confirmed', paymentConfirmedAt: admin.firestore.FieldValue.serverTimestamp() } } }, updatedAt: admin.firestore.FieldValue.serverTimestamp() };
@@ -669,7 +636,7 @@ app.post('/webhook', async (req, res) => {
                 updateObj[`bookings.${date}.${slotKey}.paymentConfirmedAt`] = admin.firestore.FieldValue.serverTimestamp();
                 updateObj.updatedAt = admin.firestore.FieldValue.serverTimestamp();
                 await secondaryBoatMonthRef.update(updateObj);
-              } catch (err) {
+              } catch {
                 try {
                   const monthKey = String(date).slice(0, 7);
                   const secondaryBoatMonthRef = db.collection('boats').doc(String(secondaryBoatId)).collection('months').doc(monthKey);
@@ -714,7 +681,7 @@ app.post('/webhook', async (req, res) => {
 
           // Delegate email sending to utils/mailSender
           try {
-            await sendBookingConfirmationEmail({ db, bookingId, pendingData, intent });
+            await sendBookingConfirmationEmail({ db, pendingData });
           } catch (mailErr) {
             console.error('Webhook: sendBookingConfirmationEmail failed', mailErr);
           }

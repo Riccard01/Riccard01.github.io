@@ -1,0 +1,221 @@
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  color: var(--text-primary);
+  padding: var(--space-21) var(--space-0);
+}
+
+.list-row__leading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.list-row__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.list-row__content:has(.list-row__description--marquee) {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Il prop `gap` regola lo spazio tra titolo e descrizione */
+.list-row--gap-small .list-row__content {
+  gap: var(--space-1);
+}
+
+.list-row--gap-medium .list-row__content {
+  gap: var(--space-2);
+}
+
+.list-row--gap-large .list-row__content {
+  gap: var(--space-3);
+}
+
+.list-row__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-normal);
+  line-height: var(--leading-none);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+}
+
+.list-row__description {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-xxs);
+  letter-spacing: var(--tracking-normal);
+  line-height: var(--leading-none);
+  font-weight: var(--font-regular);
+  color: var(--text-secondary);
+}
+
+.list-row__trailing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.list-row--centered {
+  justify-content: center;
+}
+
+.list-row--centered .list-row__content {
+  flex: 0 1 auto;
+  align-items: center;
+  text-align: center;
+}
+
+.list-row--centered .list-row__content:has(.list-row__description--marquee) {
+  flex: 1 1 0%;
+  align-items: center;
+}
+
+.list-row--text-align-left .list-row__content {
+  text-align: left;
+}
+
+.list-row--text-align-center .list-row__content {
+  text-align: center;
+}
+
+.list-row--text-align-right .list-row__content {
+  text-align: right;
+}
+
+.list-row__description--marquee {
+  width: 100%;
+  min-width: 0;
+}
+
+/* A riposo: nessuna sfumatura a sinistra, sfumatura solo a destra */
+.list-row__marquee-viewport {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 88%,
+    transparent 100%
+  );
+  animation: list-row-mask-fade 6s ease-in-out infinite alternate;
+}
+
+/* La maschera a sinistra appare quando parte il moto (0% -> 5%)
+   e scompare quando torna a riposo (95% -> 100%) */
+@keyframes list-row-mask-fade {
+  0% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 88%,
+      transparent 100%
+    );
+  }
+  5%,
+  95% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  }
+  100% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 88%,
+      transparent 100%
+    );
+  }
+}
+
+.list-row__marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: list-row-pingpong 6s ease-in-out infinite alternate;
+}
+
+@keyframes list-row-pingpong {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  85%,
+  100% {
+    transform: translateX(calc(-1 * var(--marquee-shift, 0px)));
+  }
+}
+
+.list-row--padding-none {
+  padding: var(--space-0);
+}
+
+.list-row--padding-small {
+  padding: var(--space-1);
+}
+
+.list-row--padding-medium {
+  padding: var(--space-2);
+}
+
+.list-row--padding-large {
+  padding: var(--space-3);
+}
+
+.list-row--fill {
+  width: 100%;
+  flex-grow: 1;
+}
+
+.list-row--centered .list-row__title,
+.list-row--text-align-center .list-row__title {
+  width: 100%;
+  text-align: center;
+}

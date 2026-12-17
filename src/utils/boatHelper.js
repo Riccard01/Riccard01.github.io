@@ -52,7 +52,7 @@ export async function fetchCaptainsMonthAvailability(captainIds = [], monthKey) 
         }
       }
       return { id: capId, availability: normalized };
-    } catch (e) {
+    } catch {
       return { id: capId, availability: {} };
     }
   });
@@ -93,7 +93,7 @@ export async function fetchBoatMonthUnavailable(boatId, monthKey) {
 
     // Expand adjacent hours so calendar blocks adjacent slot boundaries too
     return expandBoatUnavailableMap(normalized);
-  } catch (e) {
+  } catch {
     return {};
   }
 }
@@ -249,7 +249,7 @@ export async function getBoatAvailabilityForMonth(boatId, monthKey) {
     const availability = applyBoatUnavailableMap(availFromCaptains, boatUnavailable);
     const dayAvailability = Object.keys(availability).length === 0 ? {} : boatDayAvailabilityFromMap(availability);
     return { id: boat.id, name: boat.name || null, guests: boat.guests || null, captains: caps, availability, dayAvailability, raw: boat };
-  } catch (e) {
+  } catch {
     return null;
   }
 }

@@ -11,10 +11,9 @@ function slotToHours(slotKey, slotTimetables) {
       const finish = tt.finish || tt.to || (tt.timetable && tt.timetable.finish) || null;
       if (start && finish) {
         // parse hours and minutes robustly
-        const [shStr, smStr] = String(start).split(":");
+        const [shStr] = String(start).split(":");
         const [fhStr, fmStr] = String(finish).split(":");
         const startHour = parseInt(shStr, 10);
-        const startMin = parseInt(smStr || "0", 10);
         const finishHour = parseInt(fhStr, 10);
         const finishMin = parseInt(fmStr || "0", 10);
         const hours = [];
@@ -25,7 +24,7 @@ function slotToHours(slotKey, slotTimetables) {
         return hours;
       }
     }
-  } catch (e) {
+  } catch {
     // fall through to default mapping
   }
 
@@ -49,8 +48,6 @@ function computeBoatMonthView(boat, monthKey, captainsAvailabilitiesMap, boatMon
   // boat: { id, captains: [...] }
   // captainsAvailabilitiesMap: { captainId: { 'YYYY-MM-DD': { '09': 'available', ... } } }
   // boatMonthDoc: may be null or { bookings: { date: { slotKey: { captainId, bookingId } } }, unavailable: { date: { hour: true } } }
-
-  const result = {}; // { date: { slotKey: state } }
 
   // Build bookings map
   const bookings = (boatMonthDoc && boatMonthDoc.bookings) || {};
@@ -290,9 +287,8 @@ async function setBoatUnusable(boatId, monthKey, daysMap, editorId) {
  *
  * Checks:
  *  1. Boat month doc: slot not already booked, no overlapping unavailable hour
- *  2. Captain month doc (if captainId provided): all slot hours are "available"
  */
-async function checkSlotAvailable({ db, boatId, date, slotKey, captainId, slotTimetables }) {
+async function checkSlotAvailable({ db, boatId, date, slotKey, slotTimetables }) {
   const monthKey = date.slice(0, 7);
   const hours = slotToHours(slotKey, slotTimetables);
 
@@ -330,21 +326,6 @@ async function checkSlotAvailable({ db, boatId, date, slotKey, captainId, slotTi
       if (expandedSet.has(hNum)) return false; // overlapping or adjacent hour is blocked
     }
   }
-
-  // 2. Check captain month
-  //if (captainId && hours.length > 0) {
-  //  const capSnap = await db.collection('captains').doc(captainId).collection('months').doc(monthKey).get();
-  //  if (!capSnap.exists) return false; // no availability schedule set
-  //  const capData = capSnap.data() || {};
-  //  const dayAvail = ((capData.availability || {})[date]) || {};
-  //  for (const h of hours) {
-  //    const key1 = String(h);
-  //    const key2 = String(h).padStart(2, '0');
-  //    const cell = (dayAvail.hasOwnProperty(key1) ? dayAvail[key1] : (dayAvail.hasOwnProperty(key2) ? dayAvail[key2] : undefined));
-  //    const status = typeof cell === 'string' ? cell : (cell && cell.availability) || null;
-  //    if (status !== 'available') return false;
-  //  }
-  //}
 
   return true;
 }

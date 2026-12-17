@@ -6,7 +6,7 @@ const child = require('child_process');
 let admin;
 try {
   admin = require('firebase-admin');
-} catch (e) {
+} catch {
   console.error('firebase-admin non installato. Esegui `npm install firebase-admin` nella cartella functions.');
   process.exit(1);
 }
@@ -32,7 +32,7 @@ async function initAdmin() {
       process.env.GCLOUD_PROJECT = proj;
       console.log('Set GOOGLE_CLOUD_PROJECT from gcloud config:', proj);
     }
-  } catch (e) {
+  } catch {
     // ignore - gcloud may not be installed
   }
 
@@ -50,7 +50,7 @@ async function initAdmin() {
 async function setAdminClaim(uid) {
   try {
     await initAdmin();
-  } catch (e) {
+  } catch {
     console.error('Initialization failed. See suggestions in script header.');
     process.exit(1);
   }

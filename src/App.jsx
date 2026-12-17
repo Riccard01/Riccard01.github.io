@@ -5,6 +5,7 @@ import './App.css';
 import { DEFAULT_LANG, getLocale, LOCALES } from './utils/locale';
 import { getExperienceIdFromSlug, getExperienceSlugById } from './utils/experienceRoutes';
 import { getSeoUi } from './locales/seoUi';
+import lighthouse from './assets/new/faro_portofino.jpg';
 
 const Book = lazy(() => import('./pages/Book'));
 const ExperienceDetailPage = lazy(() => import('./pages/ExperienceDetailPage'));
@@ -139,11 +140,12 @@ function App() {
     upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
     upsertMeta('meta[property="og:description"]', { property: 'og:description', content: description });
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: currentUrl });
-    upsertMeta('meta[property="og:image"]', { property: 'og:image', content: `${origin}/apple-touch-icon.png` });
+    const socialImageUrl = new URL(lighthouse, origin).href;
+    upsertMeta('meta[property="og:image"]', { property: 'og:image', content: socialImageUrl });
     upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
     upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: title });
     upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: description });
-    upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: `${origin}/apple-touch-icon.png` });
+    upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: socialImageUrl });
 
     head.querySelectorAll('link[data-seo-lang="true"]').forEach((node) => node.remove());
     head.querySelectorAll('script[data-seo-schema="true"]').forEach((node) => node.remove());
@@ -231,17 +233,6 @@ function App() {
 
   return (
     <>
-      {/* Completely independent blocking screen */}
-      {/* <div id="desktop-blocker">
-        <div className="blocker-content">
-          <h1 className="blocker-title">Mobile view required</h1>
-          <p className="blocker-desc">
-            For a better and smoother navigation experience, this platform is optimized exclusively for handheld devices.
-          </p>
-          <span className="blocker-action">Please press F12 to continue.</span>
-        </div>
-      </div> */}
-
       <Routes>
         <Route path="/" element={<Navigate to={`/${lang}`} replace />} />
         <Route path="/book" element={<Navigate to={`/${lang}/book`} replace />} />

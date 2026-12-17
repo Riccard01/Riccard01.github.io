@@ -1,7 +1,7 @@
 const admin = require('firebase-admin');
 const https = require('https');
 
-async function sendBookingConfirmationEmail({ db, bookingId, pendingData, intent }) {
+async function sendBookingConfirmationEmail({ db, pendingData }) {
   try {
     const hostingBase = process.env.GCLOUD_PROJECT ? `https://${process.env.GCLOUD_PROJECT}.web.app` : 'https://leggero-tours-gestionale.web.app';
     const PORTS = [
@@ -15,11 +15,6 @@ async function sendBookingConfirmationEmail({ db, bookingId, pendingData, intent
     ];
 
     const embarkVal = pendingData.customer?.embark;
-    const embarkIdToMatch = String(embarkVal)
-      .toLowerCase()
-      .trim()
-      .replace(/\s+/g, "_")
-      .replace(/[^a-z0-9_]/g, "");
     const { findPort } = require('./findPort');
     const port = await findPort(admin, embarkVal, PORTS);
     let slotName = "Tour";
@@ -69,7 +64,7 @@ async function sendBookingConfirmationEmail({ db, bookingId, pendingData, intent
           });
           req.on('error', () => resolve(false));
           req.end();
-        } catch (e) {
+        } catch {
           return resolve(false);
         }
       });
@@ -80,7 +75,7 @@ async function sendBookingConfirmationEmail({ db, bookingId, pendingData, intent
     try {
       const ok = await checkUrlExists(imgUrl);
       if (!ok) imgUrl = `${hostingBase}/ports/default.jpg`;
-    } catch (e) {
+    } catch {
       imgUrl = `${hostingBase}/ports/default.jpg`;
     }
 
