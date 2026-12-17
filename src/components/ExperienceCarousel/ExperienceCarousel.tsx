@@ -4,8 +4,9 @@ import {
   type ExperienceCardProps,
 } from '../ExperienceCard/ExperienceCard';
 import cheersImg from '../../assets/cheers.jpg';
-import soriImg from '../../assets/sori.webp';
+import imperialeImg from '../../assets/imperiale.png';
 import spumanteImg from '../../assets/spumante.jpg';
+import boxImg from '../../assets/box.jpg';
 import './ExperienceCarousel.css';
 
 export type ExperienceCarouselLayout = 'row' | 'column';
@@ -19,6 +20,7 @@ export interface ExperienceCarouselItem
 export interface ExperienceCarouselProps {
   items?: ExperienceCarouselItem[];
   layout?: ExperienceCarouselLayout;
+  rotateOnScroll?: boolean;
   ariaLabel?: string;
   className?: string;
   emptyState?: ReactNode;
@@ -29,7 +31,12 @@ const DEFAULT_ITEMS: ExperienceCarouselItem[] = [
     id: 'aperitivo',
     src: cheersImg,
     alt: 'Aperitivo al tramonto',
-    version: 'card',
+    slides: [
+      { src: cheersImg, alt: 'Aperitivo al tramonto — brindisi' },
+      { src: spumanteImg, alt: 'Aperitivo al tramonto — calici' },
+      { src: imperialeImg, alt: 'Aperitivo al tramonto — vista costa' },
+    ],
+    version: 'stories',
     ratio: '1:1',
     radius: 'md',
     size: 'full',
@@ -48,21 +55,44 @@ const DEFAULT_ITEMS: ExperienceCarouselItem[] = [
     description: 'Celebra il tuo compleanno in un ambiente speciale.',
   },
   {
-    id: 'sori',
-    src: soriImg,
-    alt: 'Rotta su Sori',
+    id: 'imperiale',
+    src: imperialeImg,
+    alt: 'Romantic escape',
     version: 'card',
     ratio: '1:1',
     radius: 'md',
     size: 'full',
-    title: 'Rotta costiera',
-    description: 'Navigazione lungo la costa ligure.',
+    title: 'Romantic escape',
+    description: 'Navigazione tiepida verso il tavolo per due a capo dei due golfi, la scelta più gettonata dell\'estate!',
+  },
+  {
+    id: 'rainbow',
+    src: boxImg,
+    alt: 'Rainbow tour',
+    version: 'card',
+    ratio: '1:1',
+    radius: 'md',
+    size: 'full',
+    title: 'Rainbow tour',
+    description: 'Navigazione tiepida verso il tavolo per due a capo dei due golfi, la scelta più gettonata dell\'estate!',
+  },
+  {
+    id: 'romantic',
+    src: boxImg,
+    alt: 'Romantic escape',
+    version: 'card',
+    ratio: '1:1',
+    radius: 'md',
+    size: 'full',
+    title: 'Romantic escape 2',
+    description: 'Navigazione tiepida verso il tavolo per due a capo dei due golfi, la scelta più gettonata dell\'estate!',
   },
 ];
 
 export function ExperienceCarousel({
   items,
   layout = 'row',
+  rotateOnScroll = false,
   ariaLabel = 'Esperienze',
   className = '',
   emptyState = null,
@@ -76,6 +106,7 @@ export function ExperienceCarousel({
   const carouselClasses = [
     'experience-carousel',
     `experience-carousel--${layout}`,
+    !rotateOnScroll ? 'experience-carousel--no-rotate' : '',
     className,
   ]
     .filter(Boolean)

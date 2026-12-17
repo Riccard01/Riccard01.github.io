@@ -1,11 +1,22 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from 'react';
 import './Image.css';
 
-export type ImageVersion = 'cover' | 'card' | 'plain';
+export type ImageVersion = 'cover' | 'card' | 'plain' | 'avatar' | 'stories';
 export type ImageAspectRatio = '16:9' | '9:16' | '1:1' | 'auto';
 export type ImageRadius = 'none' | 'sm' | 'md' | 'lg' | 'full' | 'xl';
 export type ImageSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 export type ImageShadow = 'none' | 'sm' | 'md' | 'lg';
+
+export interface StorySlide {
+  src: string;
+  alt?: string;
+}
 
 export interface ImageProps {
   src?: string;
@@ -20,6 +31,10 @@ export interface ImageProps {
   responsive?: boolean;
   className?: string;
   fallbackSrc?: string;
+  slides?: StorySlide[];
+  loopStories?: boolean;
+  storyDuration?: number;
+  autoAdvanceStories?: boolean;
 }
 
 const RATIO_CLASS: Record<ImageAspectRatio, string> = {
@@ -42,6 +57,8 @@ const VERSION_CLASS: Record<ImageVersion, string> = {
   cover: 'ui-image--version-cover',
   card: 'ui-image--version-card',
   plain: 'ui-image--version-plain',
+  avatar: 'ui-image--version-avatar',
+  stories: 'ui-image--version-stories',
 };
 
 const SIZE_CLASS: Record<ImageSize, string> = {
@@ -59,6 +76,9 @@ const SHADOW_CLASS: Record<ImageShadow, string> = {
   lg: 'ui-image--shadow-lg',
 };
 
+const TAP_MOVE_THRESHOLD = 8;
+const DEFAULT_STORY_DURATION = 4000;
+
 export function Image({
   src,
   srcSet,
@@ -68,18 +88,43 @@ export function Image({
   ratio = '1:1',
   radius = 'none',
   size = 'md',
-  shadow = 'lg',
+  shadow = 'sm',
   responsive = true,
   className = '',
   fallbackSrc,
+  slides,
+  loopStories = false,
+  storyDuration = DEFAULT_STORY_DURATION,
+  autoAdvanceStories = true,
 }: ImageProps) {
-  const [currentSrc, setCurrentSrc] = useState<string | undefined>(src);
+  const isStories = version === 'stories';
+  const storyItems: StorySlide[] =
+    slides && slides.length > 0 ? slides : src ? [{ src, alt }] : [];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [currentSrc, setCurrentSrc] = useState<string | undefined>(
+    isStories ? storyItems[0]?.src : src
+  );
   const [failed, setFailed] = useState(false);
 
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
+
   useEffect(() => {
-    setCurrentSrc(src);
+    setActiveIndex(0);
+  }, [src, slides, isStories]);
+
+  const resolvedTargetSrc = isStories
+    ? storyItems[activeIndex]?.src
+    : src;
+
+  const resolvedTargetAlt = isStories
+    ? storyItems[activeIndex]?.alt || alt
+    : alt;
+
+  useEffect(() => {
+    setCurrentSrc(resolvedTargetSrc);
     setFailed(false);
-  }, [src]);
+  }, [resolvedTargetSrc]);
 
   const handleError = () => {
     if (fallbackSrc && currentSrc !== fallbackSrc) {
@@ -89,11 +134,82 @@ export function Image({
     setFailed(true);
   };
 
+  const goPrev = () => {
+    if (storyItems.length <= 1) return;
+    setActiveIndex((prev) => {
+      if (prev > 0) return prev - 1;
+      return loopStories ? storyItems.length - 1 : 0;
+    });
+  };
+
+  const goNext = () => {
+    if (storyItems.length <= 1) return;
+    setActiveIndex((prev) => {
+      if (prev < storyItems.length - 1) return prev + 1;
+      return loopStories ? 0 : prev;
+    });
+  };
+
+  const canAdvanceAutomatically =
+    isStories &&
+    autoAdvanceStories &&
+    storyItems.length > 1 &&
+    (loopStories || activeIndex < storyItems.length - 1);
+
+  useEffect(() => {
+    if (!canAdvanceAutomatically) return;
+
+    const timer = window.setTimeout(() => {
+      setActiveIndex((prev) => {
+        if (prev < storyItems.length - 1) return prev + 1;
+        return loopStories ? 0 : prev;
+      });
+    }, storyDuration);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    canAdvanceAutomatically,
+    activeIndex,
+    storyDuration,
+    storyItems.length,
+    loopStories,
+  ]);
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (!isStories || storyItems.length <= 1) return;
+    pointerStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (!isStories || storyItems.length <= 1 || !pointerStartRef.current) return;
+
+    const dx = Math.abs(e.clientX - pointerStartRef.current.x);
+    const dy = Math.abs(e.clientY - pointerStartRef.current.y);
+    pointerStartRef.current = null;
+
+    if (dx > TAP_MOVE_THRESHOLD || dy > TAP_MOVE_THRESHOLD) {
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const midpoint = rect.width / 2;
+
+    if (clickX < midpoint) {
+      goPrev();
+    } else {
+      goNext();
+    }
+  };
+
+  const resolvedRadius: ImageRadius =
+    version === 'avatar' && radius === 'none' ? 'full' : radius;
+
   const classes = [
     'ui-image',
     VERSION_CLASS[version],
     RATIO_CLASS[ratio],
-    RADIUS_CLASS[radius],
+    RADIUS_CLASS[resolvedRadius],
     SIZE_CLASS[size],
     SHADOW_CLASS[shadow],
     responsive ? 'ui-image--responsive' : '',
@@ -103,15 +219,45 @@ export function Image({
     .join(' ');
 
   const imgStyle: CSSProperties | undefined = undefined;
+  const barStyle = {
+    '--story-duration': `${storyDuration}ms`,
+  } as CSSProperties;
 
   return (
-    <div className={classes}>
+    <div
+      className={classes}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+    >
+      {isStories && storyItems.length > 1 && (
+        <div className="ui-image__story-bars" aria-hidden="true">
+          {storyItems.map((slide, idx) => {
+            const isDone = idx < activeIndex;
+            const isActive = idx === activeIndex;
+
+            return (
+              <span
+                key={`${slide.src}-${idx}`}
+                style={barStyle}
+                className={`ui-image__story-bar ${
+                  isDone ? 'is-done' : ''
+                } ${
+                  isActive && canAdvanceAutomatically ? 'is-animating' : ''
+                } ${
+                  isActive && !canAdvanceAutomatically ? 'is-active' : ''
+                }`.trim()}
+              />
+            );
+          })}
+        </div>
+      )}
+
       {currentSrc && !failed ? (
         <img
           src={currentSrc}
-          srcSet={srcSet}
-          sizes={sizes}
-          alt={alt}
+          srcSet={!isStories ? srcSet : undefined}
+          sizes={!isStories ? sizes : undefined}
+          alt={resolvedTargetAlt}
           style={imgStyle}
           className="ui-image__img"
           loading="lazy"

@@ -46,6 +46,14 @@
   border: var(--border-width-bold) solid var(--border-strong);
 }
 
+.ui-image--version-avatar {
+  flex: 0 0 auto;
+  width: var(--avatar-size, 44px);
+  height: var(--avatar-size, 44px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-full);
+}
+
 /* Grandezze */
 .ui-image--size-sm {
   width: var(--image-size-sm);
@@ -74,4 +82,77 @@
 /* Se c'è un aspect-ratio esplicito con sm/md/lg/xl, l'altezza segue il ratio */
 .ui-image[class*="--size-"]:not(.ui-image--size-full):not(.ui-image--ratio-auto)[class*="--ratio-"] {
   height: auto;
+}
+
+/* L'avatar mantiene sempre forma quadrata/tonda anche se combinato con classi ratio/size */
+.ui-image--version-avatar[class*="--size-"],
+.ui-image--version-avatar[class*="--ratio-"] {
+  width: var(--avatar-size, 44px);
+  height: var(--avatar-size, 44px);
+  aspect-ratio: 1 / 1;
+}
+
+.ui-image--version-stories {
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ui-image__story-bars {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline: var(--space-2);
+  z-index: 2;
+  display: flex;
+  padding: var(--space-8);
+  gap: 4px;
+  pointer-events: none;
+}
+
+.ui-image__story-bar {
+  position: relative;
+  flex: 1 1 0;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.35);
+  transition: background-color 140ms ease;
+}
+
+.ui-image__story-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background-color: #ffffff;
+}
+
+.ui-image__story-bar.is-done::after,
+.ui-image__story-bar.is-active::after {
+  transform: scaleX(1);
+}
+
+.ui-image__story-bar.is-animating::after {
+  animation: ui-story-fill var(--story-duration, 4000ms) linear forwards;
+}
+
+@keyframes ui-story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-image__story-bar {
+    transition: none;
+  }
+
+  .ui-image__story-bar.is-animating::after {
+    animation: none;
+    transform: scaleX(1);
+  }
 }

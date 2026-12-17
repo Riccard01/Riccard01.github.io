@@ -18,13 +18,13 @@
   height: 100%;
 }
 
-/* Layout row: carosello orizzontale con scroll-snap centrato e margine laterale ridotto */
+/* Layout row: carosello orizzontale con scroll-snap centrato */
 .experience-carousel--row {
   --side-pad: clamp(15px, 3vw, 40px);
   --slide-width: calc(100vw - (var(--side-pad) * 2) - 24px);
 
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: visible;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--side-pad);
   -webkit-overflow-scrolling: touch;
@@ -38,6 +38,7 @@
 .experience-carousel--row .experience-carousel__track {
   flex-direction: row;
   align-items: stretch;
+  padding-block: var(--space-4);
   padding-inline: var(--side-pad);
   width: max-content;
 }
@@ -46,6 +47,22 @@
   flex: 0 0 auto;
   width: var(--slide-width);
   scroll-snap-align: center;
+}
+
+/* Rotazione sulle slide laterali quando non sono al centro (layout row) */
+.experience-carousel--row:not(.experience-carousel--no-rotate) .experience-carousel__card {
+  transform-origin: center center;
+  will-change: transform;
+  animation: experience-slide-rotate linear both;
+  animation-timeline: view(inline);
+  animation-range: entry 0% exit 100%;
+}
+
+/* Disattivazione esplicita tramite prop */
+.experience-carousel--no-rotate .experience-carousel__card {
+  animation: none;
+  transform: none;
+  will-change: auto;
 }
 
 /* Layout column: lista verticale */
@@ -67,5 +84,24 @@
 @media (min-width: 768px) {
   .experience-carousel--row {
     --slide-width: min(520px, calc(100vw - (var(--side-pad) * 2) - 24px));
+  }
+}
+
+@keyframes experience-slide-rotate {
+  0% {
+    transform: rotate(-4deg) scale(0.96);
+  }
+  50% {
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    transform: rotate(4deg) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-carousel--row .experience-carousel__card {
+    animation: none;
+    transform: none;
   }
 }

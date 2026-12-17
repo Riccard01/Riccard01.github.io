@@ -6,6 +6,7 @@ import {
   type ImageShadow,
   type ImageSize,
   type ImageVersion,
+  type StorySlide,
 } from '../Image/Image';
 import { ListRow, type ListRowProps } from '../ListRow/ListRow';
 import './ExperienceCard.css';
@@ -23,6 +24,8 @@ export interface ExperienceCardProps {
   responsive?: boolean;
   fallbackSrc?: string;
   imageClassName?: string;
+  slides?: StorySlide[];
+  loopStories?: boolean;
 
   title: string;
   titleFontSize?: string;
@@ -46,10 +49,12 @@ export function ExperienceCard({
   ratio = '1:1',
   radius = 'md',
   size = 'full',
-  shadow = 'lg',
+  shadow = 'sm',
   responsive = true,
   fallbackSrc,
   imageClassName = '',
+  slides,
+  loopStories,
   title,
   titleFontSize = 'var(--heading-h3)',
   description,
@@ -80,6 +85,8 @@ export function ExperienceCard({
         shadow={shadow}
         responsive={responsive}
         fallbackSrc={fallbackSrc}
+        slides={slides}
+        loopStories={loopStories}
         className={`experience-card__image ${imageClassName}`.trim()}
       />
 
