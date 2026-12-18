@@ -37,10 +37,10 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
+            transform: 'scale(1.10)',
             zIndex: '-1'
           }}
         />
-        <div className="hero-gradient"></div>
         <div className="app-content">
           <h1 className="main-title">
             {titleLines.length > 1

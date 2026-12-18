@@ -8,7 +8,7 @@ export default {
   homepage: {
     title: "Prenota il tuo spazio di paradiso privato",
     subtitle:
-      "Un solo itinerario, mille emozioni: percorsi privati e momenti costruiti interamente sul tuo ritmo. Stay Leggero!",
+      "Momenti costruiti interamente sul tuo ritmo. Stay Leggero!",
   },
   seo: {
     home: {

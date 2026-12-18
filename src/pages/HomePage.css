@@ -38,10 +38,12 @@ body.page-home #root {
   display: flex;
   align-items: center;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   width: 100%;
-  min-height: 80vh;
-  overflow: visible; /* <--- IMPORTANTE: Cambia da hidden a visible, altrimenti il testo spinto sotto viene tagliato fisicamente dall'Hero stesso */
+  min-height: 100vh;
+  min-height: 100svh;
+  height: 100vh;
+  overflow: hidden;
   z-index: 10;
 }
 
@@ -53,18 +55,6 @@ body.page-home #root {
   object-fit: cover;
   z-index: 0;
 }
-
-
-.hero-gradient {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 300px;
-  background: linear-gradient(to bottom, rgba(248, 245, 236, 0), #F8F5EC);
-  pointer-events: none;
-}
-
 
 .transfer-gradient {
   position: absolute;
@@ -78,29 +68,27 @@ body.page-home #root {
 
 .app-content {
   display: flex;
-  margin-top: 2rem;
+  margin-top: 5rem;
+  gap: 0;
+  margin-bottom: 0;
   height: fit-content;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
   width: 100%;
   max-width: 1280px;
   text-align: center;
-
-  z-index: 99;              /* <--- AUMENTA QUESTO (es. da 2 a 99) */
-  position: relative;       /* <--- ASSICURATI CHE CI SIA (lo z-index funziona solo con position relative/absolute/fixed) */
+  z-index: 99;
+  position: relative;
   overflow: visible;
-  padding-left: 16px;
-  padding-right: 16px;
-  padding-bottom: -3rem;
-  margin-bottom: -7rem;
+  padding: 0 16px;
 }
 
 .hero-subtitle {
   margin-left: 0;
   margin-bottom: 16px;
   margin-right: 0;
-  color: #031d2e;
+  color: #F8F5EC;
   font-family: 'Work Sans', sans-serif;
   font-size: 20px;
   line-height: 1.8;
@@ -111,18 +99,20 @@ body.page-home #root {
   max-width: 100%;
   overflow-wrap: anywhere;
   word-break: normal;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
 .hero-subtitle p {
   margin: 0 auto;
   max-width: 100%;
+  font-size: 20px;
 }
 
 .main-title {
   font-family: 'Fraunces', serif;
   font-size: clamp(46px, 7.6vw, 52px);
   font-weight: 400;
-  color: #102C37;
+  color: #F8F5EC;
   text-align: center;
   font-style: italic;
   margin: 0;
@@ -132,6 +122,7 @@ body.page-home #root {
   letter-spacing: -1px;
   line-height: 1.06;
   overflow-wrap: anywhere;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 @media screen and (max-width: 480px) {
@@ -146,8 +137,8 @@ body.page-home #root {
   }
 
   .hero-subtitle {
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 14px;
+    line-height: 1.5;
   }
 }
 
@@ -213,12 +204,7 @@ h2 {
 }
 
 @media screen and (min-width: 900px) {
-  .hero-section {
-    min-height: 88vh;
-  }
-
   .app-content {
-    margin-bottom: -5rem;
     padding-inline: 40px;
   }
 

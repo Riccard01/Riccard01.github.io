@@ -6,9 +6,9 @@ export default {
     switchLabel: "Switch language",
   },
   homepage: {
-    title: "Private boat tours in Genoa and Portofino",
+    title: "Book your private\n spot in Paradise",
     subtitle:
-      "One route, a thousand emotions: private itineraries and moments tailored entirely to your own pace. Departures from every port of the Two Gulfs!",
+      "At your own pace",
   },
   seo: {
     home: {
