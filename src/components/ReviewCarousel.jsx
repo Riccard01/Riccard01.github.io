@@ -8,21 +8,42 @@ const DEFAULT_REVIEWS = [
     author: 'Florence Kalle',
     quote:
       'The private boat tour with Riccardo was just absolutely wonderful and for us definitely unique! He’s super friendly, funny, and gave the tour that “dolce vita” vibe.',
-    reviewUrl: 'https://search.google.com/local/writereview',
   },
   {
     id: 'logan',
     author: 'Logan Hale',
     quote:
       'Splendida giornata sul Mar Ligure con Riccardo. Acqua limpida, ritmo rilassato e aperitivo al tramonto indimenticabile.',
-    reviewUrl: 'https://search.google.com/local/writereview',
   },
   {
     id: 'linda',
     author: 'Linda',
     quote:
       'We were able to explore the beautiful village of Camogli at our own rhythm, swim in warm waters, and end the day watching the sunset.',
-    reviewUrl: 'https://search.google.com/local/writereview',
+  },
+  {
+    id: 'christina',
+    author: 'Christina Speth',
+    quote:
+      'Instead of heading back right away, Riccardo took the time to stay and watch the sky with us. That really made the evening special.',
+  },
+  {
+    id: 'marco',
+    author: 'Marco Rossi',
+    quote:
+      'Un’esperienza organizzata alla perfezione. Il mare cristallino, Portofino vista dal lato migliore e un’accoglienza davvero calorosa.',
+  },
+  {
+    id: 'sophie',
+    author: 'Sophie Martin',
+    quote:
+      'A beautiful and relaxed day along the Ligurian coast. Everything felt personal, from the swimming stops to the aperitivo at sunset.',
+  },
+  {
+    id: 'giulia',
+    author: 'Giulia Bianchi',
+    quote:
+      'Una giornata indimenticabile in famiglia. Riccardo ci ha accompagnati scoprendo baie tranquille e angoli incredibili della costa.',
   },
 ];
 
@@ -64,16 +85,6 @@ export function ReviewCarousel({
                 />
               </div>
 
-              {(item.reviewUrl || googleReviewUrl) && (
-                <a
-                  href={item.reviewUrl || googleReviewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="reviews__link"
-                >
-                  Google Review
-                </a>
-              )}
             </article>
           ))}
         </div>

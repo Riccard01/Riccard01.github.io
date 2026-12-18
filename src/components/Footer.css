@@ -37,7 +37,7 @@
   position: relative;
   width: min(100%, 1440px);
   margin: -1px auto 0;
-  padding: clamp(6rem, 36vw, 10rem) clamp(2rem, 8vw, 7rem) 2rem;
+  padding: 0 2rem 8rem 2rem;
 }
 
 .footer-ports {

@@ -10,6 +10,7 @@ import backgroundImg from '../assets/background.jpg'
 import MoodCarousel from '../components/MoodCarousel';
 import ExperienceCard from '../components/ExperienceCard/ExperienceCard';
 import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
+import CustomerStories from '../components/CustomerStories';
 function HomePage({ lang = 'en', setLang = () => {} }) {
   const dict = getLocale(lang);
   const titleLines = (dict.homepage.title || '').split('\n');
@@ -55,6 +56,8 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       <section className="experiences" id="experiences">
       <ExperienceCarousel ariaLabel="Esperienze" />
       </section>
+
+      <CustomerStories lang={lang} />
 
       <ReviewCarousel lang={lang} />
 

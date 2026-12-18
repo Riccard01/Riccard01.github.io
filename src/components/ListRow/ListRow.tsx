@@ -2,6 +2,7 @@ import { type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import './ListRow.css';
 
 export interface ListRowProps {
+  className?: string;
   title: string;
   description?: string;
   leadingIcon?: ReactNode;
@@ -49,6 +50,7 @@ export function estimateTextWidthPx(
 }
 
 export function ListRow({
+  className = '',
   title,
   description,
   leadingIcon,
@@ -81,6 +83,7 @@ export function ListRow({
 
   const rowClasses = [
     'list-row',
+    className,
     align === 'center' ? 'list-row--centered' : '',
     isInteractive ? 'list-row--interactive' : '',
     active ? 'list-row--active' : '',

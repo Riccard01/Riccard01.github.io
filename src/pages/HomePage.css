@@ -102,7 +102,7 @@ body.page-home #root {
   margin-right: 0;
   color: #031d2e;
   font-family: 'Work Sans', sans-serif;
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1.8;
   letter-spacing: 0px;       
   text-align: center;          
@@ -120,9 +120,9 @@ body.page-home #root {
 
 .main-title {
   font-family: 'Fraunces', serif;
-  font-size: clamp(36px, 7.6vw, 52px);
+  font-size: clamp(46px, 7.6vw, 52px);
   font-weight: 400;
-  color: #0a2558;
+  color: #102C37;
   text-align: center;
   font-style: italic;
   margin: 0;

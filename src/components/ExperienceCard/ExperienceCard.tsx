@@ -47,7 +47,7 @@ export function ExperienceCard({
   alt,
   version = 'card',
   ratio = '1:1',
-  radius = 'md',
+  radius = 'full',
   size = 'full',
   shadow = 'sm',
   responsive = true,
@@ -56,7 +56,7 @@ export function ExperienceCard({
   slides,
   loopStories,
   title,
-  titleFontSize = 'var(--heading-h3)',
+  titleFontSize = 'var(--heading-h2)',
   description,
   leadingIcon,
   trailingIcon,
@@ -99,6 +99,7 @@ export function ExperienceCard({
           trailingIcon={trailingIcon}
           onClick={onClick}
           padding={rowPadding}
+          gap = 'large'
         />
       </div>
 

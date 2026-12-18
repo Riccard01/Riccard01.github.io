@@ -6,7 +6,7 @@ export default {
     switchLabel: "Cambia lingua",
   },
   homepage: {
-    title: "Tour privati in barca a Genova e Portofino",
+    title: "Prenota il tuo spazio di paradiso privato",
     subtitle:
       "Un solo itinerario, mille emozioni: percorsi privati e momenti costruiti interamente sul tuo ritmo. Stay Leggero!",
   },
