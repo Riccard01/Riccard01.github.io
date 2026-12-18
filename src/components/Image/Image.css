@@ -95,7 +95,8 @@
 .ui-image--version-stories {
   cursor: pointer;
   user-select: none;
-  touch-action: pan-y;
+  -webkit-user-select: none;
+  touch-action: pan-x pan-y;
 }
 
 .ui-image__story-bars {
