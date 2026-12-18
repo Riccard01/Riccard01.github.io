@@ -6,6 +6,7 @@ import ReviewCarousel from '../components/ReviewCarousel';
 import Faq from '../components/Faq';
 import marian from '../assets/marian.webp';
 import { getLocale } from '../utils/locale';
+import backgroundImg from '../assets/background.jpg'
 import MoodCarousel from '../components/MoodCarousel';
 import ExperienceCard from '../components/ExperienceCard/ExperienceCard';
 import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
@@ -23,7 +24,7 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       <Navbar lang={lang} setLang={setLang} />
       <section className="hero-section" id="about">
         <img
-          src={marian}
+          src={backgroundImg}
           alt="Marian boat"
           loading="eager"
           fetchPriority="high"

@@ -1,6 +1,6 @@
 import React from 'react';
 import './Navbar.css';
-import meAvatar from '../assets/me.webp';
+import phoneIcon from '../assets/phone.svg';
 import logo from '../assets/logo.svg';
 import { getLocale, LANGUAGE_OPTIONS } from '../utils/locale';
 import { trackWhatsAppClick } from '../utils/googleAdsConversions';
@@ -39,8 +39,8 @@ function Navbar({ lang = 'en', setLang = () => {} }) {
             </select>
 
             <button className="nav-whatsapp" onClick={openWhatsApp}>
-              <span dir="auto">{t.whatsappUs}</span>
-              <img src={meAvatar} alt="Riccardo" className="whatsapp-avatar" />
+              {/* <span dir="auto">{t.whatsappUs}</span> */}
+              <img src={phoneIcon} alt="Riccardo" className="whatsapp-avatar" />
             </button>
           </div>
         </div>

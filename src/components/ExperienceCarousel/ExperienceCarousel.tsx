@@ -7,6 +7,25 @@ import cheersImg from '../../assets/cheers.jpg';
 import imperialeImg from '../../assets/imperiale.png';
 import spumanteImg from '../../assets/spumante.jpg';
 import boxImg from '../../assets/box.jpg';
+import allingleseImg from '../../assets/allinglese.jpg'
+import festeggiataImg from '../../assets/festeggiata.jpg'
+import michelangeloImg from '../../assets/michelangelo.jpg'
+import aperitivorImg from '../../assets/aperitivor.webp'
+import bocconeImg from '../../assets/boccone.jpg'
+import meapeImg from '../../assets/meape.webp'
+import boccadasseImg from '../../assets/boccadasse.jpg'
+import delfinoImg from '../../assets/delfino.jpg'
+import aperitivoImg from '../../assets/aperitivo.webp'
+import deliverImg from '../../assets/deliver.jpg'
+
+
+import Img from '../../assets/clone.webp'
+
+
+
+
+
+
 import './ExperienceCarousel.css';
 
 export type ExperienceCarouselLayout = 'row' | 'column';
@@ -34,7 +53,16 @@ const DEFAULT_ITEMS: ExperienceCarouselItem[] = [
     slides: [
       { src: cheersImg, alt: 'Aperitivo al tramonto — brindisi' },
       { src: spumanteImg, alt: 'Aperitivo al tramonto — calici' },
-      { src: imperialeImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: boxImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: bocconeImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: michelangeloImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: delfinoImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: meapeImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: boccadasseImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: aperitivorImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: deliverImg, alt: 'Aperitivo al tramonto — vista costa' },
+      { src: aperitivoImg, alt: 'Aperitivo al tramonto — vista costa' },
+
     ],
     version: 'stories',
     ratio: '1:1',
@@ -47,7 +75,12 @@ const DEFAULT_ITEMS: ExperienceCarouselItem[] = [
     id: 'compleanno',
     src: spumanteImg,
     alt: 'Feste di compleanno',
-    version: 'card',
+    slides: [
+      { src: cheersImg, alt: 'Aperitivo al tramonto — brindisi' },
+      { src: allingleseImg, alt: 'Aperitivo al tramonto — calici' },
+      { src: festeggiataImg, alt: 'Aperitivo al tramonto — vista costa' },
+    ],
+    version: 'stories',
     ratio: '1:1',
     radius: 'md',
     size: 'full',
