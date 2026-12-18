@@ -6,7 +6,7 @@
 
 .experience-carousel__track {
   display: flex;
-  gap: var(--space-6);
+  gap: 12px;
 }
 
 .experience-carousel__slide {
@@ -21,7 +21,7 @@
 /* Layout row: carosello orizzontale con scroll-snap centrato */
 .experience-carousel--row {
   --side-pad: clamp(15px, 3vw, 40px);
-  --slide-width: calc(100vw - (var(--side-pad) * 2) - 24px);
+  --slide-width: min(var(--image-size-xl), calc(100vw - (var(--side-pad) * 2) - 24px));
 
   overflow-x: auto;
   overflow-y: visible;
@@ -79,12 +79,6 @@
 
 .experience-carousel--column .experience-carousel__slide {
   width: 100%;
-}
-
-@media (min-width: 768px) {
-  .experience-carousel--row {
-    --slide-width: min(520px, calc(100vw - (var(--side-pad) * 2) - 24px));
-  }
 }
 
 @keyframes experience-slide-rotate {
