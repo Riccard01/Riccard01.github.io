@@ -11,6 +11,14 @@ import {
 import { ListRow, type ListRowProps } from '../ListRow/ListRow';
 import './ExperienceCard.css';
 
+export interface ExperienceCardAction {
+  label: string;
+  href?: string;
+  onClick?: () => void;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+}
+
 export interface ExperienceCardProps {
   src?: string;
   srcSet?: string;
@@ -21,12 +29,14 @@ export interface ExperienceCardProps {
   radius?: ImageRadius;
   size?: ImageSize;
   shadow?: ImageShadow;
+  innerStroke?: boolean;
   responsive?: boolean;
   fallbackSrc?: string;
   imageClassName?: string;
   slides?: StorySlide[];
   loopStories?: boolean;
 
+  eyebrow?: string;
   title: string;
   titleFontSize?: string;
   description?: string;
@@ -34,6 +44,9 @@ export interface ExperienceCardProps {
   trailingIcon?: ReactNode;
   onClick?: () => void;
   rowPadding?: ListRowProps['padding'];
+
+  actions?: ExperienceCardAction[];
+  showDivider?: boolean;
 
   maxWidth?: string;
   className?: string;
@@ -49,12 +62,14 @@ export function ExperienceCard({
   ratio = '1:1',
   radius = 'full',
   size = 'full',
-  shadow = 'sm',
+  shadow = 'drop',
+  innerStroke = true,
   responsive = true,
   fallbackSrc,
   imageClassName = '',
   slides,
   loopStories,
+  eyebrow,
   title,
   titleFontSize = 'var(--heading-h2)',
   description,
@@ -62,6 +77,8 @@ export function ExperienceCard({
   trailingIcon,
   onClick,
   rowPadding = 'none',
+  actions = [],
+  showDivider,
   maxWidth,
   className = '',
   footer,
@@ -70,6 +87,9 @@ export function ExperienceCard({
   const cardStyle: CSSProperties | undefined = maxWidth
     ? ({ '--experience-card-max-width': maxWidth } as CSSProperties)
     : undefined;
+
+  const hasActions = actions.length > 0;
+  const shouldShowDivider = showDivider ?? hasActions;
 
   return (
     <article className={cardClasses} style={cardStyle}>
@@ -83,6 +103,7 @@ export function ExperienceCard({
         radius={radius}
         size={size}
         shadow={shadow}
+        innerStroke={innerStroke}
         responsive={responsive}
         fallbackSrc={fallbackSrc}
         slides={slides}
@@ -91,6 +112,10 @@ export function ExperienceCard({
       />
 
       <div className="experience-card__content">
+        {eyebrow && (
+          <span className="experience-card__eyebrow">{eyebrow}</span>
+        )}
+
         <ListRow
           title={title}
           titleFontSize={titleFontSize}
@@ -99,11 +124,55 @@ export function ExperienceCard({
           trailingIcon={trailingIcon}
           onClick={onClick}
           padding={rowPadding}
-          gap = 'large'
+          gap="large"
         />
       </div>
 
-      {footer && <div className="experience-card__footer">{footer}</div>}
+      {(shouldShowDivider || hasActions || footer) && (
+        <div className="experience-card__footer">
+          {shouldShowDivider && (
+            <hr className="experience-card__divider" aria-hidden="true" />
+          )}
+
+          {hasActions && (
+            <div className="experience-card__actions">
+              {actions.map((action) => {
+                const variantClass = `experience-card__action--${
+                  action.variant ?? 'secondary'
+                }`;
+
+                if (action.href) {
+                  return (
+                    <a
+                      key={action.label}
+                      href={action.href}
+                      onClick={action.onClick}
+                      className={`experience-card__action ${variantClass}`}
+                      target={action.external ? '_blank' : undefined}
+                      rel={action.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {action.label}
+                    </a>
+                  );
+                }
+
+                return (
+                  <button
+                    key={action.label}
+                    type="button"
+                    onClick={action.onClick}
+                    className={`experience-card__action ${variantClass}`}
+                  >
+                    {action.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {footer}
+        </div>
+      )}
     </article>
   );
 }

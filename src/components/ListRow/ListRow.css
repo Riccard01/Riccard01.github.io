@@ -41,7 +41,7 @@
 }
 
 .list-row--gap-large .list-row__content {
-  gap: var(--space-3);
+  gap: var(--space-6);
 }
 
 .list-row__title {
@@ -219,4 +219,17 @@
 .list-row--text-align-center .list-row__title {
   width: 100%;
   text-align: center;
+}
+
+.list-row__title {
+  font-weight: 400;
+  font-variation-settings: "wght" 400, "SOFT" 0, "WONK" 1, "opsz" 23.8;
+}
+
+.list-row__description {
+  line-height: 32px;
+}
+
+.list-row__title {
+  letter-spacing: -1.1px;
 }

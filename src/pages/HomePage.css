@@ -183,7 +183,7 @@ h2 {
 .experiences {
   width: 100%;
   padding-top: 3rem;
-  padding-bottom: 9rem;
+  padding-bottom: 3rem;
   background-color: #F8F5EC;
   position: relative;
   z-index: 1;
@@ -227,4 +227,20 @@ h2 {
   .experiences-content {
     margin: 0 auto;
   }
+}
+
+.experiences {
+  position: relative;
+  overflow: visible;
+}
+
+.experiences__trace {
+  position: absolute;
+  left: 0;
+  bottom: -160px;
+  transform: scale(2);
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
 }

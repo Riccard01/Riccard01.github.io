@@ -10,6 +10,7 @@ import backgroundImg from '../assets/background.jpg'
 import MoodCarousel from '../components/MoodCarousel';
 import ExperienceCard from '../components/ExperienceCard/ExperienceCard';
 import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
+import liguriaTraceSvg from '../assets/liguria-trace.svg'
 import CustomerStories from '../components/CustomerStories';
 function HomePage({ lang = 'en', setLang = () => {} }) {
   const dict = getLocale(lang);
@@ -55,9 +56,13 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
 
       <section className="experiences" id="experiences">
       <ExperienceCarousel ariaLabel="Esperienze" />
+        <img
+          src={liguriaTraceSvg}
+          alt=""
+          aria-hidden="true"
+          className="experiences__trace"
+        />
       </section>
-
-      <CustomerStories lang={lang} />
 
       <ReviewCarousel lang={lang} />
 

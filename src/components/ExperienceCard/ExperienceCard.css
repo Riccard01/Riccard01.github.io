@@ -1,5 +1,8 @@
 .experience-card {
   --experience-card-max-width: min(100%, 420px);
+  --experience-divider-color: rgb(0 0 0 / 5%);
+  --experience-divider-width: 6.8px; /* o 6.8px se vuoi riprodurre esattamente il Weight del Figma */
+  --experience-divider-margin: var(--space-4) 0;
 
   display: flex;
   flex-direction: column;
@@ -15,18 +18,62 @@
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-6);
+  margin-bottom: 0;
   font-size: var(--text-xs);
   min-width: 0;
 }
 
+.experience-card__eyebrow {
+  font-size: var(--text-md);
+  margin: 5px 0 10px 0;
+  letter-spacing: var(--tracking-wide, 0.12em);
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+  color: #FB4F3F;
+}
+
+.experience-card__divider {
+  width: 100%;
+  height: 0;
+  margin: var(--experience-divider-margin);
+  border: 0;
+  border-top: var(--experience-divider-width) solid var(--experience-divider-color);
+}
+
 .experience-card__footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-2);
+  width: 100%;
+  padding: 0 16px 16px;
   font-size: var(--text-xxs);
   color: var(--text-secondary);
-  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.experience-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.experience-card__action {
+  padding: 0 0 var(--space-1);
+  border: 0;
+  background: none;
+  font-size: var(--text-md);
+  letter-spacing: var(--tracking-wide, 0.12em);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.experience-card__action--primary {
+  color: var(--text-primary, currentColor);
+  border-bottom: var(--border-width) solid currentColor;
+}
+
+.experience-card__action--secondary {
+  color: var(--text-secondary);
 }

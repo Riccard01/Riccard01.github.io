@@ -6,9 +6,9 @@ export default {
     switchLabel: "Switch language",
   },
   homepage: {
-    title: "Book your private\n spot in Paradise",
+    title: "Your private\n spot in Paradise",
     subtitle:
-      "At your own pace",
+      "Private charter and authentic experiences",
   },
   seo: {
     home: {

@@ -1,2 +1,17 @@
 // TODO(i18n): finire i file locale delle altre lingue
 // FIXME(locale): sistemare il fallback nel componente
+// In ExperienceCarousel.tsx traduci i testi, eyebrow: ad esempio.
+
+   {
+    id: 'imperiale',
+    src: imperialeImg,
+    alt: 'Romantic escape',
+    eyebrow: 'PER LA FAMIGLIA',
+    version: 'plain',
+    ratio: '1:1',
+    radius: 'xl',
+    size: 'xl',
+    title: 'Romantic escape',
+    description:
+      "Navigazione tiepida verso il tavolo per due a capo dei due golfi, la scelta più gettonata dell'estate!",
+  },

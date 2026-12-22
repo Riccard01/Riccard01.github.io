@@ -11,7 +11,7 @@ export type ImageVersion = 'cover' | 'card' | 'plain' | 'avatar' | 'stories';
 export type ImageAspectRatio = '16:9' | '9:16' | '1:1' | 'auto';
 export type ImageRadius = 'none' | 'sm' | 'md' | 'lg' | 'full' | 'xl';
 export type ImageSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
-export type ImageShadow = 'none' | 'sm' | 'md' | 'lg';
+export type ImageShadow = 'none' | 'sm' | 'md' | 'lg' | 'drop';
 
 export interface StorySlide {
   src: string;
@@ -28,6 +28,7 @@ export interface ImageProps {
   radius?: ImageRadius;
   size?: ImageSize;
   shadow?: ImageShadow;
+  innerStroke?: boolean;
   responsive?: boolean;
   className?: string;
   fallbackSrc?: string;
@@ -74,6 +75,7 @@ const SHADOW_CLASS: Record<ImageShadow, string> = {
   sm: 'ui-image--shadow-sm',
   md: 'ui-image--shadow-md',
   lg: 'ui-image--shadow-lg',
+  drop: 'ui-image--shadow-drop',
 };
 
 const TAP_MOVE_THRESHOLD = 8;
@@ -89,6 +91,7 @@ export function Image({
   radius = 'none',
   size = 'md',
   shadow = 'sm',
+  innerStroke = false,
   responsive = true,
   className = '',
   fallbackSrc,
@@ -212,6 +215,7 @@ export function Image({
     RADIUS_CLASS[resolvedRadius],
     SIZE_CLASS[size],
     SHADOW_CLASS[shadow],
+    innerStroke ? 'ui-image--inner-stroke' : '',
     responsive ? 'ui-image--responsive' : '',
     className,
   ]

@@ -6,9 +6,9 @@ export default {
     switchLabel: "Cambia lingua",
   },
   homepage: {
-    title: "Prenota il tuo spazio di paradiso privato",
+    title: "Il tuo spazio \n di paradiso privato",
     subtitle:
-      "Momenti costruiti interamente sul tuo ritmo. Stay Leggero!",
+      "Noleggio barche ed esperienze autentiche",
   },
   seo: {
     home: {
