@@ -13,6 +13,45 @@
   min-width: 0;
 }
 
+.experience-card__media {
+  position: relative;
+  width: 100%;
+}
+
+.experience-card__image-action,
+.experience-detail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: capitalize;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.experience-card__image-action {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+}
+
+.experience-card__image-action:focus-visible,
+.experience-detail-button:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
 .experience-card__content {
   display: flex;
   flex-direction: column;

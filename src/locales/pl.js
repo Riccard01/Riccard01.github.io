@@ -53,7 +53,7 @@ export default {
       },
       {
         id: "4",
-        title: "Dolce Vita",
+        title: "Romantyczny rejs: Punta Chiappa",
         time: "17:00-22:00",
         guests: "Max 5",
         price: "Od 600 € za grupe",

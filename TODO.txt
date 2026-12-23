@@ -15,3 +15,6 @@
     description:
       "Navigazione tiepida verso il tavolo per due a capo dei due golfi, la scelta più gettonata dell'estate!",
   },
+
+- CONTROLLA LA COPY DELLE PAGINE DI APPROFONDIMENTO
+CHE SIANO COERENTI CON LE IMMAGINI

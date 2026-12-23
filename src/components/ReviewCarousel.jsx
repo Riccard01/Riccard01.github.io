@@ -92,6 +92,7 @@ export function ReviewCarousel({
   const rafRef = useRef(null);
   const lastTimeRef = useRef(0);
   const scrollPosRef = useRef(0);
+  const loopWidthRef = useRef(0);
   const pausedRef = useRef(false);
   const isProgrammaticScrollRef = useRef(false);
   const resumeTimerRef = useRef(null);
@@ -110,15 +111,28 @@ export function ReviewCarousel({
     [reviews, hasLoop]
   );
 
-  const getLoopWidth = useCallback(() => {
+  const getLoopWidth = useCallback(() => loopWidthRef.current, []);
+
+  useEffect(() => {
     const track = trackRef.current;
-    if (!track) return 0;
-    const firstClone = track.querySelector('[data-copy="b"]');
-    if (firstClone) {
-      return firstClone.offsetLeft - track.offsetLeft;
+    if (!track || !hasLoop) {
+      loopWidthRef.current = 0;
+      return;
     }
-    return track.scrollWidth / 2;
-  }, []);
+
+    const updateLoopWidth = () => {
+      const firstClone = track.querySelector('[data-copy="b"]');
+      loopWidthRef.current = firstClone
+        ? firstClone.offsetLeft - track.offsetLeft
+        : track.scrollWidth / 2;
+    };
+
+    updateLoopWidth();
+    const resizeObserver = new ResizeObserver(updateLoopWidth);
+    resizeObserver.observe(track);
+
+    return () => resizeObserver.disconnect();
+  }, [hasLoop, renderedReviews]);
 
   const normalizeScrollLeft = useCallback(
     (list) => {
@@ -175,6 +189,8 @@ export function ReviewCarousel({
 
     scrollPosRef.current = list.scrollLeft;
 
+    let isVisible = false;
+
     const tick = (now) => {
       if (!lastTimeRef.current) lastTimeRef.current = now;
       const dt = Math.min((now - lastTimeRef.current) / 1000, 0.1);
@@ -193,10 +209,52 @@ export function ReviewCarousel({
       rafRef.current = window.requestAnimationFrame(tick);
     };
 
-    rafRef.current = window.requestAnimationFrame(tick);
+    const stopAnimation = () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      lastTimeRef.current = 0;
+    };
+
+    const startAnimation = () => {
+      if (rafRef.current === null && isVisible && !document.hidden) {
+        rafRef.current = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    };
+
+    const intersectionObserver = typeof IntersectionObserver === 'undefined'
+      ? null
+      : new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible) {
+            startAnimation();
+          } else {
+            stopAnimation();
+          }
+        });
+
+    if (intersectionObserver) {
+      intersectionObserver.observe(list);
+    } else {
+      isVisible = true;
+      startAnimation();
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
-      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+      stopAnimation();
+      intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       clearResumeTimer();
     };
   }, [autoScrollSpeed, clearResumeTimer, getLoopWidth, hasLoop, reviews.length]);

@@ -54,7 +54,7 @@ export default {
       },
       {
         id: "4",
-        title: "Dolce Vita",
+        title: "عطلة رومانسية: بونتا كياپا",
         time: "17:00-22:00",
         guests: "حتى 5",
         price: "ابتداء من 600 € للمجموعة",

@@ -53,7 +53,7 @@ export default {
       },
       {
         id: "4",
-        title: "Dolce Vita",
+        title: "Romantische Auszeit: Punta Chiappa",
         time: "17:00-22:00",
         guests: "Max 5",
         price: "Ab 600 € pro Gruppe",

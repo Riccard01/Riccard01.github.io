@@ -1,6 +1,6 @@
 import './MoodCarousel.css';
 
-import one from '../assets/new/1.jpg';
+import one from '../assets/optimized/experience-aperitivo-1280.webp';
 import two from '../assets/new/2.jpg';
 import three from '../assets/new/3.jpg';
 import four from '../assets/new/4.jpg';

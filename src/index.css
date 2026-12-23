@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Work+Sans:wght@400;500;600;700&display=swap');
-
 *,
 *::before,
 *::after {
+  box-sizing: border-box;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -33,9 +32,13 @@ a:hover {
 
 body {
   margin: 0;
-  min-width: 320px;
   background-color: #F8F5EC;
   color: var(--text-primary, #111111);
+}
+
+img,
+video {
+  max-width: 100%;
 }
 
 h1 {

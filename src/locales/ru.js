@@ -53,7 +53,7 @@ export default {
       },
       {
         id: "4",
-        title: "Dolce Vita",
+        title: "Романтический отдых: Пунта-Кьяппа",
         time: "17:00-22:00",
         guests: "Макс. 5",
         price: "От 600 € за группу",

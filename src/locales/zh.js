@@ -53,7 +53,7 @@ export default {
       },
       {
         id: "4",
-        title: "Dolce Vita",
+        title: "浪漫之旅：蓬塔基亚帕",
         time: "17:00-22:00",
         guests: "最多 5 人",
         price: "每团 600 € 起",

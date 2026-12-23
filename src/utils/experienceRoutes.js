@@ -3,7 +3,8 @@ export const EXPERIENCE_SLUG_BY_ID = {
   '1': 'crociera-gourmet-tramonto',
   '2': 'transfer-privato',
   '3': 'stella-maris-camogli',
-  '4': 'dolce-vita',
+  '4': 'romantic-escape-punta-chiappa',
+  '5': 'romantic-escape-san-fruttuoso',
 };
 
 const EXPERIENCE_ID_BY_SLUG = {
@@ -16,6 +17,8 @@ const EXPERIENCE_ID_BY_SLUG = {
   'stella-maris-camogli': '3',
   'stella-maris-camogli-2026': '3',
   'stella-maris-camogli-event': '3',
+  'romantic-escape-punta-chiappa': '4',
+  'romantic-escape-san-fruttuoso': '5',
   'dolce-vita': '4',
   'dolce-vita-tour': '4',
 };

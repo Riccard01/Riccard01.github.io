@@ -1,0 +1,18 @@
+.related-experiences {
+  width: 100%;
+}
+
+.experience-carousel--white-stroke .ui-image--inner-stroke::after {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+  mix-blend-mode: normal;
+}
+
+.experience-carousel--white-stroke .list-row__title,
+.experience-carousel--white-stroke .list-row__description {
+  color: #ebe4df;
+}
+
+.experience-carousel--white-stroke .experience-card__image-action {
+  background: #ffffff;
+  color: #000000;
+}

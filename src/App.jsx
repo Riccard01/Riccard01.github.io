@@ -6,7 +6,7 @@ import './App.css';
 import { DEFAULT_LANG, getLocale, LOCALES } from './utils/locale';
 import { getExperienceIdFromSlug, getExperienceSlugById } from './utils/experienceRoutes';
 import { getSeoUi } from './locales/seoUi';
-import lighthouse from './assets/new/faro_portofino.jpg';
+import lighthouse from './assets/optimized/footer-lighthouse-1600.webp';
 
 const Book = lazy(() => import('./pages/Book'));
 const ExperienceDetailPage = lazy(() => import('./pages/ExperienceDetailPage'));

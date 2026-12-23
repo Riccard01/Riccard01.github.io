@@ -45,6 +45,7 @@ export interface ExperienceCardProps {
   onClick?: () => void;
   rowPadding?: ListRowProps['padding'];
 
+  imageAction?: ExperienceCardAction;
   actions?: ExperienceCardAction[];
   showDivider?: boolean;
 
@@ -77,6 +78,7 @@ export function ExperienceCard({
   trailingIcon,
   onClick,
   rowPadding = 'none',
+  imageAction,
   actions = [],
   showDivider,
   maxWidth,
@@ -93,23 +95,44 @@ export function ExperienceCard({
 
   return (
     <article className={cardClasses} style={cardStyle}>
-      <Image
-        src={src}
-        srcSet={srcSet}
-        sizes={sizes}
-        alt={alt}
-        version={version}
-        ratio={ratio}
-        radius={radius}
-        size={size}
-        shadow={shadow}
-        innerStroke={innerStroke}
-        responsive={responsive}
-        fallbackSrc={fallbackSrc}
-        slides={slides}
-        loopStories={loopStories}
-        className={`experience-card__image ${imageClassName}`.trim()}
-      />
+      <div className="experience-card__media">
+        <Image
+          src={src}
+          srcSet={srcSet}
+          sizes={sizes}
+          alt={alt}
+          version={version}
+          ratio={ratio}
+          radius={radius}
+          size={size}
+          shadow={shadow}
+          innerStroke={innerStroke}
+          responsive={responsive}
+          fallbackSrc={fallbackSrc}
+          slides={slides}
+          loopStories={loopStories}
+          className={`experience-card__image ${imageClassName}`.trim()}
+        />
+        {imageAction?.href ? (
+          <a
+            href={imageAction.href}
+            onClick={imageAction.onClick}
+            className="experience-card__image-action"
+            target={imageAction.external ? '_blank' : undefined}
+            rel={imageAction.external ? 'noopener noreferrer' : undefined}
+          >
+            {imageAction.label}
+          </a>
+        ) : imageAction ? (
+          <button
+            type="button"
+            onClick={imageAction.onClick}
+            className="experience-card__image-action"
+          >
+            {imageAction.label}
+          </button>
+        ) : null}
+      </div>
 
       <div className="experience-card__content">
         {eyebrow && (

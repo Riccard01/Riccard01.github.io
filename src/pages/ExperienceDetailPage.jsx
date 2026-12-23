@@ -11,7 +11,6 @@ import { getExperienceUi } from '../locales/experienceUi';
 import { trackWhatsAppClick } from '../utils/googleAdsConversions';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import img4 from '../assets/mariana.webp';
-import boccadasseImg from '../assets/boccadasse.jpg';
 import marianImg from '../assets/marian.webp';
 import florenceImg from '../assets/florence.webp';
 import camoVideo from '../assets/camo.mp4';
@@ -29,6 +28,9 @@ import fallbackPortImg from '../assets/camo.webp';
 import clockIcon from '../assets/clock_dark.svg';
 import guestsIcon from '../assets/guests_dark.svg';
 import GourmetSunsetCruisePage from './GourmetSunsetCruisePage';
+import RomanticEscapePuntaChiappaPage from './RomanticEscapePuntaChiappaPage';
+import RomanticEscapeSanFruttuosoPage from './RomanticEscapeSanFruttuosoPage';
+import RelatedExperiences from '../components/RelatedExperiences/RelatedExperiences';
 import './ExperienceDetailPage.css';
 
 const HERO_IMAGE_BY_EXPERIENCE_ID = {
@@ -806,102 +808,6 @@ function getDolceVitaContent(lang) {
   return localizeDolceVita(lang, getBaseDolceVitaContent(lang));
 }
 
-function RomanticEscapePage({
-  lang,
-  setLang,
-  experience,
-  bookingPath,
-  openWhatsApp,
-  pageUi,
-}) {
-  const dict = getLocale(lang);
-  const content = dict.editorialDetails?.romantic || getLocale('en').editorialDetails.romantic;
-
-  return (
-    <>
-      <Navbar lang={lang} setLang={setLang} />
-      <main className="experience-detail-page editorial-detail-page editorial-detail-page--romantic">
-        <section className="editorial-hero">
-          <video
-            className="editorial-hero-media"
-            src={camoVideo}
-            poster={florenceImg}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label={experience.title}
-          />
-          <div className="editorial-hero-shade" />
-          <div className="editorial-hero-copy">
-            <h1>{experience.title}</h1>
-          </div>
-        </section>
-
-        <section className="editorial-section editorial-intro">
-          <p className="editorial-eyebrow">{content.eyebrow}</p>
-          <h2>{content.title}</h2>
-          <p className="editorial-lead">{content.intro}</p>
-          {content.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </section>
-
-        <section className="editorial-section editorial-story">
-          <img src={boccadasseImg} alt={content.storyTitle} loading="lazy" decoding="async" />
-          <div>
-            <h2>{content.storyTitle}</h2>
-            <p>{content.storyText}</p>
-          </div>
-        </section>
-
-        <section className="editorial-gallery editorial-gallery--three" aria-label={content.storyTitle}>
-          <img src={img4} alt={experience.title} loading="lazy" decoding="async" />
-          <img src={boccadasseImg} alt={content.storyTitle} loading="lazy" decoding="async" />
-          <img src={puntaChiappaImg} alt="Punta Chiappa" loading="lazy" decoding="async" />
-        </section>
-
-        <section className="editorial-section editorial-includes">
-          <h2>{content.includedTitle}</h2>
-          <ul>
-            {content.included.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-          <h3>{content.notIncludedTitle}</h3>
-          <ul className="editorial-excludes">
-            {content.notIncluded.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-
-        <section className="editorial-section editorial-faq">
-          <p className="editorial-eyebrow">{content.eyebrow}</p>
-          <h2>{content.faqTitle}</h2>
-          <div className="editorial-faq-list">
-            {content.faqs.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className="editorial-cta">
-          <h2>{pageUi.book}</h2>
-          <p>{experience.desc}</p>
-          <div>
-            <Link to={bookingPath} className="editorial-cta-primary">{pageUi.book}</Link>
-            <button type="button" className="editorial-cta-secondary" onClick={openWhatsApp}>
-              {pageUi.request}
-            </button>
-          </div>
-        </section>
-      </main>
-      <Footer lang={lang} />
-    </>
-  );
-}
-
 const EXPERIENCE_DETAIL_CONTENT = {
   it: {
     '0': {
@@ -1257,10 +1163,23 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
   const dict = getLocale(lang);
   const pageUi = getExperienceUi(lang);
   const t = dict.experienceCarousel;
-  const [selectedPortIndex, setSelectedPortIndex] = useState(0);
+  const [selectedPortState, setSelectedPortState] = useState({ context: null, index: 0 });
   const heroVideoRef = useRef(null);
 
   const resolvedExperienceId = getExperienceIdFromSlug(slug);
+  const portSelectionContext = `${resolvedExperienceId}:${lang}`;
+  const selectedPortIndex = selectedPortState.context === portSelectionContext
+    ? selectedPortState.index
+    : 0;
+  const setSelectedPortIndex = (nextIndex) => {
+    setSelectedPortState((previous) => {
+      const currentIndex = previous.context === portSelectionContext ? previous.index : 0;
+      return {
+        context: portSelectionContext,
+        index: typeof nextIndex === 'function' ? nextIndex(currentIndex) : nextIndex,
+      };
+    });
+  };
   const experience = (t.experiences || []).find((exp) => exp.id === resolvedExperienceId);
 
   useEffect(() => {
@@ -1269,10 +1188,6 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
       document.body.classList.remove('page-experience-detail');
     };
   }, []);
-
-  useEffect(() => {
-    setSelectedPortIndex(0);
-  }, [resolvedExperienceId, lang]);
 
   useEffect(() => {
     if (resolvedExperienceId !== '0' && resolvedExperienceId !== '3' && resolvedExperienceId !== '4') return;
@@ -1376,6 +1291,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             <div className="experience-hero-content">
               {renderHeroMeta()}
               <h1>{experience.title}</h1>
+              <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
               <div className="experience-hero-cta-row">
                 <Link to={bookingPath} className="experience-primary-cta">{pageUi.book}</Link>
                 <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>{pageUi.request}</button>
@@ -1383,7 +1299,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             </div>
           </section>
 
-          <section className="experience-detail-shell">
+          <section className="experience-detail-shell" id="experience-detail-content">
             <article className="experience-info-card experience-intro-card">
               <h2>{pageUi.details}</h2>
               <p>{experience.desc}</p>
@@ -1413,6 +1329,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
           <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>WhatsApp</button>
         </div>
         <PrivateTransfer lang={lang} />
+        <RelatedExperiences lang={lang} experienceId={resolvedExperienceId} />
         <Footer lang={lang} />
       </>
     );
@@ -1458,6 +1375,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             <div className="experience-hero-content rainbow-hero-content">
               {renderHeroMeta(rainbowDetail.heroFacts)}
               <h1>{experience.title}</h1>
+              <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
 
               <div className="experience-hero-cta-row">
                 <Link to={bookingPath} className="experience-primary-cta">
@@ -1470,7 +1388,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             </div>
           </section>
 
-          <section className="experience-detail-shell rainbow-shell">
+          <section className="experience-detail-shell rainbow-shell" id="experience-detail-content">
             <article className="experience-info-card experience-intro-card">
               <h2>{rainbowDetail.introTitle}</h2>
               {(rainbowDetail.intro || []).map((paragraph) => (
@@ -1583,6 +1501,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
         </div>
 
         <PrivateTransfer lang={lang} />
+        <RelatedExperiences lang={lang} experienceId={resolvedExperienceId} />
         <Footer lang={lang} />
       </>
     );
@@ -1590,12 +1509,25 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
 
   if (resolvedExperienceId === '4') {
     return (
-      <RomanticEscapePage
+      <RomanticEscapePuntaChiappaPage
         lang={lang}
         setLang={setLang}
         experience={experience}
-        bookingPath={bookingPath}
         openWhatsApp={openWhatsApp}
+        bookingPath={bookingPath}
+        pageUi={pageUi}
+      />
+    );
+  }
+
+  if (resolvedExperienceId === '5') {
+    return (
+      <RomanticEscapeSanFruttuosoPage
+        lang={lang}
+        setLang={setLang}
+        experience={experience}
+        openWhatsApp={openWhatsApp}
+        bookingPath={bookingPath}
         pageUi={pageUi}
       />
     );
@@ -1628,6 +1560,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             <div className="experience-hero-content dolce-vita-hero-content">
               {renderHeroMeta(dolceVitaDetail.heroFacts)}
               <h1>{dolceVitaDetail.name}</h1>
+              <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
 
               <div className="experience-hero-cta-row">
                 <Link to={bookingPath} className="experience-primary-cta">
@@ -1640,7 +1573,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             </div>
           </section>
 
-          <section className="experience-detail-shell dolce-vita-shell">
+          <section className="experience-detail-shell dolce-vita-shell" id="experience-detail-content">
             <article className="experience-info-card experience-intro-card">
               <h2>{dolceVitaDetail.shortDescriptionTitle}</h2>
               {(dolceVitaDetail.shortDescription || []).map((paragraph) => (
@@ -1782,6 +1715,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
         </div>
 
         <PrivateTransfer lang={lang} />
+        <RelatedExperiences lang={lang} experienceId={resolvedExperienceId} />
         <Footer lang={lang} />
       </>
     );
@@ -1832,6 +1766,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
           <div className="experience-hero-content">
             {renderHeroMeta()}
             <h1>{experience.title}</h1>
+            <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
 
             <div className="experience-hero-cta-row">
               {isContactOnlyExperience ? (
@@ -1850,7 +1785,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
           </div>
         </section>
 
-        <section className="experience-info-grid">
+        <section className="experience-info-grid" id="experience-detail-content">
           {detail?.charterType ? (
             <article className="experience-info-card">
               <h2>{pageUi.charter}</h2>
@@ -2029,6 +1964,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
       </main>
 
       <PrivateTransfer lang={lang} />
+      <RelatedExperiences lang={lang} experienceId={resolvedExperienceId} />
       <Footer lang={lang} />
     </>
   );

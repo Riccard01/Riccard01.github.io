@@ -53,7 +53,7 @@ export default {
       },
       {
         id: "4",
-        title: "Dolce Vita",
+        title: "Романтична втеча: Пунта-К’яппа",
         time: "17:00-22:00",
         guests: "Макс. 5",
         price: "Від 600 € за групу",

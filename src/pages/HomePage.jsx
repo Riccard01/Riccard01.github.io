@@ -4,9 +4,9 @@ import Footer from '../components/Footer';
 import './HomePage.css';
 import ReviewCarousel from '../components/ReviewCarousel';
 import Faq from '../components/Faq';
-import marian from '../assets/marian.webp';
 import { getLocale } from '../utils/locale';
-import backgroundImg from '../assets/background.jpg'
+import backgroundImg from '../assets/optimized/home-bg-1247.webp';
+import backgroundImgSmall from '../assets/optimized/home-bg-800.webp';
 import MoodCarousel from '../components/MoodCarousel';
 import ExperienceCard from '../components/ExperienceCard/ExperienceCard';
 import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
@@ -27,6 +27,8 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       <section className="hero-section" id="about">
         <img
           src={backgroundImg}
+          srcSet={`${backgroundImgSmall} 800w, ${backgroundImg} 1247w`}
+          sizes="100vw"
           alt={dict.homepage.heroImageAlt || getLocale('en').homepage.heroImageAlt}
           loading="eager"
           fetchPriority="high"
