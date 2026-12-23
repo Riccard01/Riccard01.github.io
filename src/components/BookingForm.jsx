@@ -374,7 +374,7 @@ function CardPaymentSection({ lang = 'en', clientSecret, form, bookingId, onDone
 
                 <div className="checkout-divider" />
                 <div className="checkout-summary-row checkout-total-row">
-                    <span className="checkout-total-label">Total</span>
+                    <span className="checkout-total-label">{t.total || dict.bookingFooter?.total || ui.total}</span>
                     <span className="checkout-total-amount">€{amountDisplay}</span>
                 </div>
             </div>
@@ -410,7 +410,7 @@ function CardPaymentSection({ lang = 'en', clientSecret, form, bookingId, onDone
                     </span>
                 ) : (
                     <>
-                        Pay €{amountDisplay}
+                        {t.payAndBook || t.pay || ui.pay} €{amountDisplay}
                     </>
                 )}
             </button>

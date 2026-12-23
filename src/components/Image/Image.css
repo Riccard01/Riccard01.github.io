@@ -31,6 +31,7 @@
 
 /* Ratio */
 .ui-image--ratio-16x9 { aspect-ratio: 16 / 9; }
+.ui-image--ratio-19x13 { aspect-ratio: 19 / 13; }
 .ui-image--ratio-9x16 { aspect-ratio: 9 / 16; }
 .ui-image--ratio-1x1  { aspect-ratio: 1 / 1; }
 .ui-image--ratio-auto { aspect-ratio: auto; height: auto; }

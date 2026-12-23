@@ -8,7 +8,7 @@ import {
 import './Image.css';
 
 export type ImageVersion = 'cover' | 'card' | 'plain' | 'avatar' | 'stories';
-export type ImageAspectRatio = '16:9' | '9:16' | '1:1' | 'auto';
+export type ImageAspectRatio = '16:9' | '19:13' | '9:16' | '1:1' | 'auto';
 export type ImageRadius = 'none' | 'sm' | 'md' | 'lg' | 'full' | 'xl';
 export type ImageSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 export type ImageShadow = 'none' | 'sm' | 'md' | 'lg' | 'drop';
@@ -40,6 +40,7 @@ export interface ImageProps {
 
 const RATIO_CLASS: Record<ImageAspectRatio, string> = {
   '16:9': 'ui-image--ratio-16x9',
+  '19:13': 'ui-image--ratio-19x13',
   '9:16': 'ui-image--ratio-9x16',
   '1:1': 'ui-image--ratio-1x1',
   auto: 'ui-image--ratio-auto',

@@ -11,11 +11,10 @@ import { getExperienceUi } from '../locales/experienceUi';
 import { trackWhatsAppClick } from '../utils/googleAdsConversions';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import img4 from '../assets/mariana.webp';
-import img5 from '../assets/aperitivo.webp';
+import boccadasseImg from '../assets/boccadasse.jpg';
 import marianImg from '../assets/marian.webp';
 import florenceImg from '../assets/florence.webp';
 import camoVideo from '../assets/camo.mp4';
-import cinVideo from '../assets/cin.mp4';
 import specialImg from '../assets/special.webp';
 import specialVideo from '../assets/special.mov';
 import portoAnticoImg from '../assets/portoantico.webp';
@@ -29,18 +28,14 @@ import puntaChiappaImg from '../assets/puntachiappa.webp';
 import fallbackPortImg from '../assets/camo.webp';
 import clockIcon from '../assets/clock_dark.svg';
 import guestsIcon from '../assets/guests_dark.svg';
+import GourmetSunsetCruisePage from './GourmetSunsetCruisePage';
 import './ExperienceDetailPage.css';
 
 const HERO_IMAGE_BY_EXPERIENCE_ID = {
   '0': img4,
-  '1': img5,
   '2': marianImg,
   '4': florenceImg,
   '3': specialImg,
-};
-
-const HERO_VIDEO_BY_EXPERIENCE_ID = {
-  '1': cinVideo,
 };
 
 function getPortImage(port) {
@@ -811,6 +806,102 @@ function getDolceVitaContent(lang) {
   return localizeDolceVita(lang, getBaseDolceVitaContent(lang));
 }
 
+function RomanticEscapePage({
+  lang,
+  setLang,
+  experience,
+  bookingPath,
+  openWhatsApp,
+  pageUi,
+}) {
+  const dict = getLocale(lang);
+  const content = dict.editorialDetails?.romantic || getLocale('en').editorialDetails.romantic;
+
+  return (
+    <>
+      <Navbar lang={lang} setLang={setLang} />
+      <main className="experience-detail-page editorial-detail-page editorial-detail-page--romantic">
+        <section className="editorial-hero">
+          <video
+            className="editorial-hero-media"
+            src={camoVideo}
+            poster={florenceImg}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={experience.title}
+          />
+          <div className="editorial-hero-shade" />
+          <div className="editorial-hero-copy">
+            <h1>{experience.title}</h1>
+          </div>
+        </section>
+
+        <section className="editorial-section editorial-intro">
+          <p className="editorial-eyebrow">{content.eyebrow}</p>
+          <h2>{content.title}</h2>
+          <p className="editorial-lead">{content.intro}</p>
+          {content.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </section>
+
+        <section className="editorial-section editorial-story">
+          <img src={boccadasseImg} alt={content.storyTitle} loading="lazy" decoding="async" />
+          <div>
+            <h2>{content.storyTitle}</h2>
+            <p>{content.storyText}</p>
+          </div>
+        </section>
+
+        <section className="editorial-gallery editorial-gallery--three" aria-label={content.storyTitle}>
+          <img src={img4} alt={experience.title} loading="lazy" decoding="async" />
+          <img src={boccadasseImg} alt={content.storyTitle} loading="lazy" decoding="async" />
+          <img src={puntaChiappaImg} alt="Punta Chiappa" loading="lazy" decoding="async" />
+        </section>
+
+        <section className="editorial-section editorial-includes">
+          <h2>{content.includedTitle}</h2>
+          <ul>
+            {content.included.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <h3>{content.notIncludedTitle}</h3>
+          <ul className="editorial-excludes">
+            {content.notIncluded.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+
+        <section className="editorial-section editorial-faq">
+          <p className="editorial-eyebrow">{content.eyebrow}</p>
+          <h2>{content.faqTitle}</h2>
+          <div className="editorial-faq-list">
+            {content.faqs.map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="editorial-cta">
+          <h2>{pageUi.book}</h2>
+          <p>{experience.desc}</p>
+          <div>
+            <Link to={bookingPath} className="editorial-cta-primary">{pageUi.book}</Link>
+            <button type="button" className="editorial-cta-secondary" onClick={openWhatsApp}>
+              {pageUi.request}
+            </button>
+          </div>
+        </section>
+      </main>
+      <Footer lang={lang} />
+    </>
+  );
+}
+
 const EXPERIENCE_DETAIL_CONTENT = {
   it: {
     '0': {
@@ -874,99 +965,6 @@ const EXPERIENCE_DETAIL_CONTENT = {
           name: 'Portofino',
           area: 'Tappa premium',
           mapsUrl: 'https://maps.app.goo.gl/LrZCvqUgcyCTooV57',
-        },
-      ],
-    },
-    '1': {
-      charterType: 'Esperienza privata con skipper dedicato, barca esclusiva per il gruppo',
-      heroFacts: [
-        '18:00–23:00',
-        'Fino a 7 ospiti (15 con doppia barca)',
-      ],
-      introTitle: 'Descrizione',
-      intro: [
-        'Lasciati cullare dalle onde e dal Prosecco nel romantico borgo di Boccadasse. Goditi l’aperitivo italiano firmato ‘Il Genovese’, mentre i delfini danzano intorno a noi e le stelle ci osservano dall’alto.',
-        'Durante il tragitto capita spesso di incontrare i delfini, senza però poterlo garantire.',
-        'La barca resta ormeggiata in rada davanti a Boccadasse per il tramonto e la degustazione gourmet a bordo.',
-      ],
-      includedTitle: 'Cosa è incluso',
-      included: [
-        'Skipper',
-        'Carburante',
-        'Asciugamani a bordo',
-        'Attrezzatura snorkeling',
-        'Degustazione ricca con più portate e finger food',
-        'Prosecco: 3 bottiglie ogni 7 persone incluse nel prezzo',
-        'Foto e video ricordo realizzati dallo staff di bordo',
-      ],
-      excludedTitle: 'Non incluso',
-      excluded: [
-        'Bevande extra oltre le 3 bottiglie incluse ogni 7 persone',
-        'Eventuali trasferimenti',
-        'Mance',
-      ],
-      departureTitle: 'Punto di partenza',
-      departureIntro: 'Imbarco al Porto Antico di Genova. Il ritrovo consigliato è 15-20 minuti prima della partenza delle 18:00.',
-      departureNotes: [
-        'Il punto è comodo da raggiungere in auto, taxi o a piedi dal centro città.',
-        'Se arrivi in auto, considera un po di margine per il parcheggio nelle ore serali.',
-        'In caso di dubbi logistici, ti aiutiamo a coordinare l arrivo prima dell imbarco.',
-      ],
-      departureMapLabel: 'Porto Antico di Genova',
-      departureMapUrl: 'https://maps.app.goo.gl/1KiRd4PbU27GshzT7',
-      departureImageAlt: 'Porto Antico di Genova',
-      routeTitle: 'Rotta',
-      routeIntro: 'Si naviga dal Porto Antico verso Boccadasse, poi si resta in rada per il tramonto e la degustazione.',
-      routeSteps: [
-        'Partenza dal Porto Antico e navigazione costiera.',
-        'Passaggio davanti a Boccadasse con possibilità di avvistare i delfini lungo il tragitto.',
-        'Sosta in rada davanti a Boccadasse per il tramonto e il servizio gourmet.',
-      ],
-      routeCaption: 'Rotta essenziale, senza fretta, pensata per godersi luce, mare e servizio di bordo.',
-      scheduleTitle: 'Orari e durata',
-      schedule: [
-        'Ritrovo: 17:40-17:45 al Porto Antico.',
-        'Partenza: 18:00.',
-        'Durata totale: 5 ore, fino alle 23:00.',
-        'Disponibile tutto l anno: l orario resta coerente, mentre la luce del tramonto varia con la stagione.',
-      ],
-      practicalTitle: 'Consigli pratici',
-      practical: [
-        'Porta una giacca leggera per la sera e scarpe antiscivolo.',
-        'Se vuoi, porta anche la macchina fotografica: foto e video sono già inclusi nello staff di bordo.',
-        'Il menu è fisso e tutto a base di glutine: non è adatto a chi è intollerante al glutine e non è personalizzabile per intolleranze.',
-        'Le bevande extra oltre le tre bottiglie incluse sono disponibili a pagamento.',
-      ],
-      faqTitle: 'Domande frequenti',
-      faqs: [
-        { q: 'Da dove si parte esattamente?', a: 'Dal Porto Antico di Genova, con ritrovo consigliato 15-20 minuti prima della partenza.' },
-        { q: 'Il tour è privato o condiviso con altri gruppi?', a: 'È sempre privato, con barca esclusiva per il vostro gruppo.' },
-        { q: 'Siamo in più di 7 persone, possiamo prenotare comunque?', a: 'Sì, con l opzione combinata che prevede una seconda barca per gruppi fino a 15 persone.' },
-        { q: 'Cosa succede in caso di maltempo?', a: 'Se il meteo non consente l uscita in sicurezza, è previsto il rimborso.' },
-        { q: 'È adatto a bambini e anziani?', a: 'Sì, è un esperienza versatile e privata, adatta anche a famiglie e gruppi misti.' },
-        { q: 'Posso richiedere un menu personalizzato o segnalare allergie?', a: 'No, il menu è fisso e tutto a base di glutine, quindi non è adatto a chi è intollerante al glutine e non è personalizzabile per intolleranze.' },
-        { q: 'Il menu può essere adattato per intolleranze?', a: 'No, il menu è fisso e tutto a base di glutine, quindi non è adatto a chi è intollerante al glutine.' },
-        { q: 'Le foto e i video sono davvero inclusi nel prezzo?', a: 'Sì, sono realizzati dallo staff di bordo e inclusi nella proposta.' },
-        { q: 'Vedremo sicuramente i delfini?', a: 'No, non è garantito: durante la navigazione capita spesso di incontrarli, ma resta un incontro possibile.' },
-        { q: 'Qual è la politica di cancellazione e rimborso?', a: 'Il rimborso è previsto solo in caso di maltempo, non per cancellazione libera.' },
-      ],
-      ctaTitle: 'Pronto a salpare?',
-      ctaText: 'Prenota ora il tuo tramonto privato oppure scrivici su WhatsApp per richieste personalizzate e per l uscita combinata fino a 15 persone.',
-      ports: [
-        {
-          name: 'Genova Porto Antico',
-          area: 'Partenza',
-          mapsUrl: 'https://maps.app.goo.gl/1KiRd4PbU27GshzT7',
-        },
-        {
-          name: 'Nervi',
-          area: 'Vista costa al tramonto',
-          mapsUrl: 'https://maps.app.goo.gl/XuiDvRzVVWZKnMNp8',
-        },
-        {
-          name: 'Recco',
-          area: 'Rientro/stop alternativo',
-          mapsUrl: 'https://maps.app.goo.gl/y9Vd4XEkNfk1rzFZ9',
         },
       ],
     },
@@ -1137,97 +1135,6 @@ const EXPERIENCE_DETAIL_CONTENT = {
         },
       ],
     },
-    '1': {
-      charterType: 'Private experience with dedicated skipper, exclusive boat for the group',
-      heroFacts: [
-        '18:00-23:00',
-        'Up to 7 guests (15 with a second boat)',
-      ],
-      introTitle: 'Description',
-      intro: [
-        'Let the waves and Prosecco cradle you in the romantic village of Boccadasse. Enjoy the Italian aperitivo by ‘Il Genovese’ while dolphins dance around us and the stars watch from above.',
-        'Along the way, it is common to spot dolphins, although this cannot be guaranteed.',
-        'The boat stays anchored off Boccadasse for sunset and a rich gourmet tasting served on board.',
-      ],
-      includedTitle: 'What is included',
-      included: [
-        'Skipper',
-        'Fuel',
-        'Rich tasting with several courses and finger food',
-        'Prosecco: 3 bottles every 7 guests included in the price',
-        'Photo and video memories produced by the onboard staff',
-      ],
-      excludedTitle: 'Not included',
-      excluded: [
-        'Extra drinks beyond the 3 bottles included every 7 guests',
-        'Any transfers',
-        'Towels onboard',
-        'Snorkeling gear',
-        'Tips',
-      ],
-      departureTitle: 'Departure point',
-      departureIntro: 'Boarding at Genoa Old Port. We recommend arriving 15-20 minutes before the 18:00 departure.',
-      departureNotes: [
-        'The location is easy to reach by car, taxi or on foot from the city center.',
-        'If you are driving, allow some extra time for evening parking.',
-        'If needed, we can help coordinate arrival before boarding.',
-      ],
-      departureMapLabel: 'Genoa Old Port',
-      departureMapUrl: 'https://www.google.com/maps?q=Porto+Antico+Genova&z=15&output=embed',
-      routeTitle: 'Route',
-      routeIntro: 'The cruise goes from Genoa Old Port to Boccadasse, where the boat stays anchored for sunset and tasting.',
-      routeSteps: [
-        'Departure from Genoa Old Port and coastal navigation.',
-        'Passage in front of Boccadasse, with a possible dolphin sighting along the way.',
-        'Anchored stop off Boccadasse for sunset and gourmet service.',
-      ],
-      routeCaption: 'A simple, unhurried route designed for sea light, onboard service and a private atmosphere.',
-      scheduleTitle: 'Schedule and duration',
-      schedule: [
-        'Meet-up: 17:40-17:45 at Genoa Old Port.',
-        'Departure: 18:00.',
-        'Total duration: 5 hours, until 23:00.',
-        'Available all year: the departure time stays consistent while sunset light changes with the season.',
-      ],
-      practicalTitle: 'Practical tips',
-      practical: [
-        'Bring a light jacket for the evening and non-slip shoes.',
-        'If you like, bring a camera too: photos and videos are already included with the onboard staff.',
-        'The menu is fixed and entirely gluten-based: it is not suitable for guests who are gluten intolerant and cannot be customized for intolerances.',
-        'Extra drinks beyond the three included bottles are available at an additional cost.',
-      ],
-      faqTitle: 'Frequently asked questions',
-      faqs: [
-        { q: 'Where exactly do we depart from?', a: 'From Genoa Old Port, with a recommended meet-up 15-20 minutes before departure.' },
-        { q: 'Is the tour private or shared with other groups?', a: 'It is always private, with an exclusive boat for your group.' },
-        { q: 'We are more than 7 people. Can we still book?', a: 'Yes, with the combined outing option using a second boat for groups up to 15 guests.' },
-        { q: 'What happens in case of bad weather?', a: 'If the weather does not allow a safe departure, a refund is provided.' },
-        { q: 'Is it suitable for children or older guests?', a: 'Yes, it is a versatile private experience suitable for families and mixed groups.' },
-        { q: 'Can I request a custom menu or report allergies?', a: 'No, the menu is fixed and entirely gluten-based, so it is not suitable for guests who are gluten intolerant and cannot be customized for intolerances.' },
-        { q: 'Are photos and videos really included in the price?', a: 'Yes, they are produced by the onboard staff and included in the experience.' },
-        { q: 'Will we definitely see dolphins?', a: 'No, it is not guaranteed. It often happens to spot them, but it remains a possible surprise.' },
-        { q: 'What is the cancellation/refund policy?', a: 'Refunds are provided only in case of bad weather, not for free cancellation.' },
-      ],
-      ctaTitle: 'Ready to set sail?',
-      ctaText: 'Book your private sunset now, or write to us on WhatsApp for custom requests and combined outings up to 15 guests.',
-      ports: [
-        {
-          name: 'Genoa Old Port',
-          area: 'Departure',
-          mapsUrl: 'https://maps.app.goo.gl/1KiRd4PbU27GshzT7',
-        },
-        {
-          name: 'Nervi',
-          area: 'Golden hour views',
-          mapsUrl: 'https://maps.app.goo.gl/XuiDvRzVVWZKnMNp8',
-        },
-        {
-          name: 'Recco',
-          area: 'Alternative return stop',
-          mapsUrl: 'https://maps.app.goo.gl/y9Vd4XEkNfk1rzFZ9',
-        },
-      ],
-    },
     '2': {
       charterType: 'Private point-to-point sea transfer',
       routeTitle: 'Suggested route',
@@ -1368,7 +1275,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
   }, [resolvedExperienceId, lang]);
 
   useEffect(() => {
-    if (resolvedExperienceId !== '0' && resolvedExperienceId !== '1' && resolvedExperienceId !== '3' && resolvedExperienceId !== '4') return;
+    if (resolvedExperienceId !== '0' && resolvedExperienceId !== '3' && resolvedExperienceId !== '4') return;
     if (!heroVideoRef.current) return;
 
     const video = heroVideoRef.current;
@@ -1395,10 +1302,9 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
     return <Navigate to={`/${lang}`} replace />;
   }
 
-  const detail = getDetailContent(lang, resolvedExperienceId);
+  const detail = resolvedExperienceId === '1' ? null : getDetailContent(lang, resolvedExperienceId);
   const heroImage = HERO_IMAGE_BY_EXPERIENCE_ID[resolvedExperienceId] || img4;
-  const heroVideo = HERO_VIDEO_BY_EXPERIENCE_ID[resolvedExperienceId] || null;
-  const hasVideoHero = Boolean(heroVideo) || resolvedExperienceId === '3';
+  const hasVideoHero = resolvedExperienceId === '3';
   const rainbowDetail = resolvedExperienceId === '0' ? getRainbowTourContent(lang) : null;
   const dolceVitaDetail = resolvedExperienceId === '4' ? getDolceVitaContent(lang) : null;
   const ports = detail?.ports || [];
@@ -1454,7 +1360,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
               <video
                 ref={heroVideoRef}
                 className="experience-hero-image"
-                src={heroVideo || specialVideo}
+                src={specialVideo}
                 autoPlay
                 muted
                 loop
@@ -1682,6 +1588,19 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
     );
   }
 
+  if (resolvedExperienceId === '4') {
+    return (
+      <RomanticEscapePage
+        lang={lang}
+        setLang={setLang}
+        experience={experience}
+        bookingPath={bookingPath}
+        openWhatsApp={openWhatsApp}
+        pageUi={pageUi}
+      />
+    );
+  }
+
   if (resolvedExperienceId === '4' && dolceVitaDetail) {
     const departureBasePrice = Number(dolceVitaDetail.basePrice || 600);
     const formatEuro = (amount) => `€${Math.round(amount)}`;
@@ -1870,162 +1789,14 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
 
   if (resolvedExperienceId === '1') {
     return (
-      <>
-        <Navbar lang={lang} setLang={setLang} />
-
-        <main className="experience-detail-page gourmet-detail-page">
-          <section className="experience-hero gourmet-hero" aria-label={experience.title}>
-            <video
-              ref={heroVideoRef}
-              className="experience-hero-image"
-              src={cinVideo}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={img5}
-              aria-label={experience.title}
-            />
-            <div className="experience-hero-overlay" />
-
-            <div className="experience-hero-content gourmet-hero-content">
-              {renderHeroMeta(detail?.heroFacts)}
-              <h1>{experience.title}</h1>
-              <div className="experience-hero-cta-row">
-                <Link to={bookingPath} className="experience-primary-cta">
-                  {pageUi.book}
-                </Link>
-                <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
-                  {pageUi.request}
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <section className="experience-detail-shell">
-            <article className="experience-info-card experience-intro-card">
-              <h2>{detail?.introTitle}</h2>
-              {(detail?.intro || []).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </article>
-
-            <article className="experience-info-card">
-              <h2>{detail?.includedTitle}</h2>
-              <ul className="experience-checklist">
-                {(detail?.included || []).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="experience-excluded-box">
-                <h3>{detail?.excludedTitle}</h3>
-                <ul className="experience-excluded-list">
-                  {(detail?.excluded || []).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-
-            <article className="experience-info-card experience-departure-card">
-              <h2>{detail?.departureTitle}</h2>
-              <p>{detail?.departureIntro}</p>
-              <div className="experience-departure-visual">
-                <img
-                  src={portoAnticoImg}
-                  alt={detail?.departureImageAlt || detail?.departureMapLabel}
-                  className="experience-departure-image"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="experience-departure-overlay">
-                  <h3>{detail?.departureMapLabel}</h3>
-                  <a href={detail?.departureMapUrl} target="_blank" rel="noopener noreferrer" className="experience-location-button">
-                    {pageUi.location}
-                  </a>
-                </div>
-              </div>
-              <ul className="experience-practical-list">
-                {(detail?.departureNotes || []).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="experience-info-card experience-route-card">
-              <h2>{detail?.routeTitle}</h2>
-              <p>{detail?.routeIntro}</p>
-              <div className="experience-route-rail">
-                {(detail?.routeSteps || []).map((step, index) => (
-                  <div key={step} className="experience-route-step">
-                    <span className="experience-route-index">0{index + 1}</span>
-                    <p>{step}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="experience-route-caption">{detail?.routeCaption}</p>
-            </article>
-
-            <article className="experience-info-card">
-              <h2>{detail?.scheduleTitle}</h2>
-              <ul className="experience-practical-list">
-                {(detail?.schedule || []).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="experience-info-card experience-practical-card">
-              <h2>{detail?.practicalTitle}</h2>
-              <ul className="experience-practical-list">
-                {(detail?.practical || []).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="experience-info-card experience-faq-card">
-              <h2>{detail?.faqTitle}</h2>
-              <div className="experience-faq-accordion">
-                {(detail?.faqs || []).map((faq) => (
-                  <details key={faq.q} className="experience-faq-item">
-                    <summary>{faq.q}</summary>
-                    <p>{faq.a}</p>
-                  </details>
-                ))}
-              </div>
-            </article>
-
-            <section className="experience-cta-banner">
-              <div>
-                <h2>{detail?.ctaTitle}</h2>
-                <p>{detail?.ctaText}</p>
-              </div>
-              <div className="experience-cta-actions">
-                <Link to={bookingPath} className="experience-primary-cta">
-                  {pageUi.book}
-                </Link>
-                <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
-                  {lang === 'it' ? 'WhatsApp' : 'WhatsApp'}
-                </button>
-              </div>
-            </section>
-          </section>
-        </main>
-
-        <div className="experience-sticky-cta">
-          <Link to={bookingPath} className="experience-primary-cta">
-            {pageUi.book}
-          </Link>
-          <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
-            {lang === 'it' ? 'WhatsApp' : 'WhatsApp'}
-          </button>
-        </div>
-
-        <PrivateTransfer lang={lang} />
-        <Footer lang={lang} />
-      </>
+      <GourmetSunsetCruisePage
+        lang={lang}
+        setLang={setLang}
+        experience={experience}
+        bookingPath={bookingPath}
+        onWhatsApp={openWhatsApp}
+        pageUi={pageUi}
+      />
     );
   }
 
@@ -2039,12 +1810,12 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             <video
               ref={heroVideoRef}
               className="experience-hero-image"
-              src={heroVideo || specialVideo}
+              src={specialVideo}
               autoPlay
               muted
               playsInline
               preload="auto"
-              poster={resolvedExperienceId === '1' ? img5 : specialImg}
+              poster={specialImg}
               aria-label={experience.title}
             />
           ) : (

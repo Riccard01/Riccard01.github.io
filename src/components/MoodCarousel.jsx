@@ -44,12 +44,15 @@ function MoodImage({ image }) {
 }
 
 export default function MoodCarousel({ lang = 'en' }) {
-  const experience = getLocale(lang).experienceCarousel?.experiences?.find((item) => item.id === '1');
-  const description = lang === 'it'
-    ? 'Organizza il tuo compleanno in mare! Possibilità di uscite combinate (due o più barche), torta e catering completo.'
-    : experience?.desc || '';
-  const leftImages = MOOD_IMAGES.filter((image) => image.column === 'left');
-  const rightImages = MOOD_IMAGES.filter((image) => image.column === 'right');
+  const dict = getLocale(lang);
+  const experience = dict.experienceCarousel?.experiences?.find((item) => item.id === '1');
+  const description = dict.moodCarousel?.description || experience?.desc || '';
+  const localizedImages = MOOD_IMAGES.map((image, index) => ({
+    ...image,
+    alt: dict.moodCarousel?.imageAlt?.[index] || image.alt,
+  }));
+  const leftImages = localizedImages.filter((image) => image.column === 'left');
+  const rightImages = localizedImages.filter((image) => image.column === 'right');
 
   return (
     <section className="mood-section" aria-labelledby="mood-title">

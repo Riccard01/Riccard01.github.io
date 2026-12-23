@@ -1115,9 +1115,7 @@ function Book({ lang = 'en', setLang = () => {} }) {
                       <div className="ap-empty-inline" role="status" aria-live="polite">
                         <h3>{ui.noBoats}</h3>
                         <p>
-                          {lang === 'it'
-                            ? 'Prova a ridurre il numero di ospiti o cambia fascia oraria. Puoi anche rimuovere la preselezione esperienza.'
-                            : 'Try lowering the number of guests or changing the time slot. You can also remove the experience preselection.'}
+                          {dict.book.noAvailabilityHint || ui.chooseExperienceHint || ui.chooseStart}
                         </p>
                         <div className="booking-empty-actions">
                           <button

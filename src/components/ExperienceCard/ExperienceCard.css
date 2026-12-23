@@ -76,4 +76,5 @@
 
 .experience-card__action--secondary {
   color: var(--text-secondary);
+  opacity: 0.8;
 }

@@ -9,6 +9,126 @@ export default {
     title: "Your private\n spot in Paradise",
     subtitle:
       "Private charter and authentic experiences",
+    heroImageAlt: "Leggera boat",
+  },
+  experienceSection: {
+    ariaLabel: "Experiences",
+    bookNow: "Book now",
+    details: "Details",
+  },
+  specialCards: {
+    aperitivo: {
+      alt: "Aperitivo at sunset",
+      eyebrow: "FOR FRIENDS",
+      title: "Aperitivo at sunset",
+      description: "Let the waves and Prosecco cradle you in the romantic village of Boccadasse. Enjoy the Italian aperitivo by Il Genovese while dolphins dance around us and the stars watch from above.",
+    },
+    romantic: {
+      alt: "Romantic escape",
+      eyebrow: "FOR YOU TWO",
+      title: "Romantic escape",
+      description: "The warm late-afternoon light, the sea still warm for a swim after swim. Camogli, Punta Chiappa and the luxury of no schedule, ending with dinner over the sea at Stella Maris.",
+    },
+    birthday: {
+      alt: "Rainbow Tour",
+      eyebrow: "FOR THE FAMILY",
+      title: "Rainbow Tour",
+      description: "Discover Portofino and the Ligurian coast with your family, visiting the bays and seaside villages at a relaxed pace.",
+    },
+  },
+  customerStories: {
+    eyebrow: "Leggero Moments",
+    title: "Our guests at sea",
+    guestAlt: (index) => `Experience of our guests ${index + 1}`,
+  },
+  moodCarousel: {
+    description: "Organize your birthday at sea! Combine one or more boats, with a cake and complete catering.",
+    imageAlt: [
+      "Aperitivo by the Ligurian coast",
+      "A glass raised by the sea at sunset",
+      "Friends celebrating together on the water",
+      "A boat exploring a Ligurian bay",
+      "A guest opening a bottle aboard the boat",
+      "Local Ligurian food served on board",
+      "A bite enjoyed in the golden evening light",
+    ],
+  },
+  editorialDetails: {
+    romantic: {
+      eyebrow: "The experience",
+      title: "A romantic escape",
+      intro: "An intimate afternoon and evening along the Ligurian coast, designed for couples who want to slow down and enjoy the sea.",
+      paragraphs: [
+        "Sail along the coast in the warm late-afternoon light, with swim stops when conditions allow and time to reach the most evocative coves.",
+        "The route can include Camogli, Punta Chiappa and a private dinner at Stella Maris, subject to availability.",
+        "Everything is arranged at your pace: more time on the water, a quiet swim, photos and a relaxed evening without schedules.",
+      ],
+      storyTitle: "An evening to remember",
+      storyText: "Camogli and Punta Chiappa become the backdrop for a special moment, with the coast turning gold at sunset.",
+      includedTitle: "What is included",
+      included: ["Private skipper", "Fuel for the route", "Swim stops", "Towels and snorkeling gear", "Prosciutto and melon", "Photos and videos"],
+      notIncludedTitle: "Not included",
+      notIncluded: ["Dinner at Stella Maris", "Extra drinks and snacks"],
+      faqTitle: "Discover",
+      faqs: [
+        ["Can we add dinner?", "Yes. Dinner at Stella Maris can be requested together with the experience and is paid directly at the restaurant."],
+        ["Can we swim?", "Yes, when sea and safety conditions allow."],
+        ["Is the experience private?", "Yes, the boat is exclusively for your group."],
+      ],
+    },
+    aperitivo: {
+      eyebrow: "The experience",
+      title: "Aperitivo at sunset",
+      intro: "A golden-hour cruise in Boccadasse with Prosecco, Ligurian bites and an intimate view of the coast.",
+      paragraphs: [
+        "Leave the port for a relaxed sunset route, with warm light, calm coves and the freedom to enjoy the moment.",
+        "Our aperitivo is prepared with local ingredients and served on board with the boat gently anchored.",
+        "A simple, elegant and authentic experience, ideal for couples and small groups.",
+      ],
+      menuTitle: "Menu",
+      menu: [
+        ["Aperitivo box", "Local Ligurian specialties"],
+        ["Panissa", "Traditional chickpea fritter"],
+        ["Focaccia", "Liguria's classic bread"],
+        ["Board", "Mixed Italian cured meats and cheeses"],
+        ["Friselle", "Crunchy bread with tomato"],
+        ["Peaches", "Fresh and seasonal fruit"],
+      ],
+      drinksTitle: "Drinks",
+      drinks: "Prosecco and selected soft drinks",
+      faqTitle: "Discover",
+      faqs: [
+        ["What time does it leave?", "The departure is arranged around sunset and usually lasts 5 hours."],
+        ["Can I add a special occasion?", "Yes. Tell us about birthdays or other celebrations when booking."],
+        ["Is the menu included?", "Yes, the Ligurian aperitivo is included in the experience."],
+      ],
+    },
+  },
+  gourmetSunsetCruise: {
+    location: "San Fruttuoso",
+    schedule: "Schedule",
+    harbor: "Harbor",
+    storyTitle: "A route from the sea to Ligurian cuisine",
+    galleryLabel: "Route photos",
+    galleryAlts: [
+      "The abbey and bay of San Fruttuoso",
+      "San Fruttuoso bay and its abbey",
+      "Camogli’s colorful houses seen from the sea",
+      "The Punta Chiappa headland",
+    ],
+    paragraphs: [
+      "Leave the noise of the harbor behind in the late afternoon as the boat draws a clean line toward the headland. Below you, the Golfo Paradiso grows quieter and the light slips across the rocks, revealing clear-water swimming stops far from the ferry timetable.",
+      {
+        before: "Arriving in the bay of San Fruttuoso feels like discovering a secret: the abbey looking out over the inlet, the softened colors, and the RIB waiting while you enjoy the landing. A short walk ashore brings you to ",
+        after: " (Via San Fruttuoso 19A, Camogli), a welcoming seaside address to end the crossing with Ligurian flavors and seafood in the intimate atmosphere of a real evening by the sea.",
+      },
+      "Before completing the loop, take in Camogli from the perspective of someone arriving by sea: its warm-colored facades, the outline of the village, and the feeling of being a privileged guest. Then the bow turns toward Punta Chiappa, where the headland dives into the blue and time seems to stand still.",
+      "There, the RIB waits discreetly at anchor while you head to the most memorable part of the evening: a table overlooking the sea at Stella Maris, a long-standing partner at Punta Chiappa. No rush to return, no race against the clock—just the sound of the water below, the right dish at the right moment, and the coast lighting up around you.",
+    ],
+    restaurantName: "La Cantina",
+    videoLabel: "Gourmet Sunset Cruise video",
+    playVideo: "Play video",
+    videoError: "The video is unavailable right now.",
   },
   seo: {
     home: {
@@ -228,6 +348,7 @@ export default {
   },
   book: {
     pageHeading: "Book your private boat tour",
+    noAvailabilityHint: "Try lowering the number of guests or changing the time slot. You can also remove the experience preselection.",
     timeDropdown: "Time",
     guestsDropdown: "Guests",
     guestOptions: ["1 person", "2 people", "3 people", "4 people", "5 people", "6 people", "7 people", "8 people", "9 people", "10 people", "11 people", "12 people", "13 people", "14 people", "15 people"],
@@ -303,6 +424,8 @@ export default {
     secureNote: "Secure payment - 256-bit SSL encryption - Powered by Stripe",
     selectDate: "Select date",
     notAvailable: "N/A",
+    total: "Total",
+    pay: "Pay",
   },
   calendar: {
     prevMonth: "Previous month",

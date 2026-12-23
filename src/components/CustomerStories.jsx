@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Image } from './Image/Image';
+import { getLocale } from '../utils/locale';
 import './CustomerStories.css';
 
 import cheers from '../assets/cheers.jpg';
@@ -65,16 +66,17 @@ function shuffle(items) {
 
 export function CustomerStories({ lang = 'en' }) {
   const photos = useMemo(() => shuffle(CUSTOMER_PHOTOS).slice(0, 20), []);
-  const isItalian = lang === 'it';
+  const dict = getLocale(lang);
+  const ui = dict.customerStories || getLocale('en').customerStories;
 
   return (
     <section className="customer-stories" aria-labelledby="customer-stories-title">
       <div className="customer-stories__header">
         <p className="customer-stories__eyebrow">
-          {isItalian ? 'Momenti Leggero' : 'Leggero Moments'}
+          {ui.eyebrow}
         </p>
         <h2 className="customer-stories__title" id="customer-stories-title">
-          {isItalian ? 'I nostri ospiti in mare' : 'Our guests at sea'}
+          {ui.title}
         </h2>
       </div>
 
@@ -84,11 +86,7 @@ export function CustomerStories({ lang = 'en' }) {
             <div className="customer-stories__item" key={src}>
               <Image
                 src={src}
-                alt={
-                  isItalian
-                    ? `Esperienza dei nostri ospiti ${index + 1}`
-                    : `Experience of our guests ${index + 1}`
-                }
+                alt={ui.guestAlt(index)}
                 version="stories"
                 ratio="9:16"
                 radius="lg"

@@ -27,7 +27,7 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       <section className="hero-section" id="about">
         <img
           src={backgroundImg}
-          alt="Marian boat"
+          alt={dict.homepage.heroImageAlt || getLocale('en').homepage.heroImageAlt}
           loading="eager"
           fetchPriority="high"
           decoding="async"
@@ -55,7 +55,7 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       </section>
 
       <section className="experiences" id="experiences">
-      <ExperienceCarousel ariaLabel="Esperienze" />
+      <ExperienceCarousel lang={lang} ariaLabel={dict.experienceSection?.ariaLabel} />
         <img
           src={liguriaTraceSvg}
           alt=""

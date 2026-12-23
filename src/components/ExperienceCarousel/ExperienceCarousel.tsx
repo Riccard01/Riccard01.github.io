@@ -16,6 +16,9 @@ import allingleseImg from '../../assets/allinglese.jpg';
 import festeggiataImg from '../../assets/festeggiata.jpg';
 import aperiImg from '../../assets/new/1.jpg';
 import camogliImg from '../../assets/new/camogli.jpg';
+import { getLocale } from '../../utils/locale';
+import facciataImg from '../../assets/facciata.jpg'
+import { getExperienceSlugById } from '../../utils/experienceRoutes';
 import './ExperienceCarousel.css';
 
 export type ExperienceCarouselLayout = 'row' | 'column';
@@ -32,6 +35,7 @@ export interface ExperienceCarouselItem
 
 export interface ExperienceCarouselProps {
   items?: ExperienceCarouselItem[];
+  lang?: string;
   layout?: ExperienceCarouselLayout;
   rotateOnScroll?: boolean;
   ariaLabel?: string;
@@ -49,76 +53,71 @@ export interface ExperienceCarouselProps {
 
 const DEFAULT_BOOKING_HREF = 'https://wa.me/393463365699';
 
-const DEFAULT_ITEMS: ExperienceCarouselItem[] = [
-  {
-    id: 'aperitivo',
-    src: aperiImg,
-    alt: 'Aperitivo al tramonto',
-    eyebrow: 'PER GLI AMICI',
-    version: 'plain',
-    ratio: '1:1',
-    radius: 'xl',
-    size: 'xl',
-    title: 'Aperitivo al tramonto',
-    description:
-      'Lasciati cullare dalle onde e dal Prosecco nel romantico borgo di Boccadasse. Goditi l’aperitivo italiano firmato ‘Il Genovese’, ancora caldo, mentre i delfini danzano intorno a noi e le stelle ci osservano dall’alto.',
-    actions: [
-      {
-        label: 'PRENOTA ORA',
-        href: DEFAULT_BOOKING_HREF,
-        external: true,
-        variant: 'primary',
-      },
-    ],
-  },
-  {
-    id: 'romantic',
-    src: camogliImg,
-    alt: 'Romantic escape',
-    eyebrow: 'PER LA FAMIGLIA',
-    version: 'plain',
-    ratio: '1:1',
-    radius: 'xl',
-    size: 'full',
-    title: 'Romantic escape',
-    description:
-      'La luce calda del tardo pomeriggio, il mare ancora tiepido da godersi tuffo dopo tuffo. Camogli, Punta Chiappa e il lusso di non avere orari, fino alla cena sul mare da Stella Maris.',
-    actions: [
-      {
-        label: 'PRENOTA ORA',
-        href: DEFAULT_BOOKING_HREF,
-        external: true,
-        variant: 'primary',
-      },
-    ],
-  },
-  {
-    id: 'compleanno',
-    src: spumanteImg,
-    alt: 'Feste di compleanno',
-    eyebrow: 'PER LORO DUE',
-    srcSet: undefined,
-    slides: [
-      { src: cheersImg, alt: 'Aperitivo al tramonto — brindisi' },
-      { src: allingleseImg, alt: 'Aperitivo al tramonto — calici' },
-      { src: festeggiataImg, alt: 'Aperitivo al tramonto — vista costa' },
-    ],
-    version: 'plain',
-    ratio: '1:1',
-    radius: 'xl',
-    size: 'xl',
-    title: 'Feste di compleanno',
-    description: 'Celebra il tuo compleanno in un ambiente speciale.',
-    actions: [
-      {
-        label: 'PRENOTA ORA',
-        href: DEFAULT_BOOKING_HREF,
-        external: true,
-        variant: 'primary',
-      },
-    ],
-  },
-];
+function getDefaultItems(lang: string): ExperienceCarouselItem[] {
+  const dict = getLocale(lang);
+  const cards = dict.specialCards || getLocale('en').specialCards;
+  const ui = dict.experienceSection || getLocale('en').experienceSection;
+  const experiencePrefix = lang === 'it' ? 'esperienze' : 'experiences';
+  const getDetailsHref = (experienceId: string) =>
+    `/${lang}/${experiencePrefix}/${getExperienceSlugById(experienceId)}`;
+
+  return [
+    {
+      id: 'aperitivo',
+      src: aperiImg,
+      alt: cards.aperitivo.alt,
+      eyebrow: cards.aperitivo.eyebrow,
+      version: 'plain',
+      ratio: '1:1',
+      radius: 'xl',
+      size: 'xl',
+      title: cards.aperitivo.title,
+      description: cards.aperitivo.description,
+      actions: [
+        { label: ui.bookNow, href: DEFAULT_BOOKING_HREF, external: true, variant: 'primary' },
+        { label: ui.details, href: getDetailsHref('1'), variant: 'secondary' },
+      ],
+    },
+    {
+      id: 'romantic',
+      src: camogliImg,
+      alt: cards.romantic.alt,
+      eyebrow: cards.romantic.eyebrow,
+      version: 'plain',
+      ratio: '1:1',
+      radius: 'xl',
+      size: 'full',
+      title: cards.romantic.title,
+      description: cards.romantic.description,
+      actions: [
+        { label: ui.bookNow, href: DEFAULT_BOOKING_HREF, external: true, variant: 'primary' },
+        { label: ui.details, href: getDetailsHref('4'), variant: 'secondary' },
+      ],
+    },
+    {
+      id: 'compleanno',
+      src: facciataImg,
+      alt: cards.birthday.alt,
+      eyebrow: cards.birthday.eyebrow,
+      srcSet: undefined,
+      slides: [
+        { src: cheersImg, alt: cards.aperitivo.alt },
+        { src: allingleseImg, alt: cards.aperitivo.alt },
+        { src: festeggiataImg, alt: cards.aperitivo.alt },
+      ],
+      version: 'plain',
+      ratio: '1:1',
+      radius: 'xl',
+      size: 'xl',
+      title: cards.birthday.title,
+      description: cards.birthday.description,
+      actions: [
+        { label: ui.bookNow, href: DEFAULT_BOOKING_HREF, external: true, variant: 'primary' },
+        { label: ui.details, href: getDetailsHref('0'), variant: 'secondary' },
+      ],
+    },
+  ];
+}
 
 function buildItemActions(
   item: ExperienceCarouselItem,
@@ -126,6 +125,7 @@ function buildItemActions(
     bookingHref?: string;
     onBookClick?: (item: ExperienceCarouselItem) => void;
     onDetailsClick?: (item: ExperienceCarouselItem) => void;
+    lang?: string;
   }
 ): ExperienceCardAction[] | undefined {
   if (item.actions) {
@@ -137,10 +137,12 @@ function buildItemActions(
 
   const actions: ExperienceCardAction[] = [];
   const bookHref = options.bookingHref ?? DEFAULT_BOOKING_HREF;
+  const dict = getLocale(options.lang || 'en');
+  const ui = dict.experienceSection || getLocale('en').experienceSection;
 
   if (options.onBookClick || bookHref) {
     actions.push({
-      label: 'PRENOTA',
+      label: ui.bookNow,
       href: options.onBookClick ? undefined : bookHref,
       external: !options.onBookClick,
       onClick: options.onBookClick ? () => options.onBookClick?.(item) : undefined,
@@ -150,7 +152,7 @@ function buildItemActions(
 
   if (options.onDetailsClick) {
     actions.push({
-      label: 'DETTAGLI',
+      label: ui.details,
       onClick: () => options.onDetailsClick?.(item),
       variant: 'secondary',
     });
@@ -161,9 +163,10 @@ function buildItemActions(
 
 export function ExperienceCarousel({
   items,
+  lang = 'en',
   layout = 'row',
   rotateOnScroll = false,
-  ariaLabel = 'Esperienze',
+  ariaLabel,
   className = '',
   emptyState = null,
   bookingHref = DEFAULT_BOOKING_HREF,
@@ -171,7 +174,9 @@ export function ExperienceCarousel({
   onBookClick,
   defaultEyebrow,
 }: ExperienceCarouselProps) {
-  const resolvedItems = items ?? DEFAULT_ITEMS;
+  const dict = getLocale(lang);
+  const resolvedItems = items ?? getDefaultItems(lang);
+  const resolvedAriaLabel = ariaLabel || dict.experienceSection?.ariaLabel || 'Experiences';
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -221,7 +226,7 @@ export function ExperienceCarousel({
       ref={containerRef}
       className={carouselClasses}
       role="region"
-      aria-label={ariaLabel}
+      aria-label={resolvedAriaLabel}
     >
       <div className="experience-carousel__track">
         {resolvedItems.map((item, index) => {
@@ -238,6 +243,7 @@ export function ExperienceCarousel({
             bookingHref,
             onBookClick,
             onDetailsClick,
+            lang,
           });
 
           const slideStyle = {

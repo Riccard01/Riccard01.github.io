@@ -9,6 +9,126 @@ export default {
     title: "Il tuo spazio \n di paradiso privato",
     subtitle:
       "Noleggio barche ed esperienze autentiche",
+    heroImageAlt: "Barca Leggera",
+  },
+  experienceSection: {
+    ariaLabel: "Esperienze",
+    bookNow: "Prenota ora",
+    details: "Dettagli",
+  },
+  specialCards: {
+    aperitivo: {
+      alt: "Aperitivo al tramonto",
+      eyebrow: "PER GLI AMICI",
+      title: "Aperitivo al tramonto",
+      description: "Lasciati cullare dalle onde e dal Prosecco nel romantico borgo di Boccadasse. Goditi l’aperitivo italiano firmato Il Genovese mentre i delfini danzano intorno a noi e le stelle ci osservano dall’alto.",
+    },
+    romantic: {
+      alt: "Fuga romantica",
+      eyebrow: "PER LORO DUE",
+      title: "Fuga romantica",
+      description: "La luce calda del tardo pomeriggio, il mare ancora tiepido da goderti tuffo dopo tuffo. Camogli, Punta Chiappa e il lusso di non avere orari, fino alla cena sul mare da Stella Maris.",
+    },
+    birthday: {
+      alt: "Rainbow Tour",
+      eyebrow: "PER LA FAMIGLIA",
+      title: "Rainbow Tour",
+      description: "Scopri Portofino e la costa ligure con la tua famiglia, visitando baie e borghi marini con un ritmo rilassato.",
+    },
+  },
+  customerStories: {
+    eyebrow: "Momenti Leggero",
+    title: "I nostri ospiti in mare",
+    guestAlt: (index) => `Esperienza dei nostri ospiti ${index + 1}`,
+  },
+  moodCarousel: {
+    description: "Organizza il tuo compleanno in mare! Possibilità di uscite combinate (due o più barche), torta e catering completo.",
+    imageAlt: [
+      "Aperitivo lungo la costa ligure",
+      "Un brindisi in mare al tramonto",
+      "Amici che festeggiano insieme in barca",
+      "Una barca nella baia ligure",
+      "Un ospite apre una bottiglia a bordo",
+      "Cucina ligure servita a bordo",
+      "Un assaggio nella luce dorata del tramonto",
+    ],
+  },
+  editorialDetails: {
+    romantic: {
+      eyebrow: "La storia",
+      title: "Fuga romantica",
+      intro: "Un pomeriggio e una sera lungo la costa ligure, pensati per coppie che vogliono rallentare e godersi il mare.",
+      paragraphs: [
+        "Naviga lungo la costa nella luce calda del tardo pomeriggio, con soste bagno quando le condizioni lo consentono e tempo per raggiungere le cale più suggestive.",
+        "L'itinerario può includere Camogli, Punta Chiappa e una cena privata da Stella Maris, soggetta a disponibilità.",
+        "Ogni momento è organizzato al tuo ritmo: più tempo in acqua, una nuotata tranquilla, foto e una sera rilassata senza orari.",
+      ],
+      storyTitle: "Una serata da ricordare",
+      storyText: "Camogli e Punta Chiappa diventano lo sfondo di un momento speciale, mentre la costa si colora d'oro al tramonto.",
+      includedTitle: "Cosa è incluso",
+      included: ["Skipper privato", "Carburante per la rotta", "Soste bagno", "Teli mare e attrezzatura snorkeling", "Prosciutto e melone", "Foto e video"],
+      notIncludedTitle: "Non incluso",
+      notIncluded: ["Cena da Stella Maris", "Bevande e snack extra"],
+      faqTitle: "Da sapere",
+      faqs: [
+        ["Possiamo aggiungere la cena?", "Si. La cena da Stella Maris può essere richiesta con l'esperienza e viene pagata direttamente al ristorante."],
+        ["Possiamo fare il bagno?", "Si, quando meteo e condizioni di sicurezza lo permettono."],
+        ["L'esperienza è privata?", "Si, la barca è riservata esclusivamente al tuo gruppo."],
+      ],
+    },
+    aperitivo: {
+      eyebrow: "La storia",
+      title: "Aperitivo al tramonto",
+      intro: "Una crociera nell'ora dorata tra Boccadasse e la costa, con Prosecco, specialità liguri e una vista intima sul mare.",
+      paragraphs: [
+        "Parti dal porto per una rotta tranquilla al tramonto, con luce calda, cale raccolte e libertà di vivere il momento.",
+        "Il nostro aperitivo è preparato con ingredienti locali e servito a bordo con la barca ancorata in una baia protetta.",
+        "Un'esperienza semplice, elegante e autentica, ideale per coppie e piccoli gruppi.",
+      ],
+      menuTitle: "Menu",
+      menu: [
+        ["Aperitivo box", "Specialità liguri locali"],
+        ["Panissa", "Frittella tradizionale di ceci"],
+        ["Focaccia", "Il classico pane della Liguria"],
+        ["Tagliere", "Salumi e formaggi italiani"],
+        ["Friselle", "Pane croccante con pomodoro"],
+        ["Pesche", "Frutta fresca e di stagione"],
+      ],
+      drinksTitle: "Bevande",
+      drinks: "Prosecco e soft drink selezionati",
+      faqTitle: "Da sapere",
+      faqs: [
+        ["A che ora si parte?", "La partenza è organizzata in base al tramonto e dura circa 5 ore."],
+        ["Posso aggiungere una ricorrenza?", "Si. Comunica compleanni o celebrazioni al momento della prenotazione."],
+        ["Il menu è incluso?", "Si, l'aperitivo ligure è incluso nell'esperienza."],
+      ],
+    },
+  },
+  gourmetSunsetCruise: {
+    location: "San Fruttuoso",
+    schedule: "Orario",
+    harbor: "Porto",
+    storyTitle: "Una rotta tra mare e cucina ligure",
+    galleryLabel: "Foto del percorso",
+    galleryAlts: [
+      "L’abbazia e la baia di San Fruttuoso",
+      "La baia di San Fruttuoso e la sua abbazia",
+      "Le case colorate di Camogli viste dal mare",
+      "Il promontorio di Punta Chiappa",
+    ],
+    paragraphs: [
+      "Immagina di lasciare alle spalle il rumore del molo nel tardo pomeriggio, con la scia che disegna una linea pulita verso il promontorio. Sotto di voi, il Golfo Paradiso si fa più silenzioso e la luce scivola sulle rocce fino a regalare soste a bagno in acque limpide, lontane dagli orari rigidi dei traghetti.",
+      {
+        before: "L’arrivo nella baia di San Fruttuoso ha il sapore di un segreto custodito: l’abbazia che guarda l’insenatura, i colori che si ammorbidiscono e il gommone che resta a disposizione mentre vi godete l’approdo. Bastano pochi passi a riva per raggiungere ",
+        after: " (Via San Fruttuoso 19A, Camogli), un indirizzo schietto e sul mare dove chiudere la traversata con sapori liguri e piatti di pesce — in un’atmosfera raccolta che sa di fine giornata vera.",
+      },
+      "Prima di chiudere il cerchio, ci si affaccia su Camogli con lo sguardo di chi arriva dal mare: le facciate calde, il profilo del borgo, la sensazione di essere ospiti privilegiati e non comparse. Poi la prua punta verso Punta Chiappa, dove il promontorio si tuffa nell’azzurro e il tempo sembra sospeso.",
+      "Lì, il gommone resta ad aspettarti all’ancora, discreto, mentre tu sali verso la parte più memorabile della serata: un tavolo affacciato sul mare da Stella Maris, partner storico a Punta Chiappa. Niente fretta di rientrare, nessuna corsa contro l’orologio: solo il rumore dell’acqua sotto, il piatto giusto al momento giusto e la costa che si accende.",
+    ],
+    restaurantName: "La Cantina",
+    videoLabel: "Video del Gourmet Sunset Cruise",
+    playVideo: "Riproduci il video",
+    videoError: "Il video non è disponibile al momento.",
   },
   seo: {
     home: {
@@ -228,6 +348,7 @@ export default {
   },
   book: {
     pageHeading: "Prenota il tuo tour privato in barca",
+    noAvailabilityHint: "Prova a ridurre il numero di ospiti o cambia fascia oraria. Puoi anche rimuovere la preselezione esperienza.",
     timeDropdown: "Orario",
     guestsDropdown: "Ospiti",
     guestOptions: ["1 persona", "2 persone", "3 persone", "4 persone", "5 persone", "6 persone", "7 persone", "8 persone", "9 persone", "10 persone", "11 persone", "12 persone", "13 persone", "14 persone", "15 persone"],
@@ -303,6 +424,8 @@ export default {
     secureNote: "Pagamento sicuro - crittografia SSL 256-bit - Powered by Stripe",
     selectDate: "Seleziona data",
     notAvailable: "N/D",
+    total: "Totale",
+    pay: "Paga",
   },
   calendar: {
     prevMonth: "Mese precedente",
