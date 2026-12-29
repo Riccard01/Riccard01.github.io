@@ -1,54 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Image } from './Image/Image';
 import { ListRow } from './ListRow/ListRow';
+import { getLocale } from '../utils/locale';
 import './ReviewCarousel.css';
 
-const DEFAULT_REVIEWS = [
-  {
-    id: 'deedee',
-    author: 'DeeDee',
-    rating: 5,
-    quote:
-      'Ospitalità calorosa e grande professionalità durante il tour verso Portofino, con una cura autentica per i dettagli.',
-  },
-  {
-    id: 'angelica',
-    author: 'Angelica Cesarini',
-    rating: 5,
-    quote:
-      'Esperienza di compleanno indimenticabile con la Sunset Gourmet: organizzazione impeccabile, comfort a bordo e formula trasparente.',
-  },
-  {
-    id: 'b333',
-    author: 'B 333',
-    rating: 5,
-    quote:
-      'Tour pomeridiano e serale fantastico, ottimi spot per il bagno e un tavolo last-minute da Stella Maris al tramonto.',
-  },
-  {
-    id: 'christina',
-    author: 'Christina Speth',
-    rating: 5,
-    quote:
-      'Un genuino spirito “dolce vita” tra storie del territorio, ritmo lento e una pioggia di stelle cadenti sul mare.',
-  },
-  {
-    id: 'logan',
-    author: 'Logan Hale',
-    rating: 5,
-    quote:
-      'Itinerario su misura e attenzione straordinaria per l’accessibilità a bordo, così che tutti potessero godersi il Golfo.',
-  },
-  {
-    id: 'linda',
-    author: 'Linda',
-    rating: 5,
-    quote:
-      'Flessibilità, Camogli, aperitivo ligure, snorkeling e foto al tramonto: un vero assaggio della “dolce vita”.',
-  },
-];
-
 const STARS = [0, 1, 2, 3, 4];
+const MAX_REVIEW_EXCERPT_LENGTH = 140;
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/search?sca_esv=c94f0ac440078868&sxsrf=AKL5yDhmyJBB2IcrKfCwi50WHeH4y2TE3g:1798562778416&q=leggero+tours&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c0e7KWkTxV3MQxOrmV1vXqldRq9rSy-9lAMnltUgalNwzbsYJVGyuAuuq5XECHwehNjRY3M%3D&uds=AE2AFgb4kutdvXPhFoGWZfg-j3pKCVUsyt4ZGI3MGaGPPd-gGccgJTcUzdLyWoQeAbAyAnAD8e2LZC1j0lrhYfFLSS_O-EVcBDleRTJyYCeSztTzQ2UE_Gs&sa=X&ved=2ahUKEwjUuI28iPmYAxUYhv0HHVRPGbIQ3PALegQILxAF&biw=931&bih=1657&dpr=1.1';
+
+function getReviewExcerpt(text) {
+  const review = String(text || '').trim().replace(/\s+/g, ' ');
+  if (review.length <= MAX_REVIEW_EXCERPT_LENGTH) return review;
+
+  const lastSpace = review.lastIndexOf(' ', MAX_REVIEW_EXCERPT_LENGTH - 1);
+  const excerptEnd = lastSpace > 0 ? lastSpace : MAX_REVIEW_EXCERPT_LENGTH;
+  return `${review.slice(0, excerptEnd).trimEnd()}…`;
+}
 
 function StarIcon({ filled = true }) {
   return (
@@ -61,32 +28,31 @@ function StarIcon({ filled = true }) {
   );
 }
 
-function ReviewStars({ rating = 5 }) {
-  const safeRating = Math.max(0, Math.min(5, Math.round(rating)));
-
-  return (
-    <div
-      className="reviews__item-stars"
-      role="img"
-      aria-label={`${safeRating} stelle su 5`}
-    >
-      {STARS.map((index) => (
-        <StarIcon key={index} filled={index < safeRating} />
-      ))}
-    </div>
-  );
-}
-
 export function ReviewCarousel({
-  title = 'Chi è stato Leggero',
-  ratingLabel = '5.0 su 5',
-  reviews = DEFAULT_REVIEWS,
-  googleReviewUrl = 'https://search.google.com/local/writereview',
-  googleReviewLabel = 'Leggi o lascia una recensione su Google',
+  lang = 'en',
+  title,
+  ratingLabel,
+  reviews,
+  googleReviewUrl = GOOGLE_REVIEWS_URL,
+  googleReviewLabel,
   autoScrollSpeed = 42,
   resumeDelay = 1200,
   className = '',
 }) {
+  const localizedCopy = getLocale(lang).reviewCarousel || getLocale('en').reviewCarousel;
+  const normalizedReviews = useMemo(
+    () => (reviews || localizedCopy.reviews || []).map((item) => ({
+        ...item,
+        author: item.author || item.name || '',
+        quote: getReviewExcerpt(item.quote || item.text || ''),
+      })),
+    [localizedCopy.reviews, reviews],
+  );
+  const resolvedTitle = title || localizedCopy.title || getLocale('en').reviewCarousel.title;
+  const resolvedRatingLabel = ratingLabel || localizedCopy.ratingLabel || '5.0 / 5';
+  const resolvedGoogleReviewLabel = googleReviewLabel
+    || localizedCopy.googleReviewLabel
+    || getLocale('en').reviewCarousel.googleReviewLabel;
   const listRef = useRef(null);
   const trackRef = useRef(null);
   const rafRef = useRef(null);
@@ -98,17 +64,17 @@ export function ReviewCarousel({
   const resumeTimerRef = useRef(null);
   const dragRef = useRef({ active: false, pointerId: null, startX: 0, startScrollLeft: 0 });
 
-  const hasLoop = reviews.length > 1;
+  const hasLoop = normalizedReviews.length > 1;
 
   const renderedReviews = useMemo(
     () =>
       hasLoop
         ? [
-            ...reviews.map((item) => ({ ...item, copy: 'a', isClone: false })),
-            ...reviews.map((item) => ({ ...item, copy: 'b', isClone: true })),
+            ...normalizedReviews.map((item) => ({ ...item, copy: 'a', isClone: false })),
+            ...normalizedReviews.map((item) => ({ ...item, copy: 'b', isClone: true })),
           ]
-        : reviews.map((item) => ({ ...item, copy: 'a', isClone: false })),
-    [reviews, hasLoop]
+        : normalizedReviews.map((item) => ({ ...item, copy: 'a', isClone: false })),
+    [normalizedReviews, hasLoop]
   );
 
   const getLoopWidth = useCallback(() => loopWidthRef.current, []);
@@ -257,7 +223,7 @@ export function ReviewCarousel({
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       clearResumeTimer();
     };
-  }, [autoScrollSpeed, clearResumeTimer, getLoopWidth, hasLoop, reviews.length]);
+  }, [autoScrollSpeed, clearResumeTimer, getLoopWidth, hasLoop]);
 
   const handlePointerDown = (event) => {
     const list = listRef.current;
@@ -322,13 +288,13 @@ export function ReviewCarousel({
     <section className={`reviews ${className}`.trim()}>
       <div className="reviews__inner">
         <div className="reviews__header">
-          <div className="reviews__stars" role="img" aria-label={ratingLabel}>
+          <div className="reviews__stars" role="img" aria-label={resolvedRatingLabel}>
             {STARS.map((index) => (
               <StarIcon key={index} />
             ))}
           </div>
 
-          <h2 className="reviews__title">{title}</h2>
+          <h2 className="reviews__title">{resolvedTitle}</h2>
         </div>
 
         <div
@@ -352,10 +318,6 @@ export function ReviewCarousel({
                 data-copy={item.copy}
                 aria-hidden={item.isClone ? 'true' : undefined}
               >
-                <div className="reviews__item-head">
-                  <ReviewStars rating={item.rating ?? 5} />
-                </div>
-
                 <div className="reviews__top">
                   {item.avatarSrc && (
                     <span className="reviews__avatar-box">
@@ -391,7 +353,7 @@ export function ReviewCarousel({
               rel="noopener noreferrer"
               className="reviews__cta-link"
             >
-              {googleReviewLabel}
+              {resolvedGoogleReviewLabel}
             </a>
           </div>
         )}

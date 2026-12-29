@@ -1,13 +1,11 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 import Image from '../components/Image/Image';
 import RelatedExperiences from '../components/RelatedExperiences/RelatedExperiences';
 import { getLocale } from '../utils/locale';
 import camogliImg from '../assets/optimized/experience-aperitivo-1280.webp';
 import delfinoImg from '../assets/delfino.jpg';
-import puntaChiappaImg from '../assets/puntachiappa.webp';
 import sanFruttuosoImg from '../assets/new/2.jpg';
 import sanFruttuosoHeroImg from '../assets/new/7.jpg';
 import sanFruttuosoBeachImg from '../assets/new/5.jpg';
@@ -19,8 +17,6 @@ import fireExtinguisherIcon from '../assets/icons/on-black/fire-extinguisher.svg
 import healthIcon from '../assets/icons/on-black/health.svg';
 import musicalNoteIcon from '../assets/icons/on-black/musical-note.svg';
 import petIcon from '../assets/icons/on-black/pet.svg';
-import playIcon from '../assets/icons/on-black/play.svg';
-import rainyCloudsIcon from '../assets/icons/on-black/rainy-clouds.svg';
 import substanceIcon from '../assets/icons/on-black/substance.svg';
 import wheelchairIcon from '../assets/icons/on-black/wheelchair.svg';
 import boccadasseImg from '../assets/boccadasse.jpg';
@@ -36,7 +32,6 @@ const STORY_PHOTOS = [
   sanFruttuosoImg,
   sanFruttuosoBeachImg,
   camogliImg,
-  puntaChiappaImg,
   boccadasseImg
 ];
 
@@ -49,8 +44,7 @@ const FOOD_STORY_PHOTOS = [
   lindaImg
 ];
 
-const INFO_ICONS = {
-  weather: rainyCloudsIcon,
+const CONTENT_ICONS = {
   accessibility: wheelchairIcon,
   photos: cameraIcon,
   pets: petIcon,
@@ -64,22 +58,14 @@ export default function GourmetSunsetCruisePage({
   lang,
   setLang,
   experience,
-  bookingPath,
-  onWhatsApp,
+  bookingUrl,
+  onBookNowClick,
   pageUi,
 }) {
-  const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [videoError, setVideoError] = useState(false);
-  const [openInfoItemId, setOpenInfoItemId] = useState('weather');
+  const [openFaqItemId, setOpenFaqItemId] = useState('weather');
   const locale = getLocale(lang);
   const content = locale.gourmetSunsetCruise || getLocale('en').gourmetSunsetCruise;
-
-  const playVideo = () => {
-    if (!videoRef.current) return;
-    setVideoError(false);
-    videoRef.current.play().catch(() => setVideoError(true));
-  };
 
   return (
     <>
@@ -113,7 +99,9 @@ export default function GourmetSunsetCruisePage({
                 <dd>Porto Antico</dd>
               </div>
             </dl>
-            <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
+            <Link to={bookingUrl} onClick={onBookNowClick} className="experience-detail-button gourmet-cruise-hero-book">
+              {pageUi.book}
+            </Link>
           </div>
         </section>
 
@@ -121,48 +109,37 @@ export default function GourmetSunsetCruisePage({
           <h2 id="gourmet-cruise-story-title">{content.storyTitle}</h2>
           <p>{content.paragraphs[0]}</p>
 
-          <div className="gourmet-cruise-gallery" aria-label={content.galleryLabel}>
-            {STORY_PHOTOS.map((photo, index) => (
-              <Image
-                key={photo}
-                src={photo}
-                alt={content.galleryAlts[index]}
-                version="plain"
-                ratio="19:13"
-                radius="sm"
-                size="full"
-                shadow="none"
-                className="gourmet-cruise-gallery-image"
-              />
-            ))}
+          <div className="gourmet-cruise-gallery" role="region" aria-label={content.galleryLabel}>
+            <div className="gourmet-cruise-gallery-track">
+              {STORY_PHOTOS.map((photo, index) => (
+                <div key={photo} className="gourmet-cruise-gallery-slide">
+                  <Image
+                    src={photo}
+                    alt={content.galleryAlts[index]}
+                    version="plain"
+                    ratio="19:13"
+                    radius="sm"
+                    size="full"
+                    shadow="none"
+                    className="gourmet-cruise-gallery-image"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
           <p>{content.paragraphs[1]}</p>
 
           <div className="gourmet-cruise-video">
             <video
-              ref={videoRef}
               src={dolphinsVideo}
               poster={delfinoImg}
               controls
               playsInline
               preload="none"
               aria-label={content.videoLabel}
-              onPlay={() => setIsPlaying(true)}
-              onPause={() => setIsPlaying(false)}
-              onEnded={() => setIsPlaying(false)}
               onError={() => setVideoError(true)}
             />
-            {!isPlaying && (
-              <button
-                type="button"
-                className="gourmet-cruise-video-play"
-                onClick={playVideo}
-                aria-label={content.playVideo}
-              >
-                <img src={playIcon} alt="" aria-hidden="true" />
-              </button>
-            )}
           </div>
           {videoError && (
             <p className="gourmet-cruise-video-error" role="status">
@@ -172,48 +149,78 @@ export default function GourmetSunsetCruisePage({
 
           <p>{content.paragraphs[2]}</p>
 
-          <div className="gourmet-cruise-gallery" aria-label={content.secondGalleryLabel}>
-            {FOOD_STORY_PHOTOS.map((photo, index) => (
-              <Image
-                key={photo}
-                src={photo}
-                alt={content.secondGalleryAlts[index]}
-                version="plain"
-                ratio="19:13"
-                radius="sm"
-                size="full"
-                shadow="none"
-                className={`gourmet-cruise-gallery-image${photo === deliverImg ? ' gourmet-cruise-gallery-image--delivery' : ''}`}
-              />
-            ))}
+          <div className="gourmet-cruise-gallery" role="region" aria-label={content.secondGalleryLabel}>
+            <div className="gourmet-cruise-gallery-track">
+              {FOOD_STORY_PHOTOS.map((photo, index) => (
+                <div key={photo} className="gourmet-cruise-gallery-slide">
+                  <Image
+                    src={photo}
+                    alt={content.secondGalleryAlts[index]}
+                    version="plain"
+                    ratio="19:13"
+                    radius="sm"
+                    size="full"
+                    shadow="none"
+                    className={`gourmet-cruise-gallery-image${photo === deliverImg ? ' gourmet-cruise-gallery-image--delivery' : ''}`}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <aside className="gourmet-cruise-callout">
+            <p>{content.extraBottlesQuote}</p>
+          </aside>
+          <p>{content.closingParagraph}</p>
+          <div className="gourmet-cruise-cta">
+            <p className="gourmet-cruise-cta-price">{content.startingPrice}</p>
+            <Link to={bookingUrl} onClick={onBookNowClick} className="gourmet-cruise-cta-primary">
+              {pageUi.book}
+            </Link>
+          </div>
+        </section>
+
+        <section className="gourmet-cruise-perks">
+          <div className="gourmet-cruise-info-inner">
+            <div className="gourmet-cruise-perks-list">
+              {content.perks.map((perk) => (
+                <div key={perk.id} className="gourmet-cruise-perk">
+                  <span className="gourmet-cruise-info-icon" aria-hidden="true">
+                    <img src={CONTENT_ICONS[perk.id]} alt="" />
+                  </span>
+                  <h3>{perk.title}</h3>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         <section
-          className="gourmet-cruise-info"
-          aria-labelledby="gourmet-cruise-info-title"
+          className="gourmet-cruise-faq"
+          aria-labelledby="gourmet-cruise-faq-title"
         >
           <div className="gourmet-cruise-info-inner">
-            <p className="gourmet-cruise-info-eyebrow">{content.infoEyebrow}</p>
-            <h2 id="gourmet-cruise-info-title">{content.infoTitle}</h2>
+            <p className="gourmet-cruise-info-eyebrow">{content.faqEyebrow}</p>
+            <h2 id="gourmet-cruise-faq-title">{content.faqTitle}</h2>
             <div className="gourmet-cruise-info-list">
-              {content.infoItems.map((item) => (
+              {content.faqs.map((item) => (
                 <details
                   key={item.id}
                   className="gourmet-cruise-info-item"
-                  open={openInfoItemId === item.id}
+                  open={openFaqItemId === item.id}
                 >
                   <summary
                     onClick={(event) => {
                       event.preventDefault();
-                      setOpenInfoItemId((currentId) => (
+                      setOpenFaqItemId((currentId) => (
                         currentId === item.id ? null : item.id
                       ));
                     }}
                   >
-                    <span className="gourmet-cruise-info-icon" aria-hidden="true">
-                      <img src={INFO_ICONS[item.id]} alt="" />
-                    </span>
+                    {CONTENT_ICONS[item.id] && (
+                      <span className="gourmet-cruise-info-icon" aria-hidden="true">
+                        <img src={CONTENT_ICONS[item.id]} alt="" />
+                      </span>
+                    )}
                     <span>{item.title}</span>
                   </summary>
                   <div className="gourmet-cruise-info-answer">
@@ -225,15 +232,11 @@ export default function GourmetSunsetCruisePage({
           </div>
         </section>
 
-        <section className="gourmet-cruise-cta" aria-label={experience.title}>
-          <Link to={bookingPath} className="gourmet-cruise-cta-primary">{pageUi.book}</Link>
-          <button type="button" className="gourmet-cruise-cta-secondary" onClick={onWhatsApp}>
-            {pageUi.request}
-          </button>
-        </section>
       </main>
-      <RelatedExperiences lang={lang} experienceId="1" />
-      <Footer lang={lang} />
+      <div className="gourmet-cruise-related">
+        <h2 className="gourmet-cruise-related-title">{content.relatedTitle}</h2>
+        <RelatedExperiences lang={lang} experienceId="1" />
+      </div>
     </>
   );
 }

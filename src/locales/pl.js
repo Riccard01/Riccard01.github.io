@@ -11,7 +11,7 @@ export default {
   homepage: {
     earlyBird: "Early Bird 10% TANIEJ",
     title: "Prywatne rejsy łodzią w Genui i Portofino",
-    subtitle: "Jedna trasa, tysiąc emocji: prywatne plany i chwile dopasowane do Twojego tempa. Stay Leggero!",
+    subtitle: "Prywatna łódź, dedykowany skipper i pełna swoboda wyboru miejsca kotwiczenia.",
   },
   experienceCarousel: {
     ...en.experienceCarousel,
@@ -74,6 +74,8 @@ export default {
   reviewCarousel: {
     ...en.reviewCarousel,
     title: "Kto wybral Leggero",
+    ratingLabel: "5,0 na 5",
+    googleReviewLabel: "Przeczytaj lub dodaj opinię w Google",
     readMore: "Czytaj wiecej",
     showLess: "Pokaz mniej",
     dotAria: (idx) => `Przejdz do opinii ${idx + 1}`,
@@ -152,7 +154,7 @@ export default {
       {
         id: "cancellation",
         question: "Jaka jest polityka anulowania?",
-        answer: "Warunki anulowania i zwrotu zależą od wybranej atrakcji; skontaktuj się z nami przed rezerwacją, aby je potwierdzić. Jeśli odwołamy rejs z powodu niebezpiecznej pogody, możesz zmienić termin lub otrzymać pełny zwrot.",
+        answer: "Anulowanie rezerwacji co najmniej 7 dni przed wypłynięciem uprawnia do pełnego zwrotu. Przy anulowaniu na mniej niż 7 dni przed wypłynięciem, ze względu na duże zainteresowanie, zatrzymujemy całą kwotę.",
       },
       {
         id: "weather",
@@ -162,7 +164,7 @@ export default {
       {
         id: "what-to-bring",
         question: "Co warto zabrac na poklad?",
-        answer: "Polecamy krem z filtrem, stroj kapielowy, recznik plazowy i okulary przeciwsloneczne. Na pokladzie zapewniamy wode, reczniki i sprzet do snorkelingu.",
+        answer: "Weź wygodne ubrania i buty, strój kąpielowy oraz wodę do picia. Na pokładzie czekają czyste ręczniki plażowe i kąpielowe oraz sprzęt do snorkelingu. Spakuj się lekko — resztą zajmiemy się my!",
       },
       {
         id: "what-is-included",
@@ -172,7 +174,7 @@ export default {
       {
         id: "are-animals-allowed",
         question: "Czy zwierzeta sa dozwolone na pokladzie?",
-        answer: "Tak, zwierzeta sa mile widziane pod opieka wlasciciela.",
+        answer: "Tak, zwierzęta są mile widziane na pokładzie. Daj nam wcześniej znać, jeśli Twój pupil ma szczególne potrzeby, abyśmy mogli się przygotować.",
       },
       {
         id: "is-boat-safe",

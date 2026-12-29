@@ -23,5 +23,5 @@ const WHATSAPP_MESSAGES = {
 
 export function getWhatsAppUrl(lang = 'en') {
   const message = WHATSAPP_MESSAGES[lang] || WHATSAPP_MESSAGES.en;
-  return `whatsapp://send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 }

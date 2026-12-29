@@ -101,6 +101,9 @@ function App() {
     const resolvedExperienceId = experienceMatch ? getExperienceIdFromSlug(experienceMatch[2]) : null;
     const experience = resolvedExperienceId
       ? (locale?.experienceCarousel?.experiences || []).find((item) => item.id === resolvedExperienceId)
+        || (resolvedExperienceId === '5'
+          ? getLocale('en').experienceCarousel.experiences.find((item) => item.id === '5')
+          : null)
       : null;
 
     const pageKey = routeSuffix === '/book' ? 'book' : (experience ? 'experience' : 'home');

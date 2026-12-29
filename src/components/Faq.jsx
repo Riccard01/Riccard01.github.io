@@ -11,46 +11,33 @@ export default function Faq({ lang = 'en' }) {
   const faqTitle = locale?.faq?.title || fallback.faq.title;
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const toggleFaq = (index) => {
-    setActiveIndex((currentIndex) => currentIndex === index ? null : index);
-  };
-
   return (
     <section className="faq-section" id="faq" aria-labelledby="faq-title">
-      <div className="faq-layout">
+      <div className="faq-inner">
         <h2 className="faq-title" id="faq-title">{faqTitle}</h2>
-        <div className="faq-container">
+        <div className="faq-list">
           {faqData.map((item, index) => {
             const isOpen = activeIndex === index;
-            const answerId = `faq-${lang}-${item.id}-answer`;
             return (
-              <article
-                key={item.id}
-                className={`faq-item ${isOpen ? "active" : ""}`}
+              <details
+                className="faq-item"
+                key={item.id || item.question}
+                open={isOpen}
               >
-                <h3>
-                  <button
-                    type="button"
-                    className="faq-question-btn"
-                    onClick={() => toggleFaq(index)}
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                  >
-                    <span>{item.question}</span>
-                    <span className="faq-icon" aria-hidden="true" />
-                  </button>
-                </h3>
-
-                <div
-                  className="faq-answer-wrapper"
-                  id={answerId}
-                  aria-hidden={!isOpen}
+                <summary
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setActiveIndex((currentIndex) => (
+                      currentIndex === index ? null : index
+                    ));
+                  }}
                 >
-                  <div className="faq-answer">
-                    <p>{item.answer}</p>
-                  </div>
+                  {item.question}
+                </summary>
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
                 </div>
-              </article>
+              </details>
             );
           })}
         </div>

@@ -18,7 +18,7 @@
   width: 100%;
 }
 
-.experience-card__image-action,
+.experience-card__details-action,
 .experience-detail-button {
   display: inline-flex;
   align-items: center;
@@ -39,14 +39,18 @@
   cursor: pointer;
 }
 
-.experience-card__image-action {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 2;
+.experience-card__details-action {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+  background: #000000;
+  color: #ffffff;
 }
 
-.experience-card__image-action:focus-visible,
+.experience-card__details-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .experience-detail-button:focus-visible {
   outline: 2px solid #000000;
   outline-offset: 3px;

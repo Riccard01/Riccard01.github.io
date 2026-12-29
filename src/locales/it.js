@@ -8,13 +8,15 @@ export default {
   homepage: {
     title: "Il tuo spazio \n di paradiso privato",
     subtitle:
-      "Noleggio barche ed esperienze autentiche",
+      "Barca privata, skipper dedicato e piena libertà su dove ancorare.",
     heroImageAlt: "Barca Leggera",
   },
   experienceSection: {
     ariaLabel: "Esperienze",
     bookNow: "Prenota ora",
     details: "Dettagli",
+    homeTitle: "Le esperienze",
+    homeSubtitle: "Scegli il tour e personalizzalo secondo i tuoi desideri.",
   },
   specialCards: {
     aperitivo: {
@@ -66,7 +68,7 @@ export default {
       title: "Fuga romantica",
       location: "Punta Chiappa",
       schedule: "Orario",
-      scheduleValue: "17:00 - 22:00",
+      scheduleValue: "17:00 - 21:00",
       harbor: "Porto",
       harborValue: "Porto Antico",
       callNow: "Chiama per prenotare",
@@ -138,6 +140,8 @@ export default {
     location: "Boccadasse",
     schedule: "Orario",
     harbor: "Porto",
+    startingPrice: "A partire da €500",
+    extraBottlesQuote: "Le bottiglie extra saranno incluse nel preventivo finale.",
     storyTitle: "Una rotta tra mare e cucina ligure",
     galleryLabel: "Foto del percorso",
     galleryAlts: [
@@ -161,12 +165,75 @@ export default {
       "Immagina il momento in cui il mare decide di farti un regalo fuori programma: navigando al largo può capitare di incrociare i delfini che nuotano vicino allo scafo, come nell’estate 2026, quando due esemplari hanno iniziato a saltare fuori dall’acqua accanto a noi, danzando letteralmente intorno alla prua sotto il sole del tardo pomeriggio.",
       "Poi arriva la parte che resta nella memoria. Dal molo, un tender scivola silenzioso sull’acqua e si avvicina al nostro gommone per consegnare le box ancora calde direttamente a bordo. Apri il coperchio e senti il profumo della Liguria vera — frisceu dolci e salati, gattafin con spinaci, frittelle di ceci croccanti, focaccia al pesto, torta di riso e torta di porri. In mano hai un calice di Prosecco fresco (una bottiglia ogni tre ospiti), negli occhi il cielo che vira verso l’oro.",
     ],
+    closingParagraph: "Che sia una serata tra amici o un compleanno da festeggiare con catering su misura — anche portando la vostra torta — qui il tempo perde fretta. La scelta di Il Genovese nasce da un’idea semplice: portare in mezzo al mare la stessa cura di una tavola di casa, con piatti ancora caldi serviti a pelo d’acqua. Alle 21:00 si rientra al Porto Antico di Genova, quando i riflessi della città si accendono e la notte ha appena preso il largo.",
     videoLabel: "Video del Gourmet Sunset Cruise",
     playVideo: "Riproduci il video",
     videoError: "Il video non è disponibile al momento.",
-    infoEyebrow: "Prima di partire",
-    infoTitle: "Tutto quello che ti serve sapere",
-    infoItems: [
+    perks: [
+      {
+        id: "photos",
+        title: "Foto ricordo professionali",
+      },
+      {
+        id: "pets",
+        title: "Animali ammessi",
+      },
+      {
+        id: "music",
+        title: "Bluetooth stereo",
+      },
+      {
+        id: "safety",
+        title: "Dotazioni di sicurezza",
+      },
+      {
+        id: "allergens",
+        title: "Contiene glutine",
+      },
+      {
+        id: "accessibility",
+        title: "Non accessibile ai disabili",
+      },
+    ],
+    faqEyebrow: "Prima di prenotare",
+    faqTitle: "Domande frequenti",
+    relatedTitle: "Vedi anche",
+    faqs: [
+      {
+        id: "weather",
+        title: "Cosa succede se il meteo non è sicuro?",
+        description: "La decisione si basa sulle condizioni del mare e sulla sicurezza. Se meteo o mare non consentono l’uscita, ti contattiamo prima della partenza per valutare una riprogrammazione o un’alternativa. Per eventuali modifiche si applicano le condizioni di prenotazione.",
+      },
+      {
+        id: "menu",
+        title: "Cosa comprende il menu?",
+        description: "L’esperienza include una selezione di specialità liguri servite a bordo, tra cui frisceu dolci e salati, gattafin, frittelle di ceci, focaccia al pesto, torta di riso e torta di porri. Sono inclusi Prosecco e soft drink; è prevista una bottiglia di Prosecco ogni tre ospiti.",
+      },
+      {
+        id: "celebrations",
+        title: "Posso portare la mia torta per un compleanno?",
+        description: "Sì, puoi portare la tua torta. Per organizzare una ricorrenza o richiedere un catering su misura, comunicacelo al momento della prenotazione.",
+      },
+    ],
+  },
+  seo: {
+    home: {
+      title: "Tour in Barca Privati a Genova e Portofino | Leggero Tours",
+      description: "Tour privati in barca tra Genova, Camogli e Portofino. Esperienze su misura con skipper, transfer via mare e prenotazione online.",
+    },
+    book: {
+      title: "Prenota il Tuo Tour Privato | Leggero Tours",
+      description: "Prenota online il tuo tour in barca privato in Liguria: scegli orario, ospiti, porto di partenza e transfer dedicato.",
+    },
+    policy: {
+      title: "Policy e Condizioni | Leggero Tours",
+      description: "Consulta policy, condizioni di cancellazione e informazioni legali per i tour privati in barca di Leggero Tours.",
+    },
+  },
+  romanticEscapeInfo: {
+    eyebrow: "Prima di partire",
+    title: "Tutto quello che ti serve sapere",
+    items: [
       {
         id: "weather",
         title: "Meteo e cancellazione",
@@ -208,20 +275,6 @@ export default {
         description: "Il menu contiene glutine e non sono previste varianti senza glutine.",
       },
     ],
-  },
-  seo: {
-    home: {
-      title: "Tour in Barca Privati a Genova e Portofino | Leggero Tours",
-      description: "Tour privati in barca tra Genova, Camogli e Portofino. Esperienze su misura con skipper, transfer via mare e prenotazione online.",
-    },
-    book: {
-      title: "Prenota il Tuo Tour Privato | Leggero Tours",
-      description: "Prenota online il tuo tour in barca privato in Liguria: scegli orario, ospiti, porto di partenza e transfer dedicato.",
-    },
-    policy: {
-      title: "Policy e Condizioni | Leggero Tours",
-      description: "Consulta policy, condizioni di cancellazione e informazioni legali per i tour privati in barca di Leggero Tours.",
-    },
   },
   experienceCarousel: {
     sectionTitle: "Le nostre esperienze",
@@ -319,6 +372,8 @@ export default {
   },
   reviewCarousel: {
     title: "Chi Ha Scelto Leggero",
+    ratingLabel: "5,0 su 5",
+    googleReviewLabel: "Leggi o lascia una recensione su Google",
     readMore: "Leggi di più",
     showLess: "Mostra meno",
     dotAria: (idx) => `Vai alla recensione ${idx + 1}`,
@@ -396,7 +451,7 @@ export default {
       {
         id: "cancellation",
         question: "Qual è la politica di cancellazione?",
-        answer: "Le condizioni di cancellazione e rimborso variano in base all'esperienza: contattaci prima di prenotare per confermare quelle applicabili. Se annulliamo per condizioni meteo non sicure, puoi riprogrammare o ricevere il rimborso completo.",
+        answer: "Se cancelli almeno 7 giorni prima della partenza, ricevi un rimborso completo. Se cancelli con meno di 7 giorni di anticipo, viene trattenuto l’intero importo, vista l’elevata richiesta.",
       },
       {
         id: "weather",
@@ -406,7 +461,7 @@ export default {
       {
         id: "what-to-bring",
         question: "Cosa è consigliato portare a bordo?",
-        answer: "Consigliamo crema solare, costume, telo mare e occhiali da sole. A bordo forniamo acqua, teli e attrezzatura da snorkeling.",
+        answer: "Porta abiti e scarpe comodi, il costume e l’acqua da bere. Teli mare, asciugamani puliti e attrezzatura da snorkeling li trovi già a bordo. Viaggia leggero: al resto pensiamo noi!",
       },
       {
         id: "what-is-included",
@@ -416,7 +471,7 @@ export default {
       {
         id: "are-animals-allowed",
         question: "Gli animali sono ammessi a bordo?",
-        answer: "Sì, gli animali sono benvenuti sotto la supervisione del proprietario.",
+        answer: "Sì, gli animali sono i benvenuti a bordo. Facci sapere in anticipo se il tuo animale ha esigenze particolari, così possiamo organizzarci al meglio.",
       },
       {
         id: "is-boat-safe",

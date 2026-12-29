@@ -11,7 +11,7 @@ export default {
   homepage: {
     earlyBird: "Early Bird 10% OFF",
     title: "Excursions en bateau privées à Gênes et Portofino",
-    subtitle: "Un itinéraire, mille émotions : expériences privées et moments à votre rythme. Stay Leggero!",
+    subtitle: "Bateau privé, skipper dédié et liberté totale pour choisir où jeter l’ancre.",
   },
   experienceCarousel: {
     ...en.experienceCarousel,
@@ -74,6 +74,8 @@ export default {
   reviewCarousel: {
     ...en.reviewCarousel,
     title: "Ils ont vecu Leggero",
+    ratingLabel: "5,0 sur 5",
+    googleReviewLabel: "Lire ou laisser un avis sur Google",
     readMore: "Lire plus",
     showLess: "Lire moins",
     dotAria: (idx) => `Aller a l'avis ${idx + 1}`,
@@ -152,7 +154,7 @@ export default {
       {
         id: "cancellation",
         question: "Quelle est la politique d'annulation?",
-        answer: "Les conditions d'annulation et de remboursement varient selon l'expérience ; contactez-nous avant de réserver pour confirmer les conditions applicables. Si nous annulons en raison d'une météo dangereuse, vous pouvez reporter ou recevoir un remboursement intégral.",
+        answer: "Toute annulation effectuée au moins 7 jours avant le départ donne droit à un remboursement intégral. En cas d’annulation moins de 7 jours avant le départ, la totalité du montant est retenue en raison de la forte demande.",
       },
       {
         id: "weather",
@@ -162,7 +164,7 @@ export default {
       {
         id: "what-to-bring",
         question: "Que faut-il apporter a bord?",
-        answer: "Nous recommandons creme solaire, maillot, serviette de plage et lunettes de soleil. L'eau, les serviettes et le materiel de snorkeling sont disponibles a bord.",
+        answer: "Prévoyez des vêtements et des chaussures confortables, un maillot de bain et de l’eau à boire. Des serviettes de plage et de bain propres, ainsi que l’équipement de snorkeling, vous attendent à bord. Voyagez léger : nous nous occupons du reste !",
       },
       {
         id: "what-is-included",
@@ -172,7 +174,7 @@ export default {
       {
         id: "are-animals-allowed",
         question: "Les animaux sont-ils autorises a bord?",
-        answer: "Oui, les animaux sont les bienvenus sous la surveillance de leur proprietaire.",
+        answer: "Oui, les animaux sont les bienvenus à bord. Prévenez-nous à l’avance si votre animal a des besoins particuliers afin que nous puissions nous organiser.",
       },
       {
         id: "is-boat-safe",
@@ -271,6 +273,68 @@ export default {
     port: "Port",
     cardDetails: "Details de carte",
     secureNote: "Paiement securise - SSL 256-bit - Powered by Stripe",
+  },
+  gourmetSunsetCruise: {
+    location: "Boccadasse",
+    schedule: "Horaires",
+    harbor: "Port",
+    startingPrice: "À partir de 500 €",
+    extraBottlesQuote: "Toute bouteille supplémentaire sera incluse dans le devis final.",
+    storyTitle: "Une route entre mer et cuisine ligure",
+    galleryLabel: "Photos de l'itinéraire",
+    galleryAlts: [
+      "L'abbaye et la baie de San Fruttuoso",
+      "La baie de San Fruttuoso et son abbaye",
+      "Les maisons colorées de Camogli vues depuis la mer",
+      "Le promontoire de Punta Chiappa",
+      "Le village de Boccadasse vu depuis la mer",
+    ],
+    secondGalleryLabel: "La livraison et les saveurs du coffret ligure",
+    secondGalleryAlts: [
+      "Un coffret de spécialités ligures",
+      "Un village ligure vu depuis la mer",
+      "Une spécialité génoise",
+      "Une invitée qui fête un événement pendant la croisière",
+      "Le bateau annexe apporte le coffret au semi-rigide",
+      "Un moment à bord pendant la croisière",
+    ],
+    paragraphs: [
+      "Imaginez embarquer à 17 h, lorsque la chaleur du jour s'estompe et que le golfe Paradiso retrouve son souffle. Quatre heures de navigation privée vous attendent, à votre rythme, entre baignades, toasts et cette liberté propre à la Ligurie, lorsque l'on regarde la côte depuis le large.",
+      "Imaginez l'instant où la mer vous réserve une surprise : au large, il arrive de croiser des dauphins nageant près du bateau. Comme à l'été 2026, lorsque deux d'entre eux se sont mis à bondir hors de l'eau tout près de nous, dansant littéralement autour de l'étrave sous le soleil de fin d'après-midi.",
+      "Puis vient le moment qui reste en mémoire. Depuis le quai, une annexe glisse silencieusement sur l'eau et rejoint notre semi-rigide pour apporter à bord des coffrets encore chauds. Soulevez le couvercle et respirez les saveurs de la Ligurie : frisceu sucrés et salés, gattafin aux épinards, beignets de pois chiches croustillants, focaccia au pesto, gâteau de riz et tarte aux poireaux. À la main, un verre de Prosecco frais — une bouteille pour trois personnes — tandis que le ciel se pare d'or.",
+    ],
+    closingParagraph: "Que ce soit une soirée entre amis ou un anniversaire avec un service traiteur sur mesure — vous pouvez même apporter votre gâteau —, le temps ralentit ici. Le choix d'Il Genovese est né d'une idée simple : apporter en mer le même soin qu'à une table familiale, avec des plats chauds servis au ras de l'eau. À 21 h, nous rentrons au Porto Antico de Gênes, tandis que les lumières de la ville scintillent et que la nuit commence à peine.",
+    videoLabel: "Vidéo de la croisière Gourmet Sunset",
+    playVideo: "Lire la vidéo",
+    videoError: "La vidéo n'est pas disponible pour le moment.",
+    perks: [
+      { id: "photos", title: "Photos souvenirs professionnelles" },
+      { id: "pets", title: "Animaux acceptés" },
+      { id: "music", title: "Système audio Bluetooth" },
+      { id: "safety", title: "Équipement de sécurité" },
+      { id: "allergens", title: "Contient du gluten" },
+      { id: "accessibility", title: "Non accessible aux fauteuils roulants" },
+    ],
+    faqEyebrow: "Avant de réserver",
+    faqTitle: "Questions fréquentes",
+    relatedTitle: "À découvrir aussi",
+    faqs: [
+      {
+        id: "weather",
+        title: "Que se passe-t-il si la météo ne permet pas de naviguer en sécurité ?",
+        description: "La décision dépend de l'état de la mer et de la sécurité. Si la météo ou la mer ne permet pas de sortir, nous vous contacterons avant le départ afin d'envisager un changement de date ou une autre solution. Toute modification reste soumise aux conditions de réservation.",
+      },
+      {
+        id: "menu",
+        title: "Que comprend le menu ?",
+        description: "L'expérience comprend une sélection de spécialités ligures servies à bord : frisceu sucrés et salés, gattafin, beignets de pois chiches, focaccia au pesto, gâteau de riz et tarte aux poireaux. Le Prosecco et les boissons sans alcool sont inclus, à raison d'une bouteille de Prosecco pour trois personnes.",
+      },
+      {
+        id: "celebrations",
+        title: "Puis-je apporter un gâteau d'anniversaire ?",
+        description: "Oui, vous pouvez apporter votre gâteau. Indiquez-nous lors de la réservation si vous célébrez un événement ou souhaitez un service traiteur sur mesure.",
+      },
+    ],
   },
   policy: {
     ...en.policy,

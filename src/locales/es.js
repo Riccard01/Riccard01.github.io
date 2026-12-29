@@ -11,7 +11,7 @@ export default {
   homepage: {
     earlyBird: "Early Bird 10% OFF",
     title: "Tours privados en barco en Génova y Portofino",
-    subtitle: "Una ruta, mil emociones: itinerarios privados y momentos a tu ritmo. Stay Leggero!",
+    subtitle: "Barco privado, patrón dedicado y total libertad para elegir dónde fondear.",
   },
   experienceCarousel: {
     ...en.experienceCarousel,
@@ -74,6 +74,8 @@ export default {
   reviewCarousel: {
     ...en.reviewCarousel,
     title: "Quien ya vivio Leggero",
+    ratingLabel: "5,0 de 5",
+    googleReviewLabel: "Lee o deja una reseña en Google",
     readMore: "Leer mas",
     showLess: "Mostrar menos",
     dotAria: (idx) => `Ir a la resena ${idx + 1}`,
@@ -152,7 +154,7 @@ export default {
       {
         id: "cancellation",
         question: "Cual es la politica de cancelacion?",
-        answer: "Las condiciones de cancelación y reembolso varían según la experiencia; contáctanos antes de reservar para confirmar las condiciones aplicables. Si cancelamos por condiciones meteorológicas inseguras, puedes cambiar la fecha o recibir un reembolso completo.",
+        answer: "Si cancelas con al menos 7 días de antelación a la salida, recibirás un reembolso completo. Si cancelas con menos de 7 días de antelación, se retendrá el importe total debido a la alta demanda.",
       },
       {
         id: "weather",
@@ -162,7 +164,7 @@ export default {
       {
         id: "what-to-bring",
         question: "Que se recomienda llevar a bordo?",
-        answer: "Recomendamos protector solar, banador, toalla de playa y gafas de sol. En el barco ofrecemos agua, toallas y equipo de snorkel.",
+        answer: "Trae ropa y calzado cómodos, bañador y agua para beber. A bordo encontrarás toallas de playa y de baño limpias, además de equipo de snorkel. Viaja ligero: ¡nosotros nos ocupamos del resto!",
       },
       {
         id: "what-is-included",
@@ -172,7 +174,7 @@ export default {
       {
         id: "are-animals-allowed",
         question: "Se permiten mascotas a bordo?",
-        answer: "Si, las mascotas son bienvenidas bajo supervision del propietario.",
+        answer: "Sí, las mascotas son bienvenidas a bordo. Avísanos con antelación si tu mascota tiene alguna necesidad especial para que podamos prepararnos.",
       },
       {
         id: "is-boat-safe",

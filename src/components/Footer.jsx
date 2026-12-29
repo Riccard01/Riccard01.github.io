@@ -1,8 +1,6 @@
 import React from "react";
 import "./Footer.css";
 import logo from '../assets/logo.svg';
-import lighthouse800 from '../assets/optimized/footer-lighthouse-800.webp';
-import lighthouse1600 from '../assets/optimized/footer-lighthouse-1600.webp';
 import { getFooterUi } from '../locales/footerUi';
 
 const DEPARTURE_PORTS = [
@@ -19,17 +17,6 @@ export default function Footer({ lang = 'en' }) {
 
   return (
     <footer className="site-footer">
-      <div className="footer-scene" aria-hidden="true">
-        <img
-          src={lighthouse800}
-          srcSet={`${lighthouse800} 800w, ${lighthouse1600} 1600w`}
-          sizes="100vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
       <div className="footer-content">
         <section className="footer-ports" aria-labelledby="footer-ports-title">
           <h2 id="footer-ports-title">{ui.areas}</h2>

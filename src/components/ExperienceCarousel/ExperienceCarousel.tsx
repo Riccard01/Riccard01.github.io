@@ -10,19 +10,12 @@ import {
   type ExperienceCardAction,
   type ExperienceCardProps,
 } from '../ExperienceCard/ExperienceCard';
-import cheersImg from '../../assets/cheers.jpg';
-import spumanteImg from '../../assets/spumante.jpg';
-import allingleseImg from '../../assets/allinglese.jpg';
-import festeggiataImg from '../../assets/festeggiata.jpg';
-import aperitivo640 from '../../assets/optimized/experience-aperitivo-640.webp';
-import aperitivo1280 from '../../assets/optimized/experience-aperitivo-1280.webp';
-import camogli640 from '../../assets/optimized/experience-camogli-640.webp';
-import camogli1280 from '../../assets/optimized/experience-camogli-1280.webp';
-import sanFruttuoso640 from '../../assets/optimized/experience-sanfruttuoso-640.webp';
-import sanFruttuoso1280 from '../../assets/optimized/experience-sanfruttuoso-1280.webp';
+import aperitivo640 from '../../assets/optimized/1.jpg';
+import aperitivo1280 from '../../assets/optimized/1.jpg';
+import camogli640 from '../../assets/new/sanfru-boat.jpg';
+import camogli1280 from '../../assets/new/sanfru-boat.jpg';
 import { getLocale } from '../../utils/locale';
-import birthday640 from '../../assets/optimized/experience-birthday-640.webp';
-import birthday1280 from '../../assets/optimized/experience-birthday-1280.webp';
+import { getHomeUi } from '../../locales/homeUi';
 import { getExperienceSlugById } from '../../utils/experienceRoutes';
 import './ExperienceCarousel.css';
 
@@ -63,9 +56,32 @@ function getDefaultItems(lang: string): ExperienceCarouselItem[] {
   const dict = getLocale(lang);
   const cards = dict.specialCards || getLocale('en').specialCards;
   const ui = dict.experienceSection || getLocale('en').experienceSection;
+  const homeUi = getHomeUi(lang);
+  const localizedExperiences = dict.experienceCarousel?.experiences ?? [];
+  const localizedAperitivo = localizedExperiences.find((experience) => String(experience.id) === '1');
+  const localizedPuntaChiappa = localizedExperiences.find((experience) => String(experience.id) === '4');
+  const localizedCard = (
+    card: typeof cards.aperitivo,
+    experience: typeof localizedAperitivo,
+    eyebrow: string,
+  ) => lang === 'en' || lang === 'it'
+    ? card
+    : {
+      ...card,
+      alt: experience?.title ?? card.alt,
+      eyebrow,
+      title: experience?.title ?? card.title,
+      description: experience?.desc ?? card.description,
+    };
   const experiencePrefix = lang === 'it' ? 'esperienze' : 'experiences';
   const getDetailsHref = (experienceId: string) =>
     `/${lang}/${experiencePrefix}/${getExperienceSlugById(experienceId)}`;
+  const aperitivoCard = localizedCard(cards.aperitivo, localizedAperitivo, homeUi.friendsEyebrow);
+  const romanticPuntaChiappaCard = localizedCard(
+    cards.romanticPuntaChiappa,
+    localizedPuntaChiappa,
+    homeUi.coupleEyebrow,
+  );
 
   return [
     {
@@ -73,15 +89,15 @@ function getDefaultItems(lang: string): ExperienceCarouselItem[] {
       src: aperitivo640,
       srcSet: `${aperitivo640} 640w, ${aperitivo1280} 1280w`,
       sizes: '(max-width: 480px) calc(100vw - 54px), 400px',
-      alt: cards.aperitivo.alt,
-      eyebrow: cards.aperitivo.eyebrow,
+      alt: aperitivoCard.alt,
+      eyebrow: aperitivoCard.eyebrow,
       version: 'plain',
       ratio: '1:1',
       radius: 'xl',
       size: 'xl',
-      title: cards.aperitivo.title,
-      description: cards.aperitivo.description,
-      imageAction: { label: ui.details, href: getDetailsHref('1') },
+      title: aperitivoCard.title,
+      description: aperitivoCard.description,
+      detailsAction: { label: homeUi.experienceDetails || ui.details, href: getDetailsHref('1') },
       actions: [],
     },
     {
@@ -89,52 +105,15 @@ function getDefaultItems(lang: string): ExperienceCarouselItem[] {
       src: camogli640,
       srcSet: `${camogli640} 640w, ${camogli1280} 1280w`,
       sizes: '(max-width: 480px) calc(100vw - 54px), 400px',
-      alt: cards.romanticPuntaChiappa.alt,
-      eyebrow: cards.romanticPuntaChiappa.eyebrow,
+      alt: romanticPuntaChiappaCard.alt,
+      eyebrow: romanticPuntaChiappaCard.eyebrow,
       version: 'plain',
       ratio: '1:1',
       radius: 'xl',
       size: 'full',
-      title: cards.romanticPuntaChiappa.title,
-      description: cards.romanticPuntaChiappa.description,
-      imageAction: { label: ui.details, href: getDetailsHref('4') },
-      actions: [],
-    },
-    {
-      id: 'romantic-san-fruttuoso',
-      src: sanFruttuoso640,
-      srcSet: `${sanFruttuoso640} 640w, ${sanFruttuoso1280} 1280w`,
-      sizes: '(max-width: 480px) calc(100vw - 54px), 400px',
-      alt: cards.romanticSanFruttuoso.alt,
-      eyebrow: cards.romanticSanFruttuoso.eyebrow,
-      version: 'plain',
-      ratio: '1:1',
-      radius: 'xl',
-      size: 'full',
-      title: cards.romanticSanFruttuoso.title,
-      description: cards.romanticSanFruttuoso.description,
-      imageAction: { label: ui.details, href: getDetailsHref('5') },
-      actions: [],
-    },
-    {
-      id: 'compleanno',
-      src: birthday640,
-      srcSet: `${birthday640} 640w, ${birthday1280} 1280w`,
-      sizes: '(max-width: 480px) calc(100vw - 54px), 400px',
-      alt: cards.birthday.alt,
-      eyebrow: cards.birthday.eyebrow,
-      slides: [
-        { src: cheersImg, alt: cards.aperitivo.alt },
-        { src: allingleseImg, alt: cards.aperitivo.alt },
-        { src: festeggiataImg, alt: cards.aperitivo.alt },
-      ],
-      version: 'plain',
-      ratio: '1:1',
-      radius: 'xl',
-      size: 'xl',
-      title: cards.birthday.title,
-      description: cards.birthday.description,
-      imageAction: { label: ui.details, href: getDetailsHref('0') },
+      title: romanticPuntaChiappaCard.title,
+      description: romanticPuntaChiappaCard.description,
+      detailsAction: { label: homeUi.experienceDetails || ui.details, href: getDetailsHref('4') },
       actions: [],
     },
   ];

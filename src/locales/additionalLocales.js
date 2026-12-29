@@ -43,7 +43,7 @@ const createLocale = ({
 export const pt = createLocale({
   localeCode: 'pt-PT',
   navbar: { whatsappUs: 'Ligue-nos', switchLabel: 'Mudar idioma' },
-  homepage: { title: 'Passeios privados de barco em Génova e Portofino', subtitle: 'Uma rota, mil emoções: itinerários privados e momentos ao seu ritmo. Stay Leggero!' },
+  homepage: { title: 'Passeios privados de barco em Génova e Portofino', subtitle: 'Barco privado, skipper dedicado e total liberdade para escolher onde fundear.' },
   carousel: {
     sectionTitle: 'As nossas experiências', prevAria: 'Experiência anterior', nextAria: 'Experiência seguinte', dotAria: (index) => `Ir para a experiência ${index + 1}`, callUs: 'Fale connosco', durationAlt: 'Duração', guestsAlt: 'Pessoas',
     experiences: [
@@ -54,16 +54,16 @@ export const pt = createLocale({
       { title: 'Stella Maris', time: '2 de agosto de 2026', guests: 'Evento anual', price: '€1200 por grupo', desc: 'A celebração marítima mais emblemática de Camogli, com procissão, Dragun e lanternas flutuantes.', chips: ['Tradição local', 'Procissão marítima', 'Dragun', 'Lanternas flutuantes', 'Toalhas', 'Snorkeling'] },
     ],
   },
-  reviews: { title: 'Quem escolheu a Leggero', countLabel: 'avaliações', readMore: 'Ler mais', showLess: 'Mostrar menos', dotAria: (index) => `Ir para a avaliação ${index + 1}` },
+  reviews: { title: 'Quem escolheu a Leggero', ratingLabel: '5,0 de 5', googleReviewLabel: 'Leia ou deixe uma avaliação no Google', countLabel: 'avaliações', readMore: 'Ler mais', showLess: 'Mostrar menos', dotAria: (index) => `Ir para a avaliação ${index + 1}` },
   faq: {
     title: 'Perguntas frequentes',
     items: [
       { question: 'De que portos partem os passeios?', answer: 'Partimos dos principais portos da costa: Génova, Nervi, Recco, Camogli, Santa Margherita, Portofino e Rapallo.' },
-      { question: 'Qual é a política de cancelamento?', answer: 'As condições variam conforme a experiência. Se cancelarmos por condições meteorológicas inseguras, pode remarcar ou receber o reembolso total.' },
+      { question: 'Qual é a política de cancelamento?', answer: 'Se cancelar com pelo menos 7 dias de antecedência da partida, receberá um reembolso total. Se cancelar com menos de 7 dias de antecedência, o valor total será retido devido à elevada procura.' },
       { question: 'O que acontece em caso de mau tempo?', answer: 'Se não for possível navegar em segurança, o passeio será adiado ou totalmente reembolsado.' },
-      { question: 'O que devo levar a bordo?', answer: 'Recomendamos protetor solar, fato de banho e óculos de sol. Fornecemos água, toalhas e equipamento de snorkeling.' },
+      { question: 'O que devo levar a bordo?', answer: 'Traga roupa e calçado confortáveis, fato de banho e água para beber. A bordo terá toalhas de praia e de banho limpas, bem como equipamento de snorkeling. Viaje leve: tratamos do resto!' },
       { question: 'O que está incluído?', answer: 'Conforme a experiência: toalhas, petiscos, bebidas, música e equipamento de snorkeling. O combustível está incluído.' },
-      { question: 'São permitidos animais a bordo?', answer: 'Sim, os animais são bem-vindos sob a supervisão dos donos.' },
+      { question: 'São permitidos animais a bordo?', answer: 'Sim, os animais de estimação são bem-vindos a bordo. Avise-nos com antecedência se o seu animal tiver alguma necessidade especial, para podermos preparar tudo.' },
       { question: 'O barco é seguro?', answer: 'Sim. As embarcações têm manutenção regular e equipamento de segurança obrigatório e adicional.' },
     ],
   },
@@ -77,7 +77,7 @@ export const pt = createLocale({
 export const nl = createLocale({
   localeCode: 'nl-NL',
   navbar: { whatsappUs: 'Bel ons', switchLabel: 'Taal wijzigen' },
-  homepage: { title: 'Privéboottochten in Genua en Portofino', subtitle: 'Eén route, duizend emoties: privéprogramma’s en momenten volledig op jouw tempo. Stay Leggero!' },
+  homepage: { title: 'Privéboottochten in Genua en Portofino', subtitle: 'Een privéboot, een eigen schipper en alle vrijheid om zelf te kiezen waar je voor anker gaat.' },
   carousel: {
     sectionTitle: 'Onze ervaringen', prevAria: 'Vorige ervaring', nextAria: 'Volgende ervaring', dotAria: (index) => `Ga naar ervaring ${index + 1}`, callUs: 'Stuur een bericht', durationAlt: 'Duur', guestsAlt: 'Gasten',
     experiences: [
@@ -88,16 +88,16 @@ export const nl = createLocale({
       { title: 'Stella Maris', time: '2 augustus 2026', guests: 'Jaarlijks evenement', price: '€1200 per groep', desc: 'Het iconische zeefeest van Camogli met processie, de Dragun en drijvende lichtjes.', chips: ['Lokale traditie', 'Processie op zee', 'Dragun', 'Drijvende lichtjes', 'Handdoeken', 'Snorkelen'] },
     ],
   },
-  reviews: { title: 'Wie voor Leggero koos', countLabel: 'beoordelingen', readMore: 'Lees meer', showLess: 'Toon minder', dotAria: (index) => `Ga naar beoordeling ${index + 1}` },
+  reviews: { title: 'Wie voor Leggero koos', ratingLabel: '5,0 van 5', googleReviewLabel: 'Lees of schrijf een Google-review', countLabel: 'beoordelingen', readMore: 'Lees meer', showLess: 'Toon minder', dotAria: (index) => `Ga naar beoordeling ${index + 1}` },
   faq: {
     title: 'Veelgestelde vragen',
     items: [
       { question: 'Vanuit welke havens vertrekken de tochten?', answer: 'Onze tochten vertrekken vanuit Genua, Nervi, Recco, Camogli, Santa Margherita, Portofino en Rapallo.' },
-      { question: 'Wat zijn de annuleringsvoorwaarden?', answer: 'De voorwaarden verschillen per ervaring. Bij annulering door onveilig weer kun je omboeken of krijg je het volledige bedrag terug.' },
+      { question: 'Wat zijn de annuleringsvoorwaarden?', answer: 'Bij annulering ten minste 7 dagen voor vertrek krijg je het volledige bedrag terug. Bij annulering minder dan 7 dagen voor vertrek wordt vanwege de grote vraag het volledige bedrag ingehouden.' },
       { question: 'Wat gebeurt er bij slecht weer?', answer: 'Als veilig varen niet mogelijk is, wordt de tocht verplaatst of volledig terugbetaald.' },
-      { question: 'Wat neem ik mee aan boord?', answer: 'Neem zonnebrand, zwemkleding en een zonnebril mee. Wij bieden water, handdoeken en snorkeluitrusting.' },
+      { question: 'Wat neem ik mee aan boord?', answer: 'Neem comfortabele kleding en schoenen, zwemkleding en drinkwater mee. Schone strand- en badhanddoeken en snorkeluitrusting liggen voor je klaar aan boord. Reis licht: wij zorgen voor de rest!' },
       { question: 'Wat is inbegrepen?', answer: 'Afhankelijk van de ervaring: handdoeken, snacks, drankjes, muziek en snorkeluitrusting. Brandstof is inbegrepen.' },
-      { question: 'Zijn huisdieren toegestaan?', answer: 'Ja, huisdieren zijn welkom onder toezicht van hun eigenaar.' },
+      { question: 'Zijn huisdieren toegestaan?', answer: 'Ja, huisdieren zijn welkom aan boord. Laat het ons vooraf weten als je huisdier extra behoeften heeft, zodat we ons daarop kunnen voorbereiden.' },
       { question: 'Is de boot veilig?', answer: 'Ja. Onze boten worden regelmatig onderhouden en hebben alle vereiste veiligheidsuitrusting.' },
     ],
   },
@@ -112,7 +112,7 @@ export const he = createLocale({
   localeCode: 'he-IL',
   rtl: true,
   navbar: { whatsappUs: 'התקשרו אלינו', switchLabel: 'החלפת שפה' },
-  homepage: { title: 'סיורי סירה פרטיים בג׳נובה ובפורטופינו', subtitle: 'מסלול אחד, אלף רגשות: מסלולים פרטיים ורגעים בקצב שלכם. Stay Leggero!' },
+  homepage: { title: 'סיורי סירה פרטיים בג׳נובה ובפורטופינו', subtitle: 'סירה פרטית, סקיפר צמוד וחופש מלא לבחור היכן לעגון.' },
   carousel: {
     sectionTitle: 'החוויות שלנו', prevAria: 'החוויה הקודמת', nextAria: 'החוויה הבאה', dotAria: (index) => `מעבר לחוויה ${index + 1}`, callUs: 'כתבו לנו', durationAlt: 'משך', guestsAlt: 'אורחים',
     experiences: [
@@ -123,16 +123,16 @@ export const he = createLocale({
       { title: 'Stella Maris', time: '2 באוגוסט 2026', guests: 'אירוע שנתי', price: '€1200 לקבוצה', desc: 'חגיגת הים האיקונית של קמולי עם תהלוכה, סירת Dragun ואורות צפים.', chips: ['מסורת מקומית', 'תהלוכה ימית', 'Dragun', 'אורות צפים', 'מגבות', 'שנורקל'] },
     ],
   },
-  reviews: { title: 'מי שבחרו ב-Leggero', countLabel: 'ביקורות', readMore: 'קראו עוד', showLess: 'הצג פחות', dotAria: (index) => `מעבר לביקורת ${index + 1}` },
+  reviews: { title: 'מי שבחרו ב-Leggero', ratingLabel: '5 מתוך 5', googleReviewLabel: 'קראו ביקורת ב-Google או כתבו אחת', countLabel: 'ביקורות', readMore: 'קראו עוד', showLess: 'הצג פחות', dotAria: (index) => `מעבר לביקורת ${index + 1}` },
   faq: {
     title: 'שאלות נפוצות',
     items: [
       { question: 'מאילו נמלים יוצאים הסיורים?', answer: 'הסיורים יוצאים מג׳נובה, נרבי, רקו, קמולי, סנטה מרגריטה, פורטופינו ורפאלו.' },
-      { question: 'מהי מדיניות הביטולים?', answer: 'התנאים משתנים לפי החוויה. אם נבטל בשל מזג אוויר לא בטוח, תוכלו לקבוע מועד חדש או לקבל החזר מלא.' },
+      { question: 'מהי מדיניות הביטולים?', answer: 'ביטול לפחות 7 ימים לפני היציאה מזכה בהחזר מלא. בביטול פחות מ-7 ימים לפני היציאה, הסכום המלא נשאר אצלנו עקב הביקוש הגבוה.' },
       { question: 'מה קורה במזג אוויר גרוע?', answer: 'אם השיט אינו בטוח, הסיור יידחה או יינתן החזר מלא.' },
-      { question: 'מה כדאי להביא לסירה?', answer: 'מומלץ להביא קרם הגנה, בגד ים ומשקפי שמש. אנו מספקים מים, מגבות וציוד שנורקל.' },
+      { question: 'מה כדאי להביא לסירה?', answer: 'הביאו בגדים ונעליים נוחים, בגד ים ומי שתייה. על הסירה מחכות לכם מגבות חוף ומגבות רחצה נקיות, וגם ציוד שנורקלינג. סעו קלילים — אנחנו נדאג לשאר!' },
       { question: 'מה כלול בסיור?', answer: 'לפי החוויה: מגבות, נשנושים, משקאות, מוזיקה וציוד שנורקל. הדלק כלול.' },
-      { question: 'האם מותר להביא חיות מחמד?', answer: 'כן, חיות מחמד מתקבלות בברכה בהשגחת הבעלים.' },
+      { question: 'האם מותר להביא חיות מחמד?', answer: 'כן, חיות מחמד מוזמנות לסיפון. עדכנו אותנו מראש אם יש לחיית המחמד צורך מיוחד, כדי שנוכל להיערך בהתאם.' },
       { question: 'האם הסירה בטוחה?', answer: 'כן. הסירות מתוחזקות באופן קבוע ומצוידות בציוד הבטיחות הנדרש.' },
     ],
   },
@@ -146,7 +146,7 @@ export const he = createLocale({
 export const cs = createLocale({
   localeCode: 'cs-CZ',
   navbar: { whatsappUs: 'Zavolejte nám', switchLabel: 'Změnit jazyk' },
-  homepage: { title: 'Soukromé plavby v Janově a Portofinu', subtitle: 'Jedna trasa, tisíc emocí: soukromé itineráře a chvíle zcela ve vašem tempu. Stay Leggero!' },
+  homepage: { title: 'Soukromé plavby v Janově a Portofinu', subtitle: 'Soukromá loď, vlastní kapitán a naprostá svoboda vybrat si, kde zakotvíte.' },
   carousel: {
     sectionTitle: 'Naše zážitky', prevAria: 'Předchozí zážitek', nextAria: 'Další zážitek', dotAria: (index) => `Přejít na zážitek ${index + 1}`, callUs: 'Napište nám', durationAlt: 'Délka', guestsAlt: 'Hosté',
     experiences: [
@@ -157,14 +157,14 @@ export const cs = createLocale({
       { title: 'Stella Maris', time: '2. srpna 2026', guests: 'Každoroční akce', price: '€1200 za skupinu', desc: 'Ikonická námořní slavnost v Camogli s průvodem, lodí Dragun a plovoucími světly.', chips: ['Místní tradice', 'Námořní průvod', 'Dragun', 'Plovoucí světla', 'Ručníky', 'Šnorchlování'] },
     ],
   },
-  reviews: { title: 'Kdo si vybral Leggero', countLabel: 'recenzí', readMore: 'Číst více', showLess: 'Zobrazit méně', dotAria: (index) => `Přejít na recenzi ${index + 1}` },
+  reviews: { title: 'Kdo si vybral Leggero', ratingLabel: '5,0 z 5', googleReviewLabel: 'Přečtěte si nebo napište recenzi na Googlu', countLabel: 'recenzí', readMore: 'Číst více', showLess: 'Zobrazit méně', dotAria: (index) => `Přejít na recenzi ${index + 1}` },
   faq: { title: 'Časté otázky', items: [
     { question: 'Z jakých přístavů plavby vyplouvají?', answer: 'Vyplouváme z Janova, Nervi, Recca, Camogli, Santa Margherity, Portofina a Rapalla.' },
-    { question: 'Jaké jsou storno podmínky?', answer: 'Podmínky se liší podle zážitku. Při zrušení kvůli nebezpečnému počasí nabízíme nový termín nebo plnou náhradu.' },
+    { question: 'Jaké jsou storno podmínky?', answer: 'Při zrušení alespoň 7 dní před odjezdem získáte plnou náhradu. Při zrušení méně než 7 dní před odjezdem se kvůli vysoké poptávce zadržuje celá částka.' },
     { question: 'Co se stane při špatném počasí?', answer: 'Pokud není plavba bezpečná, přesuneme ji nebo vrátíme celou částku.' },
-    { question: 'Co si vzít na palubu?', answer: 'Doporučujeme opalovací krém, plavky a sluneční brýle. Poskytujeme vodu, ručníky a vybavení na šnorchlování.' },
+    { question: 'Co si vzít na palubu?', answer: 'Vezměte si pohodlné oblečení a boty, plavky a pitnou vodu. Na palubě na vás budou čekat čisté plážové i koupací ručníky a vybavení na šnorchlování. Cestujte nalehko, o zbytek se postaráme!' },
     { question: 'Co je v ceně?', answer: 'Podle zážitku ručníky, občerstvení, nápoje, hudba a šnorchlovací vybavení. Palivo je zahrnuto.' },
-    { question: 'Jsou povolena domácí zvířata?', answer: 'Ano, domácí zvířata jsou pod dohledem majitele vítána.' },
+    { question: 'Jsou povolena domácí zvířata?', answer: 'Ano, domácí mazlíčci jsou na palubě vítáni. Dejte nám předem vědět, pokud má váš mazlíček zvláštní potřeby, abychom se mohli připravit.' },
     { question: 'Je loď bezpečná?', answer: 'Ano. Lodě pravidelně udržujeme a mají povinné bezpečnostní vybavení.' },
   ] },
   privateTransfer: { title: 'Snadná doprava', subtitle: 'Naše výlety vyplouvají z hlavních přístavů obou zálivů a lze k nim přidat soukromý transfer. Ideální zážitek si naplánujte přímo v našem interaktivním formuláři. Podle vašich logistických potřeb automaticky vybereme nejvhodnější vozidlo z naší flotily:', portsTitle: 'Přístavy odjezdu:', portsHint: 'Můžete zvolit vlastní místo odjezdu a návratu.', discoverLocation: 'Zobrazit místo' },
@@ -177,7 +177,7 @@ export const cs = createLocale({
 export const ro = createLocale({
   localeCode: 'ro-RO',
   navbar: { whatsappUs: 'Sunați-ne', switchLabel: 'Schimbă limba' },
-  homepage: { title: 'Tururi private cu barca în Genova și Portofino', subtitle: 'Un traseu, o mie de emoții: itinerarii private și momente în ritmul vostru. Stay Leggero!' },
+  homepage: { title: 'Tururi private cu barca în Genova și Portofino', subtitle: 'Barcă privată, skipper dedicat și libertate deplină de a alege unde ancorați.' },
   carousel: {
     sectionTitle: 'Experiențele noastre', prevAria: 'Experiența anterioară', nextAria: 'Experiența următoare', dotAria: (index) => `Mergi la experiența ${index + 1}`, callUs: 'Scrieți-ne', durationAlt: 'Durată', guestsAlt: 'Oaspeți',
     experiences: [
@@ -188,14 +188,14 @@ export const ro = createLocale({
       { title: 'Stella Maris', time: '2 august 2026', guests: 'Eveniment anual', price: '€1200 per grup', desc: 'Sărbătoarea maritimă emblematică din Camogli, cu procesiune, Dragun și lumini plutitoare.', chips: ['Tradiție locală', 'Procesiune pe mare', 'Dragun', 'Lumini plutitoare', 'Prosoape', 'Snorkeling'] },
     ],
   },
-  reviews: { title: 'Cei care au ales Leggero', countLabel: 'recenzii', readMore: 'Citește mai mult', showLess: 'Arată mai puțin', dotAria: (index) => `Mergi la recenzia ${index + 1}` },
+  reviews: { title: 'Cei care au ales Leggero', ratingLabel: '5,0 din 5', googleReviewLabel: 'Citiți sau lăsați o recenzie pe Google', countLabel: 'recenzii', readMore: 'Citește mai mult', showLess: 'Arată mai puțin', dotAria: (index) => `Mergi la recenzia ${index + 1}` },
   faq: { title: 'Întrebări frecvente', items: [
     { question: 'Din ce porturi pleacă tururile?', answer: 'Plecăm din Genova, Nervi, Recco, Camogli, Santa Margherita, Portofino și Rapallo.' },
-    { question: 'Care este politica de anulare?', answer: 'Condițiile diferă în funcție de experiență. Dacă anulăm din cauza vremii nesigure, puteți reprograma sau primi rambursarea integrală.' },
+    { question: 'Care este politica de anulare?', answer: 'Dacă anulați cu cel puțin 7 zile înainte de plecare, primiți rambursarea integrală. Dacă anulați cu mai puțin de 7 zile înainte, din cauza cererii ridicate se reține întreaga sumă.' },
     { question: 'Ce se întâmplă pe vreme rea?', answer: 'Dacă navigația nu este sigură, turul va fi amânat sau rambursat integral.' },
-    { question: 'Ce să aduc la bord?', answer: 'Recomandăm cremă solară, costum de baie și ochelari de soare. Oferim apă, prosoape și echipament de snorkeling.' },
+    { question: 'Ce să aduc la bord?', answer: 'Adu haine și încălțăminte confortabile, costumul de baie și apă de băut. La bord găsești prosoape de plajă și de baie curate, precum și echipament de snorkeling. Călătorește ușor: de restul ne ocupăm noi!' },
     { question: 'Ce este inclus?', answer: 'În funcție de experiență: prosoape, gustări, băuturi, muzică și echipament de snorkeling. Combustibilul este inclus.' },
-    { question: 'Sunt permise animalele?', answer: 'Da, animalele sunt binevenite sub supravegherea proprietarului.' },
+    { question: 'Sunt permise animalele?', answer: 'Da, animalele de companie sunt binevenite la bord. Anunță-ne din timp dacă animalul tău are nevoi speciale, ca să ne putem pregăti.' },
     { question: 'Barca este sigură?', answer: 'Da. Bărcile sunt întreținute regulat și au echipamentul de siguranță necesar.' },
   ] },
   privateTransfer: { title: 'Transport simplu', subtitle: 'Tururile noastre pleacă din principalele porturi ale celor două golfuri, cu opțiunea de a include un serviciu de transfer privat. Organizați experiența ideală direct în formularul nostru interactiv. În funcție de nevoile dumneavoastră logistice, vom selecta automat cel mai potrivit vehicul din flota noastră:', portsTitle: 'Porturile de plecare:', portsHint: 'Puteți alege puncte personalizate de plecare și întoarcere.', discoverLocation: 'Vezi locația' },
@@ -208,7 +208,7 @@ export const ro = createLocale({
 export const tr = createLocale({
   localeCode: 'tr-TR',
   navbar: { whatsappUs: 'Bizi arayın', switchLabel: 'Dili değiştir' },
-  homepage: { title: 'Cenova ve Portofino’da özel tekne turları', subtitle: 'Tek rota, bin duygu: tamamen kendi temponuza göre özel programlar ve anlar. Stay Leggero!' },
+  homepage: { title: 'Cenova ve Portofino’da özel tekne turları', subtitle: 'Özel tekne, size özel kaptan ve demir atacağınız yeri seçme özgürlüğü.' },
   carousel: {
     sectionTitle: 'Deneyimlerimiz', prevAria: 'Önceki deneyim', nextAria: 'Sonraki deneyim', dotAria: (index) => `${index + 1}. deneyime git`, callUs: 'Bize yazın', durationAlt: 'Süre', guestsAlt: 'Misafir',
     experiences: [
@@ -219,14 +219,14 @@ export const tr = createLocale({
       { title: 'Stella Maris', time: '2 Ağustos 2026', guests: 'Yıllık etkinlik', price: 'Grup başına €1200', desc: 'Camogli’nin deniz alayı, Dragun ve yüzen ışıklarla simgeleşen deniz kutlaması.', chips: ['Yerel gelenek', 'Deniz alayı', 'Dragun', 'Yüzen ışıklar', 'Havlu', 'Şnorkel'] },
     ],
   },
-  reviews: { title: 'Leggero’yu seçenler', countLabel: 'yorum', readMore: 'Devamını oku', showLess: 'Daha az göster', dotAria: (index) => `${index + 1}. yoruma git` },
+  reviews: { title: 'Leggero’yu seçenler', ratingLabel: '5 üzerinden 5', googleReviewLabel: 'Google yorumlarını okuyun veya yorum bırakın', countLabel: 'yorum', readMore: 'Devamını oku', showLess: 'Daha az göster', dotAria: (index) => `${index + 1}. yoruma git` },
   faq: { title: 'Sık sorulan sorular', items: [
     { question: 'Turlar hangi limanlardan kalkıyor?', answer: 'Cenova, Nervi, Recco, Camogli, Santa Margherita, Portofino ve Rapallo’dan hareket ediyoruz.' },
-    { question: 'İptal politikası nedir?', answer: 'Koşullar deneyime göre değişir. Güvensiz hava nedeniyle iptal edersek yeni tarih veya tam iade sunarız.' },
+    { question: 'İptal politikası nedir?', answer: 'Kalkıştan en az 7 gün önce iptal edilirse ücretin tamamı iade edilir. Kalkışa 7 günden az kala yapılan iptallerde, yoğun talep nedeniyle ücretin tamamı tutulur.' },
     { question: 'Kötü havada ne olur?', answer: 'Güvenli seyir mümkün değilse tur ertelenir veya tam iade yapılır.' },
-    { question: 'Tekneye ne getirmeliyim?', answer: 'Güneş kremi, mayo ve güneş gözlüğü öneririz. Su, havlu ve şnorkel ekipmanı sağlıyoruz.' },
+    { question: 'Tekneye ne getirmeliyim?', answer: 'Yanınıza rahat kıyafetler ve ayakkabılar, mayo ve içme suyu alın. Temiz plaj ve banyo havluları ile şnorkel ekipmanı teknede hazır. Hafif seyahat edin; gerisini biz hallederiz!' },
     { question: 'Neler dahil?', answer: 'Deneyime göre havlu, atıştırmalık, içecek, müzik ve şnorkel ekipmanı. Yakıt dahildir.' },
-    { question: 'Evcil hayvan kabul ediliyor mu?', answer: 'Evet, sahibinin gözetimindeki evcil hayvanlar kabul edilir.' },
+    { question: 'Evcil hayvan kabul ediliyor mu?', answer: 'Evet, evcil hayvanlar teknede memnuniyetle ağırlanır. Evcil hayvanınızın özel ihtiyaçları varsa önceden bize bildirin, hazırlık yapalım.' },
     { question: 'Tekne güvenli mi?', answer: 'Evet. Tekneler düzenli bakımdan geçer ve gerekli güvenlik ekipmanlarına sahiptir.' },
   ] },
   privateTransfer: { title: 'Kolay ulaşım', subtitle: 'Turlarımız iki körfezin ana limanlarından hareket eder; özel transfer hizmeti ekleme seçeneği de vardır. İdeal deneyiminizi interaktif formumuz üzerinden doğrudan düzenleyin. Lojistik ihtiyaçlarınıza göre filomuzdaki en uygun aracı otomatik olarak seçeriz:', portsTitle: 'Kalkış limanlarımız:', portsHint: 'Özel kalkış ve dönüş noktası seçebilirsiniz.', discoverLocation: 'Konumu gör' },
@@ -239,7 +239,7 @@ export const tr = createLocale({
 export const ja = createLocale({
   localeCode: 'ja-JP',
   navbar: { whatsappUs: 'お電話ください', switchLabel: '言語を変更' },
-  homepage: { title: 'ジェノヴァとポルトフィーノのプライベートボートツアー', subtitle: 'ひとつの航路、千の感動。あなたのペースに合わせたプライベートな旅を。Stay Leggero!' },
+  homepage: { title: 'ジェノヴァとポルトフィーノのプライベートボートツアー', subtitle: 'プライベートボートと専属スキッパー。停泊場所も自由に選べます。' },
   carousel: {
     sectionTitle: '体験プラン', prevAria: '前の体験', nextAria: '次の体験', dotAria: (index) => `体験${index + 1}へ移動`, callUs: 'お問い合わせ', durationAlt: '所要時間', guestsAlt: '定員',
     experiences: [
@@ -250,14 +250,14 @@ export const ja = createLocale({
       { title: 'Stella Maris', time: '2026年8月2日', guests: '年1回のイベント', price: '1グループ €1200', desc: '海上行列、Dragun、海に浮かぶ灯りで知られるカモーリの象徴的な海の祭典です。', chips: ['地域の伝統', '海上行列', 'Dragun', '海上の灯り', 'タオル', 'シュノーケル'] },
     ],
   },
-  reviews: { title: 'Leggeroを選んだお客様', countLabel: '件のレビュー', readMore: '続きを読む', showLess: '閉じる', dotAria: (index) => `レビュー${index + 1}へ移動` },
+  reviews: { title: 'Leggeroを選んだお客様', ratingLabel: '5点満点中5点', googleReviewLabel: 'Google のクチコミを読む／投稿する', countLabel: '件のレビュー', readMore: '続きを読む', showLess: '閉じる', dotAria: (index) => `レビュー${index + 1}へ移動` },
   faq: { title: 'よくある質問', items: [
     { question: 'どの港から出発しますか？', answer: 'ジェノヴァ、ネルヴィ、レッコ、カモーリ、サンタ・マルゲリータ、ポルトフィーノ、ラパッロから出発します。' },
-    { question: 'キャンセル条件は？', answer: '条件は体験ごとに異なります。危険な天候により当社が中止する場合は、日程変更または全額返金を承ります。' },
+    { question: 'キャンセル条件は？', answer: '出発日の7日前までにキャンセルされた場合は全額を返金します。出発まで7日未満でのキャンセルは、需要が高いため全額を申し受けます。' },
     { question: '悪天候の場合は？', answer: '安全に航行できない場合、延期または全額返金となります。' },
-    { question: '持ち物は？', answer: '日焼け止め、水着、サングラスをおすすめします。水、タオル、シュノーケル用品はご用意します。' },
+    { question: '持ち物は？', answer: '動きやすい服と靴、水着、飲み水をお持ちください。清潔なビーチタオルとバスタオル、シュノーケリング用具は船上にご用意しています。身軽にお越しください。あとは私たちにお任せください！' },
     { question: '料金に含まれるものは？', answer: 'プランによりタオル、軽食、飲み物、音楽、シュノーケル用品が含まれます。燃料代は込みです。' },
-    { question: 'ペットは同乗できますか？', answer: 'はい。飼い主様の管理のもとで同乗できます。' },
+    { question: 'ペットは同乗できますか？', answer: 'はい、ペットもご乗船いただけます。特別な配慮が必要な場合は、事前にお知らせください。' },
     { question: 'ボートは安全ですか？', answer: 'はい。定期的に整備し、必要な安全装備を搭載しています。' },
   ] },
   privateTransfer: { title: '便利な送迎', subtitle: 'ツアーは二つの湾の主要な港から出発し、専用送迎サービスを追加することもできます。インタラクティブフォームから理想の体験を直接ご手配ください。ご希望の移動条件に合わせて、車両の中から最適なものを自動で選択します:', portsTitle: '出発港:', portsHint: '出発地と帰着地を自由に選べます。', discoverLocation: '場所を見る' },
@@ -270,7 +270,7 @@ export const ja = createLocale({
 export const ko = createLocale({
   localeCode: 'ko-KR',
   navbar: { whatsappUs: '전화하기', switchLabel: '언어 변경' },
-  homepage: { title: '제노바와 포르토피노 프라이빗 보트 투어', subtitle: '하나의 항로, 천 가지 감동. 온전히 여러분의 속도에 맞춘 프라이빗 여정을 만나보세요. Stay Leggero!' },
+  homepage: { title: '제노바와 포르토피노 프라이빗 보트 투어', subtitle: '전용 보트와 전담 선장, 어디에 정박할지도 자유롭게 선택할 수 있습니다.' },
   carousel: {
     sectionTitle: '투어 프로그램', prevAria: '이전 프로그램', nextAria: '다음 프로그램', dotAria: (index) => `${index + 1}번 프로그램으로 이동`, callUs: '문의하기', durationAlt: '소요 시간', guestsAlt: '인원',
     experiences: [
@@ -281,14 +281,14 @@ export const ko = createLocale({
       { title: 'Stella Maris', time: '2026년 8월 2일', guests: '연례 행사', price: '그룹당 €1200', desc: '해상 행렬, Dragun, 바다 위의 불빛으로 유명한 카몰리의 상징적인 해양 축제입니다.', chips: ['지역 전통', '해상 행렬', 'Dragun', '바다 위 불빛', '수건', '스노클링'] },
     ],
   },
-  reviews: { title: 'Leggero를 선택한 고객', countLabel: '개 후기', readMore: '더 보기', showLess: '접기', dotAria: (index) => `${index + 1}번 후기` },
+  reviews: { title: 'Leggero를 선택한 고객', ratingLabel: '5점 만점에 5점', googleReviewLabel: 'Google 리뷰를 읽거나 작성하세요', countLabel: '개 후기', readMore: '더 보기', showLess: '접기', dotAria: (index) => `${index + 1}번 후기` },
   faq: { title: '자주 묻는 질문', items: [
     { question: '어느 항구에서 출발하나요?', answer: '제노바, 네르비, 레코, 카몰리, 산타 마르게리타, 포르토피노, 라팔로에서 출발합니다.' },
-    { question: '취소 정책은 어떻게 되나요?', answer: '조건은 프로그램마다 다릅니다. 위험한 날씨로 당사가 취소하는 경우 일정 변경 또는 전액 환불이 가능합니다.' },
+    { question: '취소 정책은 어떻게 되나요?', answer: '출발일 기준 최소 7일 전에 취소하면 전액 환불됩니다. 출발까지 7일 미만 남은 시점에 취소하면 높은 수요로 인해 결제 금액 전액이 환불되지 않습니다.' },
     { question: '날씨가 좋지 않으면 어떻게 되나요?', answer: '안전한 운항이 어려우면 투어를 연기하거나 전액 환불합니다.' },
-    { question: '무엇을 준비해야 하나요?', answer: '선크림, 수영복, 선글라스를 권장합니다. 물, 수건, 스노클링 장비는 제공됩니다.' },
+    { question: '무엇을 준비해야 하나요?', answer: '편안한 옷과 신발, 수영복, 마실 물을 준비해 주세요. 깨끗한 비치 타월과 수건, 스노클링 장비는 보트에 준비되어 있습니다. 가볍게 오세요. 나머지는 저희가 준비할게요!' },
     { question: '무엇이 포함되나요?', answer: '프로그램에 따라 수건, 간식, 음료, 음악, 스노클링 장비가 포함됩니다. 연료비는 포함입니다.' },
-    { question: '반려동물도 탈 수 있나요?', answer: '네. 보호자의 관리 아래 동반할 수 있습니다.' },
+    { question: '반려동물도 탈 수 있나요?', answer: '네, 반려동물과 함께 탑승하실 수 있습니다. 반려동물에게 특별한 필요 사항이 있으면 미리 알려 주세요.' },
     { question: '보트는 안전한가요?', answer: '네. 정기적으로 정비하며 필수 안전 장비를 갖추고 있습니다.' },
   ] },
   privateTransfer: { title: '편리한 이동', subtitle: '투어는 두 만의 주요 항구에서 출발하며, 전용 이동 서비스를 추가할 수 있습니다. 인터랙티브 양식에서 원하는 경험을 직접 구성해 보세요. 이동 조건에 따라 차량 중 가장 적합한 옵션을 자동으로 선택합니다:', portsTitle: '출발 항구:', portsHint: '출발지와 귀환지를 직접 선택할 수 있습니다.', discoverLocation: '위치 보기' },

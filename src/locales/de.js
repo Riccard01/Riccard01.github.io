@@ -11,7 +11,7 @@ export default {
   homepage: {
     earlyBird: "Early Bird 10% RABATT",
     title: "Private Bootstouren in Genua und Portofino",
-    subtitle: "Eine Route, tausend Emotionen: private Routen und Momente komplett nach deinem Tempo. Stay Leggero!",
+    subtitle: "Privates Boot, persönlicher Skipper und volle Freiheit bei der Wahl des Ankerplatzes.",
   },
   experienceCarousel: {
     ...en.experienceCarousel,
@@ -74,6 +74,8 @@ export default {
   reviewCarousel: {
     ...en.reviewCarousel,
     title: "Wer Leggero erlebt hat",
+    ratingLabel: "5,0 von 5",
+    googleReviewLabel: "Google-Rezension lesen oder schreiben",
     readMore: "Mehr lesen",
     showLess: "Weniger anzeigen",
     dotAria: (idx) => `Zur Bewertung ${idx + 1}`,
@@ -152,7 +154,7 @@ export default {
       {
         id: "cancellation",
         question: "Wie sind die Stornierungsbedingungen?",
-        answer: "Die Stornierungs- und Erstattungsbedingungen hängen vom gewählten Erlebnis ab; kontaktiere uns vor der Buchung, um die geltenden Bedingungen zu bestätigen. Sagen wir wegen unsicherer Wetterbedingungen ab, kannst du umbuchen oder erhältst eine vollständige Erstattung.",
+        answer: "Bei einer Stornierung mindestens 7 Tage vor der Abfahrt erhalten Sie eine vollständige Rückerstattung. Bei einer Stornierung weniger als 7 Tage vor der Abfahrt wird aufgrund der hohen Nachfrage der volle Betrag einbehalten.",
       },
       {
         id: "weather",
@@ -162,7 +164,7 @@ export default {
       {
         id: "what-to-bring",
         question: "Was sollte man an Bord mitbringen?",
-        answer: "Wir empfehlen Sonnencreme, Badebekleidung, Strandtuch und Sonnenbrille. Wasser, Handtucher und Schnorchelausrustung sind an Bord verfugbar.",
+        answer: "Bringen Sie bequeme Kleidung und Schuhe, Badebekleidung und Trinkwasser mit. Saubere Strand- und Badetücher sowie Schnorchelausrüstung stehen an Bord bereit. Reisen Sie mit leichtem Gepäck: Um den Rest kümmern wir uns!",
       },
       {
         id: "what-is-included",
@@ -172,7 +174,7 @@ export default {
       {
         id: "are-animals-allowed",
         question: "Sind Haustiere an Bord erlaubt?",
-        answer: "Ja, Haustiere sind willkommen, wenn sie von ihren Besitzern beaufsichtigt werden.",
+        answer: "Ja, Haustiere sind an Bord willkommen. Bitte sag uns vorab Bescheid, wenn dein Tier besondere Bedürfnisse hat, damit wir uns darauf einstellen können.",
       },
       {
         id: "is-boat-safe",

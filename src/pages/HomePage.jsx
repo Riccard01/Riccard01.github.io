@@ -5,15 +5,16 @@ import './HomePage.css';
 import ReviewCarousel from '../components/ReviewCarousel';
 import Faq from '../components/Faq';
 import { getLocale } from '../utils/locale';
+import { getHomeUi } from '../locales/homeUi';
 import backgroundImg from '../assets/optimized/home-bg-1247.webp';
-import backgroundImgSmall from '../assets/optimized/home-bg-800.webp';
+import homeHeroVideo from '../assets/home-hero.mov';
 import MoodCarousel from '../components/MoodCarousel';
 import ExperienceCard from '../components/ExperienceCard/ExperienceCard';
 import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
-import liguriaTraceSvg from '../assets/liguria-trace.svg'
 import CustomerStories from '../components/CustomerStories';
 function HomePage({ lang = 'en', setLang = () => {} }) {
   const dict = getLocale(lang);
+  const homeUi = getHomeUi(lang);
   const titleLines = (dict.homepage.title || '').split('\n');
 
   useEffect(() => {
@@ -25,24 +26,16 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
     <>
       <Navbar lang={lang} setLang={setLang} />
       <section className="hero-section" id="about">
-        <img
-          src={backgroundImg}
-          srcSet={`${backgroundImgSmall} 800w, ${backgroundImg} 1247w`}
-          sizes="100vw"
-          alt={dict.homepage.heroImageAlt || getLocale('en').homepage.heroImageAlt}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          style={{
-            position: 'absolute',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform: 'scale(1.10)',
-            zIndex: '-1'
-          }}
+        <video
+          className="hero-video"
+          src={homeHeroVideo}
+          poster={backgroundImg}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
         />
         <div className="app-content">
           <h1 className="main-title">
@@ -57,13 +50,23 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
       </section>
 
       <section className="experiences" id="experiences">
-      <ExperienceCarousel lang={lang} ariaLabel={dict.experienceSection?.ariaLabel} />
-        <img
-          src={liguriaTraceSvg}
-          alt=""
-          aria-hidden="true"
-          className="experiences__trace"
+        <div className="experiences__intro">
+          <h2>{homeUi.experienceSectionTitle}</h2>
+          <p>{homeUi.experienceSectionSubtitle}</p>
+        </div>
+        <ExperienceCarousel
+          lang={lang}
+          ariaLabel={homeUi.experienceSectionTitle}
         />
+        <section className="experiences-contact" aria-labelledby="experiences-contact-title">
+          <div className="experiences-contact__content">
+            <h2 id="experiences-contact-title">{homeUi.contactTitle}</h2>
+            <p>{homeUi.contactNote}</p>
+            <a className="experiences-contact__button" href="tel:+393463365699">
+              {homeUi.callNow}
+            </a>
+          </div>
+        </section>
       </section>
 
       <ReviewCarousel lang={lang} />

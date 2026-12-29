@@ -3,10 +3,8 @@ import ExperienceCarousel from '../ExperienceCarousel/ExperienceCarousel';
 import './RelatedExperiences.css';
 
 const CARD_ID_BY_EXPERIENCE_ID: Record<string, string> = {
-  '0': 'compleanno',
   '1': 'aperitivo',
   '4': 'romantic-punta-chiappa',
-  '5': 'romantic-san-fruttuoso',
 };
 
 interface RelatedExperiencesProps {
@@ -20,7 +18,8 @@ export default function RelatedExperiences({
 }: RelatedExperiencesProps) {
   const locale = getLocale(lang);
   const fallbackLocale = getLocale('en');
-  const ariaLabel = locale.experienceSection?.ariaLabel
+  const ariaLabel = locale.experienceCarousel?.sectionTitle
+    || locale.experienceSection?.ariaLabel
     || fallbackLocale.experienceSection.ariaLabel;
   const excludedCardId = CARD_ID_BY_EXPERIENCE_ID[experienceId];
 

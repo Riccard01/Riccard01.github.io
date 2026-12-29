@@ -11,7 +11,7 @@ export default {
   homepage: {
     earlyBird: "早鸟优惠 10% OFF",
     title: "热那亚和波托菲诺的私人船游",
-    subtitle: "一条航线，千种感受：完全按你的节奏定制私人行程与时刻。Stay Leggero!",
+    subtitle: "私人船只、专属船长，并可自由选择停泊地点。",
   },
   experienceCarousel: {
     ...en.experienceCarousel,
@@ -74,6 +74,8 @@ export default {
   reviewCarousel: {
     ...en.reviewCarousel,
     title: "他们体验过 Leggero",
+    ratingLabel: "满分 5 分，得分 5 分",
+    googleReviewLabel: "查看或撰写 Google 评价",
     readMore: "阅读更多",
     showLess: "收起",
     dotAria: (idx) => `跳转到第 ${idx + 1} 条评价`,
@@ -152,7 +154,7 @@ export default {
       {
         id: "cancellation",
         question: "取消政策是什么？",
-        answer: "取消与退款条款因所选体验而异；请在预订前联系我们确认适用条件。若我们因天气不适合安全航行而取消，你可以改期或获得全额退款。",
+        answer: "如至少提前7天取消，您可获得全额退款。若在出发前不足7天取消，由于需求旺盛，我们将保留全部费用。",
       },
       {
         id: "weather",
@@ -162,7 +164,7 @@ export default {
       {
         id: "what-to-bring",
         question: "建议携带什么上船？",
-        answer: "建议携带防晒霜、泳衣、沙滩毛巾和太阳镜。船上提供饮用水、毛巾和浮潜装备。",
+        answer: "请带上舒适的衣物和鞋子、泳衣以及饮用水。船上备有干净的沙滩巾和毛巾，也提供浮潜装备。轻装出行，其余交给我们！",
       },
       {
         id: "what-is-included",
@@ -172,7 +174,7 @@ export default {
       {
         id: "are-animals-allowed",
         question: "可以带宠物上船吗？",
-        answer: "可以，欢迎携带宠物，但需由主人全程看护。",
+        answer: "欢迎携带宠物上船。如宠物有特殊需求，请提前告知我们，以便做好安排。",
       },
       {
         id: "is-boat-safe",

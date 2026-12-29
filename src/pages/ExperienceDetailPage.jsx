@@ -28,8 +28,7 @@ import fallbackPortImg from '../assets/camo.webp';
 import clockIcon from '../assets/clock_dark.svg';
 import guestsIcon from '../assets/guests_dark.svg';
 import GourmetSunsetCruisePage from './GourmetSunsetCruisePage';
-import RomanticEscapePuntaChiappaPage from './RomanticEscapePuntaChiappaPage';
-import RomanticEscapeSanFruttuosoPage from './RomanticEscapeSanFruttuosoPage';
+import RomanticEscapePage from './RomanticEscapePage';
 import RelatedExperiences from '../components/RelatedExperiences/RelatedExperiences';
 import './ExperienceDetailPage.css';
 
@@ -1180,7 +1179,10 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
       };
     });
   };
-  const experience = (t.experiences || []).find((exp) => exp.id === resolvedExperienceId);
+  const experience = (t.experiences || []).find((exp) => exp.id === resolvedExperienceId)
+    || (resolvedExperienceId === '5'
+      ? getLocale('en').experienceCarousel.experiences.find((exp) => exp.id === '5')
+      : null);
 
   useEffect(() => {
     document.body.classList.add('page-experience-detail');
@@ -1243,8 +1245,8 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
   };
 
   const isContactOnlyExperience = resolvedExperienceId === '3';
-  const supportsRichLocalizedDetails = ['0', '1', '3', '4'].includes(resolvedExperienceId);
-  const bookingPath = `/${lang}/book?exp=${resolvedExperienceId}`;
+  const supportsRichLocalizedDetails = ['0', '1', '3', '4', '5'].includes(resolvedExperienceId);
+  const bookingUrl = getWhatsAppUrl(lang);
 
   const renderHeroMeta = (facts = []) => {
     const timeValue = facts?.[0] || experience.time;
@@ -1291,9 +1293,9 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             <div className="experience-hero-content">
               {renderHeroMeta()}
               <h1>{experience.title}</h1>
-              <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
+              <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-detail-button">{pageUi.book}</Link>
               <div className="experience-hero-cta-row">
-                <Link to={bookingPath} className="experience-primary-cta">{pageUi.book}</Link>
+                <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">{pageUi.book}</Link>
                 <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>{pageUi.request}</button>
               </div>
             </div>
@@ -1318,14 +1320,14 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
                 <p>{experience.desc}</p>
               </div>
               <div className="experience-cta-actions">
-                <Link to={bookingPath} className="experience-primary-cta">{pageUi.book}</Link>
+                <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">{pageUi.book}</Link>
                 <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>WhatsApp</button>
               </div>
             </section>
           </section>
         </main>
         <div className="experience-sticky-cta">
-          <Link to={bookingPath} className="experience-primary-cta">{pageUi.book}</Link>
+          <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">{pageUi.book}</Link>
           <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>WhatsApp</button>
         </div>
         <PrivateTransfer lang={lang} />
@@ -1375,10 +1377,10 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             <div className="experience-hero-content rainbow-hero-content">
               {renderHeroMeta(rainbowDetail.heroFacts)}
               <h1>{experience.title}</h1>
-              <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
+              <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-detail-button">{pageUi.book}</Link>
 
               <div className="experience-hero-cta-row">
-                <Link to={bookingPath} className="experience-primary-cta">
+                <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">
                   {pageUi.book}
                 </Link>
                 <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
@@ -1480,7 +1482,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
                 <p>{rainbowDetail.ctaText}</p>
               </div>
               <div className="experience-cta-actions">
-                <Link to={bookingPath} className="experience-primary-cta">
+                <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">
                   {pageUi.book}
                 </Link>
                 <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
@@ -1492,7 +1494,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
         </main>
 
         <div className="experience-sticky-cta">
-          <Link to={bookingPath} className="experience-primary-cta">
+          <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">
             {pageUi.book}
           </Link>
           <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
@@ -1507,27 +1509,15 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
     );
   }
 
-  if (resolvedExperienceId === '4') {
+  if (resolvedExperienceId === '4' || resolvedExperienceId === '5') {
     return (
-      <RomanticEscapePuntaChiappaPage
+      <RomanticEscapePage
         lang={lang}
         setLang={setLang}
         experience={experience}
         openWhatsApp={openWhatsApp}
-        bookingPath={bookingPath}
-        pageUi={pageUi}
-      />
-    );
-  }
-
-  if (resolvedExperienceId === '5') {
-    return (
-      <RomanticEscapeSanFruttuosoPage
-        lang={lang}
-        setLang={setLang}
-        experience={experience}
-        openWhatsApp={openWhatsApp}
-        bookingPath={bookingPath}
+        bookingUrl={bookingUrl}
+        onBookNowClick={trackWhatsAppClick}
         pageUi={pageUi}
       />
     );
@@ -1560,10 +1550,10 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
             <div className="experience-hero-content dolce-vita-hero-content">
               {renderHeroMeta(dolceVitaDetail.heroFacts)}
               <h1>{dolceVitaDetail.name}</h1>
-              <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
+              <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-detail-button">{pageUi.book}</Link>
 
               <div className="experience-hero-cta-row">
-                <Link to={bookingPath} className="experience-primary-cta">
+                <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">
                   {pageUi.book}
                 </Link>
                 <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
@@ -1694,7 +1684,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
                 <p>{dolceVitaDetail.ctaText}</p>
               </div>
               <div className="experience-cta-actions">
-                <Link to={bookingPath} className="experience-primary-cta">
+                <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">
                   {pageUi.book}
                 </Link>
                 <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
@@ -1706,7 +1696,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
         </main>
 
         <div className="experience-sticky-cta">
-          <Link to={bookingPath} className="experience-primary-cta">
+          <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">
             {pageUi.book}
           </Link>
           <button type="button" className="experience-secondary-cta" onClick={openWhatsApp}>
@@ -1727,7 +1717,8 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
         lang={lang}
         setLang={setLang}
         experience={experience}
-        bookingPath={bookingPath}
+        bookingUrl={bookingUrl}
+        onBookNowClick={trackWhatsAppClick}
         onWhatsApp={openWhatsApp}
         pageUi={pageUi}
       />
@@ -1766,7 +1757,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
           <div className="experience-hero-content">
             {renderHeroMeta()}
             <h1>{experience.title}</h1>
-            <Link to={bookingPath} className="experience-detail-button">{pageUi.book}</Link>
+            <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-detail-button">{pageUi.book}</Link>
 
             <div className="experience-hero-cta-row">
               {isContactOnlyExperience ? (
@@ -1774,7 +1765,7 @@ export default function ExperienceDetailPage({ setLang = () => {} }) {
                   {pageUi.contact || pageUi.request}
                 </button>
               ) : (
-                <Link to={bookingPath} className="experience-primary-cta">
+                <Link to={bookingUrl} onClick={trackWhatsAppClick} className="experience-primary-cta">
                   {pageUi.book}
                 </Link>
               )}

@@ -45,7 +45,7 @@ export interface ExperienceCardProps {
   onClick?: () => void;
   rowPadding?: ListRowProps['padding'];
 
-  imageAction?: ExperienceCardAction;
+  detailsAction?: ExperienceCardAction;
   actions?: ExperienceCardAction[];
   showDivider?: boolean;
 
@@ -78,7 +78,7 @@ export function ExperienceCard({
   trailingIcon,
   onClick,
   rowPadding = 'none',
-  imageAction,
+  detailsAction,
   actions = [],
   showDivider,
   maxWidth,
@@ -113,25 +113,6 @@ export function ExperienceCard({
           loopStories={loopStories}
           className={`experience-card__image ${imageClassName}`.trim()}
         />
-        {imageAction?.href ? (
-          <a
-            href={imageAction.href}
-            onClick={imageAction.onClick}
-            className="experience-card__image-action"
-            target={imageAction.external ? '_blank' : undefined}
-            rel={imageAction.external ? 'noopener noreferrer' : undefined}
-          >
-            {imageAction.label}
-          </a>
-        ) : imageAction ? (
-          <button
-            type="button"
-            onClick={imageAction.onClick}
-            className="experience-card__image-action"
-          >
-            {imageAction.label}
-          </button>
-        ) : null}
       </div>
 
       <div className="experience-card__content">
@@ -149,6 +130,25 @@ export function ExperienceCard({
           padding={rowPadding}
           gap="large"
         />
+        {detailsAction?.href ? (
+          <a
+            href={detailsAction.href}
+            onClick={detailsAction.onClick}
+            className="experience-card__details-action"
+            target={detailsAction.external ? '_blank' : undefined}
+            rel={detailsAction.external ? 'noopener noreferrer' : undefined}
+          >
+            {detailsAction.label}
+          </a>
+        ) : detailsAction ? (
+          <button
+            type="button"
+            onClick={detailsAction.onClick}
+            className="experience-card__details-action"
+          >
+            {detailsAction.label}
+          </button>
+        ) : null}
       </div>
 
       {(shouldShowDivider || hasActions || footer) && (

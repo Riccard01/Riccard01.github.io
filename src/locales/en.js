@@ -8,13 +8,15 @@ export default {
   homepage: {
     title: "Your private\n spot in Paradise",
     subtitle:
-      "Private charter and authentic experiences",
+      "Private boat, dedicated skipper, and complete freedom to choose where to anchor.",
     heroImageAlt: "Leggera boat",
   },
   experienceSection: {
     ariaLabel: "Experiences",
     bookNow: "Book now",
     details: "Details",
+    homeTitle: "Our experiences",
+    homeSubtitle: "Choose a tour and tailor it to your wishes.",
   },
   specialCards: {
     aperitivo: {
@@ -66,7 +68,7 @@ export default {
       title: "Romantic Escape",
       location: "Punta Chiappa",
       schedule: "Schedule",
-      scheduleValue: "5:00 pm - 10:00 pm",
+      scheduleValue: "5:00 pm - 9:00 pm",
       harbor: "Harbor",
       harborValue: "Porto Antico",
       callNow: "Call to book",
@@ -135,9 +137,11 @@ export default {
     },
   },
   gourmetSunsetCruise: {
-    location: "San Fruttuoso",
+    location: "Boccadasse",
     schedule: "Schedule",
     harbor: "Harbor",
+    startingPrice: "From €500",
+    extraBottlesQuote: "Any extra bottles will be included in the final quote.",
     storyTitle: "A route from the sea to Ligurian cuisine",
     galleryLabel: "Route photos",
     galleryAlts: [
@@ -161,12 +165,75 @@ export default {
       "Imagine the moment the sea decides to give you an unexpected gift: while sailing offshore, you might cross paths with dolphins swimming near the boat, just like in the summer of 2026, when two of them began leaping out of the water beside us, literally dancing around the bow in the late-afternoon sun.",
       "Then comes the part that stays with you. A tender glides silently across the water from the pier and comes alongside our RIB to deliver the still-warm boxes right on board. Open the lid and breathe in the flavors of Liguria — sweet and savory frisceu, spinach gattafin, crispy chickpea fritters, pesto focaccia, rice cake, and leek pie. In your hand is a chilled glass of Prosecco (one bottle for every three guests), and above you the sky turns gold.",
     ],
+    closingParagraph: "Whether it’s an evening with friends or a birthday celebration with tailored catering — even bringing your own cake — time slows down here. Choosing Il Genovese came from a simple idea: bringing the same care as a meal at home out to sea, with warm dishes served right at the water’s edge. At 9:00 pm, we return to Genoa’s Porto Antico as the city lights shimmer and the night is just setting sail.",
     videoLabel: "Gourmet Sunset Cruise video",
     playVideo: "Play video",
     videoError: "The video is unavailable right now.",
-    infoEyebrow: "Before you set off",
-    infoTitle: "Everything you need to know",
-    infoItems: [
+    perks: [
+      {
+        id: "photos",
+        title: "Professional keepsake photos",
+      },
+      {
+        id: "pets",
+        title: "Pets allowed",
+      },
+      {
+        id: "music",
+        title: "Bluetooth stereo",
+      },
+      {
+        id: "safety",
+        title: "Safety equipment",
+      },
+      {
+        id: "allergens",
+        title: "Contains gluten",
+      },
+      {
+        id: "accessibility",
+        title: "Not wheelchair accessible",
+      },
+    ],
+    faqEyebrow: "Before you book",
+    faqTitle: "Frequently asked questions",
+    relatedTitle: "See also",
+    faqs: [
+      {
+        id: "weather",
+        title: "What happens if the weather is unsafe?",
+        description: "The decision is based on sea conditions and safety. If the weather or sea state does not allow us to go out, we’ll contact you before departure to discuss rescheduling or an alternative. Any changes are subject to the booking terms.",
+      },
+      {
+        id: "menu",
+        title: "What does the menu include?",
+        description: "The experience includes a selection of Ligurian specialties served on board, such as sweet and savory frisceu, gattafin, chickpea fritters, pesto focaccia, rice cake, and leek pie. Prosecco and soft drinks are included, with one bottle of Prosecco for every three guests.",
+      },
+      {
+        id: "celebrations",
+        title: "Can I bring a birthday cake?",
+        description: "Yes, you can bring your own cake. Let us know when booking if you’re celebrating a special occasion or would like tailored catering.",
+      },
+    ],
+  },
+  seo: {
+    home: {
+      title: "Private Boat Tours in Genoa and Portofino | Leggero Tours",
+      description: "Private boat tours in Liguria between Genoa, Camogli and Portofino. Tailored experiences with skipper, sea transfer and online booking.",
+    },
+    book: {
+      title: "Book Your Private Boat Tour | Leggero Tours",
+      description: "Book your private boat experience online in Liguria. Choose time, guests, departure port and optional transfer service.",
+    },
+    policy: {
+      title: "Policy and Terms | Leggero Tours",
+      description: "Read policy details, cancellation terms and legal information for Leggero Tours private boat experiences.",
+    },
+  },
+  romanticEscapeInfo: {
+    eyebrow: "Before you set off",
+    title: "Everything you need to know",
+    items: [
       {
         id: "weather",
         title: "Weather and cancellation",
@@ -208,20 +275,6 @@ export default {
         description: "The menu contains gluten, and gluten-free alternatives are not available.",
       },
     ],
-  },
-  seo: {
-    home: {
-      title: "Private Boat Tours in Genoa and Portofino | Leggero Tours",
-      description: "Private boat tours in Liguria between Genoa, Camogli and Portofino. Tailored experiences with skipper, sea transfer and online booking.",
-    },
-    book: {
-      title: "Book Your Private Boat Tour | Leggero Tours",
-      description: "Book your private boat experience online in Liguria. Choose time, guests, departure port and optional transfer service.",
-    },
-    policy: {
-      title: "Policy and Terms | Leggero Tours",
-      description: "Read policy details, cancellation terms and legal information for Leggero Tours private boat experiences.",
-    },
   },
   experienceCarousel: {
     sectionTitle: "Our experiences",
@@ -319,6 +372,8 @@ export default {
   },
   reviewCarousel: {
     title: "Who Chose Leggero",
+    ratingLabel: "5.0 out of 5",
+    googleReviewLabel: "Read or leave a Google review",
     readMore: "Read more",
     showLess: "Show less",
     dotAria: (idx) => `Go to review ${idx + 1}`,
@@ -396,7 +451,7 @@ export default {
       {
         id: "cancellation",
         question: "What is the cancellation policy?",
-        answer: "Cancellation and refund terms vary by experience; contact us before booking to confirm the applicable conditions. If we cancel because weather conditions are unsafe, you can reschedule or receive a full refund.",
+        answer: "Cancel at least 7 days before departure for a full refund. Cancellations made less than 7 days before departure are charged in full due to high demand.",
       },
       {
         id: "weather",
@@ -406,7 +461,7 @@ export default {
       {
         id: "what-to-bring",
         question: "What is recommended to bring on board?",
-        answer: "We recommend bringing sunscreen, swimsuit, beach towel, and sunglasses. We provide water, towels, and snorkeling equipment on board.",
+        answer: "Bring comfortable clothes and shoes, swimwear, and drinking water. Clean beach and bath towels, as well as snorkeling gear, are ready on board. Travel light—we’ll take care of the rest!",
       },
       {
         id: "what-is-included",
@@ -416,7 +471,7 @@ export default {
       {
         id: "are-animals-allowed",
         question: "Are pets allowed on board?",
-        answer: "Yes, pets are welcome under owner supervision.",
+        answer: "Yes, pets are welcome on board. Please let us know in advance if your pet has any special needs so we can prepare accordingly.",
       },
       {
         id: "is-boat-safe",
