@@ -8,10 +8,15 @@ import { getLocale } from '../utils/locale';
 import { getHomeUi } from '../locales/homeUi';
 import backgroundImg from '../assets/optimized/home-bg-1247.webp';
 import homeHeroVideo from '../assets/home-hero.mov';
-import MoodCarousel from '../components/MoodCarousel';
-import ExperienceCard from '../components/ExperienceCard/ExperienceCard';
+import riccardoAvatar from '../assets/webp/linda.webp'; // sostituisci con il file esatto dell'avatar di Riccardo se diverso
 import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
-import CustomerStories from '../components/CustomerStories';
+
+const WHATSAPP_URL = 'https://wa.me/393463365699';
+
+function openWhatsApp() {
+  window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer');
+}
+
 function HomePage({ lang = 'en', setLang = () => {} }) {
   const dict = getLocale(lang);
   const homeUi = getHomeUi(lang);
@@ -19,7 +24,9 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
 
   useEffect(() => {
     document.body.classList.add('page-home');
-    return () => { document.body.classList.remove('page-home'); };
+    return () => {
+      document.body.classList.remove('page-home');
+    };
   }, []);
 
   return (
@@ -39,9 +46,14 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
         />
         <div className="app-content">
           <h1 className="main-title">
-            {titleLines.length > 1
-              ? <>{titleLines[0]}<br /> {titleLines[1]}</>
-              : (titleLines[0] || '')}
+            {titleLines.length > 1 ? (
+              <>
+                {titleLines[0]}
+                <br /> {titleLines[1]}
+              </>
+            ) : (
+              dict.homepage.title || ''
+            )}
           </h1>
           <div className="hero-subtitle">
             <p>{dict.homepage.subtitle}</p>
@@ -62,9 +74,14 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
           <div className="experiences-contact__content">
             <h2 id="experiences-contact-title">{homeUi.contactTitle}</h2>
             <p>{homeUi.contactNote}</p>
-            <a className="experiences-contact__button" href="tel:+393463365699">
-              {homeUi.callNow}
-            </a>
+            <button
+              type="button"
+              className="experiences-contact__button nav-whatsapp"
+              onClick={openWhatsApp}
+            >
+              <img src={riccardoAvatar} alt="Riccardo" className="whatsapp-avatar" />
+              <span>{homeUi.whatsappUs || homeUi.callNow}</span>
+            </button>
           </div>
         </section>
       </section>
