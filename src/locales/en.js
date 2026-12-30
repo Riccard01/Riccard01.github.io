@@ -160,12 +160,12 @@ export default {
       "The tender delivering the food box to the RIB",
       "A moment on board during the cruise",
     ],
-    paragraphs: [
-      "Imagine boarding at 5:00 pm, as the heat of the day melts away and the Golfo Paradiso begins to breathe again. Ahead of you are four hours of private sailing, shaped around your own pace, with swims, toasts, and the kind of freedom you only find in Liguria by looking back at the coast from the sea.",
-      "Imagine the moment the sea decides to give you an unexpected gift: while sailing offshore, you might cross paths with dolphins swimming near the boat, just like in the summer of 2026, when two of them began leaping out of the water beside us, literally dancing around the bow in the late-afternoon sun.",
-      "Then comes the part that stays with you. A tender glides silently across the water from the pier and comes alongside our RIB to deliver the still-warm boxes right on board. Open the lid and breathe in the flavors of Liguria — sweet and savory frisceu, spinach gattafin, crispy chickpea fritters, pesto focaccia, rice cake, and leek pie. In your hand is a chilled glass of Prosecco (one bottle for every three guests), and above you the sky turns gold.",
+paragraphs: [
+      "We set sail at 5:00 pm, just as the heat of the day melts away and the Golfo Paradiso begins to breathe again. Four hours at sea at your own pace: swims in clear water, good music, and the kind of freedom you only find in Liguria by looking back at the coast from the water.",
+      "And sometimes the sea surprises you. As the waves gently cradles the boat, you might cross paths with dolphins swimming close by, just like in the summer of 2025, when a whole pod began leaping beside us, literally dancing around the boat in the late-afternoon sun.",
+      "Then comes the part that stays with you. A tender glides across the water from the pier and pulls alongside our RIB to hand over still-warm local delicacies right on board. With a chilled glass of Prosecco for everyone and music playing, the sky above you slowly turns gold.",
     ],
-    closingParagraph: "Whether it’s an evening with friends or a birthday celebration with tailored catering — even bringing your own cake — time slows down here. Choosing Il Genovese came from a simple idea: bringing the same care as a meal at home out to sea, with warm dishes served right at the water’s edge. At 9:00 pm, we return to Genoa’s Porto Antico as the city lights shimmer and the night is just setting sail.",
+    closingParagraph: "It’s the ideal setting for birthdays, celebrations, or simply an evening with friends — with tailored catering available, and you’re welcome to bring your own cake. At 9:00 pm, we return to Genoa’s Porto Antico as the city lights shimmer across the water and the night is just beginning.",
     videoLabel: "Gourmet Sunset Cruise video",
     playVideo: "Play video",
     videoError: "The video is unavailable right now.",

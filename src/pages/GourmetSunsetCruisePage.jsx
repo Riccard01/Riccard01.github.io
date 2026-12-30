@@ -21,11 +21,9 @@ import substanceIcon from '../assets/icons/on-black/substance.svg';
 import wheelchairIcon from '../assets/icons/on-black/wheelchair.svg';
 import boccadasseImg from '../assets/webp/boccadasse.webp';
 import boxImg from '../assets/webp/box.webp';
-import borgoImg from '../assets/webp/borgo.webp';
 import genoveseMeImg from '../assets/webp/genovese-me.webp';
 import festeggiataImg from '../assets/webp/festeggiata.webp';
 import deliverImg from '../assets/webp/deliver.webp';
-import lindaImg from '../assets/webp/linda.webp';
 import './GourmetSunsetCruisePage.css';
 
 const STORY_PHOTOS = [
@@ -37,11 +35,9 @@ const STORY_PHOTOS = [
 
 const FOOD_STORY_PHOTOS = [
   boxImg,
-  borgoImg,
   genoveseMeImg,
   festeggiataImg,
-  deliverImg,
-  lindaImg
+  deliverImg
 ];
 
 const CONTENT_ICONS = {

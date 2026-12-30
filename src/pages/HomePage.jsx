@@ -8,7 +8,6 @@ import { getLocale } from '../utils/locale';
 import { getHomeUi } from '../locales/homeUi';
 import backgroundImg from '../assets/optimized/home-bg-1247.webp';
 import homeHeroVideo from '../assets/home-hero.mov';
-import riccardoAvatar from '../assets/webp/linda.webp'; // sostituisci con il file esatto dell'avatar di Riccardo se diverso
 import ExperienceCarousel from '../components/ExperienceCarousel/ExperienceCarousel';
 
 const WHATSAPP_URL = 'https://wa.me/393463365699';
@@ -79,7 +78,6 @@ function HomePage({ lang = 'en', setLang = () => {} }) {
               className="experiences-contact__button nav-whatsapp"
               onClick={openWhatsApp}
             >
-              <img src={riccardoAvatar} alt="Riccardo" className="whatsapp-avatar" />
               <span>{homeUi.whatsappUs || homeUi.callNow}</span>
             </button>
           </div>
