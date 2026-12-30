@@ -16,7 +16,7 @@ import deliver from '../assets/deliver.jpg';
 import festeggiata from '../assets/festeggiata.jpg';
 import florence from '../assets/florence.webp';
 import imperiale from '../assets/imperiale.png';
-import linda from '../assets/Linda.webp';
+import linda from '../assets/linda.webp';
 import logan from '../assets/logan.webp';
 import mariana from '../assets/mariana.webp';
 import me from '../assets/me.webp';
