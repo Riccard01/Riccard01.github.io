@@ -5,10 +5,10 @@ import Image from '../components/Image/Image';
 import RelatedExperiences from '../components/RelatedExperiences/RelatedExperiences';
 import { getLocale } from '../utils/locale';
 import camogliImg from '../assets/optimized/experience-aperitivo-1280.webp';
-import delfinoImg from '../assets/delfino.jpg';
-import sanFruttuosoImg from '../assets/new/2.jpg';
-import sanFruttuosoHeroImg from '../assets/new/7.jpg';
-import sanFruttuosoBeachImg from '../assets/new/5.jpg';
+import delfinoImg from '../assets/webp/delfino.webp';
+import sanFruttuosoImg from '../assets/webp/2.webp';
+import sanFruttuosoHeroImg from '../assets/webp/7.webp';
+import sanFruttuosoBeachImg from '../assets/webp/5.webp';
 import dolphinsVideo from '../assets/video/dolphins/001.mov';
 import boatIcon from '../assets/icons/on-black/boat.svg';
 import clockIcon from '../assets/icons/on-black/clock.svg';
@@ -19,12 +19,12 @@ import musicalNoteIcon from '../assets/icons/on-black/musical-note.svg';
 import petIcon from '../assets/icons/on-black/pet.svg';
 import substanceIcon from '../assets/icons/on-black/substance.svg';
 import wheelchairIcon from '../assets/icons/on-black/wheelchair.svg';
-import boccadasseImg from '../assets/boccadasse.jpg';
-import boxImg from '../assets/box.jpg';
+import boccadasseImg from '../assets/webp/boccadasse.webp';
+import boxImg from '../assets/webp/box.webp';
 import borgoImg from '../assets/borgo.webp';
-import genoveseMeImg from '../assets/genovese-me.jpg';
-import festeggiataImg from '../assets/festeggiata.jpg';
-import deliverImg from '../assets/deliver.jpg';
+import genoveseMeImg from '../assets/webp/genovese-me.webp';
+import festeggiataImg from '../assets/webp/festeggiata.webp';
+import deliverImg from '../assets/webp/deliver.webp';
 import lindaImg from '../assets/linda.webp';
 import './GourmetSunsetCruisePage.css';
 
@@ -172,7 +172,7 @@ export default function GourmetSunsetCruisePage({
           </aside>
           <p>{content.closingParagraph}</p>
           <div className="gourmet-cruise-cta">
-            <p className="gourmet-cruise-cta-price">{content.startingPrice}</p>
+            {/* <p className="gourmet-cruise-cta-price">{content.startingPrice}</p> */}
             <Link to={bookingUrl} onClick={onBookNowClick} className="gourmet-cruise-cta-primary">
               {pageUi.book}
             </Link>

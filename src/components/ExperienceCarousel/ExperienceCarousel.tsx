@@ -10,10 +10,10 @@ import {
   type ExperienceCardAction,
   type ExperienceCardProps,
 } from '../ExperienceCard/ExperienceCard';
-import aperitivo640 from '../../assets/optimized/1.jpg';
-import aperitivo1280 from '../../assets/optimized/1.jpg';
-import camogli640 from '../../assets/new/sanfru-boat.jpg';
-import camogli1280 from '../../assets/new/sanfru-boat.jpg';
+import aperitivo640 from '../../assets/webp/1.webp';
+import aperitivo1280 from '../../assets/webp/1.webp';
+import camogli640 from '../../assets/webp/sanfru-boat.webp';
+import camogli1280 from '../../assets/webp/sanfru-boat.webp';
 import { getLocale } from '../../utils/locale';
 import { getHomeUi } from '../../locales/homeUi';
 import { getExperienceSlugById } from '../../utils/experienceRoutes';
