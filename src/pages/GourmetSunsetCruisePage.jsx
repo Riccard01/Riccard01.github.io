@@ -25,7 +25,7 @@ import borgoImg from '../assets/borgo.webp';
 import genoveseMeImg from '../assets/genovese-me.jpg';
 import festeggiataImg from '../assets/festeggiata.jpg';
 import deliverImg from '../assets/deliver.jpg';
-import lindaImg from '../assets/Linda.webp';
+import lindaImg from '../assets/linda.webp';
 import './GourmetSunsetCruisePage.css';
 
 const STORY_PHOTOS = [
